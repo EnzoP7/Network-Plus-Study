@@ -1,0 +1,295 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Network Resources - CompTIA Network+</title>
+    <link rel="stylesheet" href="../css/styles.css">
+</head>
+<body>
+    <!-- Navigation -->
+    <nav class="navbar">
+        <a href="../index.html" class="logo">
+            <div class="logo-icon">N+</div>
+            <div class="logo-text">CompTIA <span>Network+</span></div>
+        </a>
+        <ul class="nav-links">
+            <li><a href="../index.html">Inicio</a></li>
+            <li><a href="network-fundamentals.html" class="active">Fundamentos</a></li>
+            <li><a href="network-implementation.html">Implementacion</a></li>
+            <li><a href="network-operations.html">Operaciones</a></li>
+            <li><a href="network-security.html">Seguridad</a></li>
+            <li><a href="network-troubleshooting.html">Troubleshooting</a></li>
+        </ul>
+    </nav>
+
+    <!-- Page Header -->
+    <header class="page-header">
+        <div class="container">
+            <div class="breadcrumb">
+                <a href="../index.html">Inicio</a> / <a href="network-fundamentals.html">Fundamentos</a> / Network Resources
+            </div>
+            <h1>Network Resources</h1>
+            <p class="subtitle">Modelos de administracion y comparticion de recursos en red</p>
+        </div>
+    </header>
+
+    <!-- Main Content -->
+    <main class="container">
+        <!-- Concept Overview -->
+        <section class="content-section">
+            <h2>Concepto Clave</h2>
+            <p>Los recursos de red definen como se comparten y administran los datos dentro de una red. Existen dos modelos principales: <strong>cliente-servidor</strong>, que centraliza los recursos en servidores dedicados, y <strong>peer-to-peer</strong>, donde los dispositivos comparten recursos directamente. En entornos empresariales, cliente-servidor es el modelo predominante.</p>
+
+            <div class="analogy-box">
+                <h4>Analogia del Mundo Real</h4>
+                <ul>
+                    <li><strong>Cliente-servidor:</strong> Una biblioteca central donde todos van a buscar libros y hay un solo sistema de control centralizado</li>
+                    <li><strong>Peer-to-peer:</strong> Un grupo de amigos que se prestan libros entre ellos sin un lugar central ni registro formal</li>
+                </ul>
+            </div>
+        </section>
+
+        <!-- Client-Server Model -->
+        <section class="content-section">
+            <h2>Modelo Cliente-Servidor</h2>
+
+            <p>El modelo cliente-servidor es la arquitectura dominante en redes empresariales modernas. Los servidores centralizados proporcionan servicios y recursos a multiples clientes.</p>
+
+            <h3>Caracteristicas Principales</h3>
+            <ul>
+                <li>Usa servidores dedicados para archivos, impresoras y aplicaciones</li>
+                <li>Permite administracion y backups centralizados</li>
+                <li>Ofrece mejor escalabilidad y soporte para balanceo de carga</li>
+                <li>Seguridad centralizada y gestion de permisos</li>
+                <li>Facilita el monitoreo y auditoria</li>
+            </ul>
+
+            <h3>Ventajas</h3>
+            <div class="component-grid">
+                <div class="component-item">
+                    <h4>Centralizacion</h4>
+                    <p>Todos los recursos en un lugar, facil de administrar y respaldar</p>
+                </div>
+                <div class="component-item">
+                    <h4>Seguridad</h4>
+                    <p>Control de acceso centralizado, autenticacion robusta</p>
+                </div>
+                <div class="component-item">
+                    <h4>Escalabilidad</h4>
+                    <p>Facil agregar mas clientes o mejorar servidores</p>
+                </div>
+                <div class="component-item">
+                    <h4>Rendimiento</h4>
+                    <p>Servidores optimizados para cargas de trabajo especificas</p>
+                </div>
+            </div>
+
+            <h3>Desventajas</h3>
+            <ul>
+                <li>Mayor costo inicial (hardware, licencias, infraestructura)</li>
+                <li>Requiere hardware y SO dedicados para servidores</li>
+                <li>Necesita personal especializado para administracion</li>
+                <li>Punto unico de falla si el servidor cae (sin redundancia)</li>
+            </ul>
+
+            <div class="exam-tip">
+                <h4>Clave de Examen</h4>
+                <p>Cliente-Servidor es el modelo estandar en redes empresariales. Piensa en Active Directory, servidores de archivos, servidores de correo, etc.</p>
+            </div>
+        </section>
+
+        <!-- Peer-to-Peer Model -->
+        <section class="content-section">
+            <h2>Modelo Peer-to-Peer (P2P)</h2>
+
+            <p>En el modelo P2P, los equipos comparten recursos directamente entre si sin necesidad de un servidor central. Cada nodo puede actuar como cliente y servidor simultaneamente.</p>
+
+            <h3>Caracteristicas Principales</h3>
+            <ul>
+                <li>Los equipos comparten recursos directamente entre si</li>
+                <li>Bajo costo y facil de implementar</li>
+                <li>No requiere servidores ni SO especializados</li>
+                <li>Cada equipo gestiona sus propios recursos</li>
+            </ul>
+
+            <h3>Ventajas</h3>
+            <div class="component-grid">
+                <div class="component-item">
+                    <h4>Bajo Costo</h4>
+                    <p>No requiere inversiones en servidores dedicados</p>
+                </div>
+                <div class="component-item">
+                    <h4>Simplicidad</h4>
+                    <p>Facil de configurar y mantener en redes pequenas</p>
+                </div>
+                <div class="component-item">
+                    <h4>Descentralizacion</h4>
+                    <p>No hay punto unico de falla critico</p>
+                </div>
+            </div>
+
+            <h3>Desventajas</h3>
+            <ul>
+                <li>Gestion descentralizada - dificil mantener consistencia</li>
+                <li>Backups complejos - datos distribuidos en multiples equipos</li>
+                <li>Muy mala escalabilidad - no funciona bien con muchos usuarios</li>
+                <li>Seguridad debil - cada equipo gestiona su propia seguridad</li>
+                <li>Dificil de administrar y auditar</li>
+            </ul>
+
+            <div class="exam-tip">
+                <h4>Clave de Examen</h4>
+                <p>P2P es util solo en redes pequenas o temporales. Ejemplos: compartir archivos en casa, trabajo en grupo temporal.</p>
+            </div>
+        </section>
+
+        <!-- Comparison -->
+        <section class="content-section">
+            <h2>Comparacion de Modelos</h2>
+
+            <table class="comparison-table">
+                <thead>
+                    <tr>
+                        <th>Aspecto</th>
+                        <th>Cliente-Servidor</th>
+                        <th>Peer-to-Peer</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td><strong>Costo</strong></td>
+                        <td>Alto (servidores, licencias)</td>
+                        <td>Bajo</td>
+                    </tr>
+                    <tr>
+                        <td><strong>Escalabilidad</strong></td>
+                        <td>Excelente</td>
+                        <td>Pobre</td>
+                    </tr>
+                    <tr>
+                        <td><strong>Seguridad</strong></td>
+                        <td>Centralizada, robusta</td>
+                        <td>Descentralizada, debil</td>
+                    </tr>
+                    <tr>
+                        <td><strong>Administracion</strong></td>
+                        <td>Centralizada</td>
+                        <td>Cada usuario</td>
+                    </tr>
+                    <tr>
+                        <td><strong>Backups</strong></td>
+                        <td>Facil (centralizado)</td>
+                        <td>Complejo (distribuido)</td>
+                    </tr>
+                    <tr>
+                        <td><strong>Uso ideal</strong></td>
+                        <td>Empresas, organizaciones</td>
+                        <td>Redes pequenas, temporales</td>
+                    </tr>
+                    <tr>
+                        <td><strong>Complejidad</strong></td>
+                        <td>Alta (requiere expertise)</td>
+                        <td>Baja</td>
+                    </tr>
+                </tbody>
+            </table>
+        </section>
+
+        <!-- Exam Points -->
+        <section class="content-section">
+            <h2>Puntos Clave para el Examen</h2>
+
+            <div class="exam-tip">
+                <h4>Asocia los conceptos</h4>
+                <p><strong>Cliente-servidor</strong> = centralizacion, escalabilidad, empresa</p>
+            </div>
+
+            <div class="exam-tip">
+                <h4>Asocia los conceptos</h4>
+                <p><strong>Peer-to-peer</strong> = bajo costo, simplicidad, redes pequenas</p>
+            </div>
+
+            <div class="exam-tip">
+                <h4>Pregunta Tipica</h4>
+                <p>"Una empresa con 500 empleados necesita gestionar archivos, impresoras y correo de forma segura..." → Respuesta: Cliente-Servidor</p>
+            </div>
+
+            <div class="exam-tip">
+                <h4>Pregunta Tipica</h4>
+                <p>"Tres companeros de oficina quieren compartir archivos rapidamente sin configuracion compleja..." → Respuesta: Peer-to-Peer</p>
+            </div>
+        </section>
+
+        <!-- Common Services -->
+        <section class="content-section">
+            <h2>Servicios Comunes en Cliente-Servidor</h2>
+
+            <div class="component-grid">
+                <div class="component-item">
+                    <h4>Servidor de Archivos</h4>
+                    <p>Almacena y gestiona archivos compartidos (SMB/CIFS, NFS)</p>
+                </div>
+                <div class="component-item">
+                    <h4>Servidor de Impresion</h4>
+                    <p>Gestiona colas de impresion y comparticion de impresoras</p>
+                </div>
+                <div class="component-item">
+                    <h4>Servidor Web</h4>
+                    <p>Hospeda sitios web (Apache, IIS, Nginx)</p>
+                </div>
+                <div class="component-item">
+                    <h4>Servidor de Correo</h4>
+                    <p>Gestiona email (Exchange, Postfix)</p>
+                </div>
+                <div class="component-item">
+                    <h4>Servidor DHCP</h4>
+                    <p>Asigna direcciones IP automaticamente</p>
+                </div>
+                <div class="component-item">
+                    <h4>Servidor DNS</h4>
+                    <p>Resuelve nombres de dominio a IPs</p>
+                </div>
+                <div class="component-item">
+                    <h4>Servidor de Directorio</h4>
+                    <p>Gestiona identidades (Active Directory, LDAP)</p>
+                </div>
+                <div class="component-item">
+                    <h4>Servidor de Base de Datos</h4>
+                    <p>Almacena datos estructurados (SQL Server, MySQL)</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- Video Section -->
+        <section class="video-section">
+            <h3>Video Tutorial</h3>
+            <div class="video-container">
+                <iframe
+                    src="https://drive.google.com/file/d/1Q0PFHnyCVPpzTQ_MPSMhPTv5OZHxuWU-/preview"
+                    width="100%"
+                    height="480"
+                    allow="autoplay"
+                    allowfullscreen
+                    title="Recursos de Red">
+                </iframe>
+            </div>
+        </section>
+
+        <!-- Navigation -->
+        <nav class="page-nav">
+            <a href="network-geography.html" class="prev">← Network Geography</a>
+            <a href="wired-topology.html" class="next">Wired Network Topology →</a>
+        </nav>
+    </main>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <p>Guia de Estudio CompTIA Network+ N10-009</p>
+        <div class="footer-links">
+            <a href="../index.html">Volver al Inicio</a>
+            <a href="wired-topology.html">Siguiente Tema</a>
+        </div>
+    </footer>
+</body>
+</html>

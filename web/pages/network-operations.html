@@ -1,0 +1,217 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Network Operations - CompTIA Network+</title>
+    <link rel="stylesheet" href="../css/styles.css">
+</head>
+<body>
+    <nav class="navbar">
+        <a href="../index.html" class="logo">
+            <div class="logo-icon">N+</div>
+            <div class="logo-text">CompTIA <span>Network+</span></div>
+        </a>
+        <ul class="nav-links">
+            <li><a href="../index.html">Inicio</a></li>
+            <li><a href="network-fundamentals.html">Fundamentos</a></li>
+            <li><a href="network-implementation.html">Implementacion</a></li>
+            <li><a href="network-operations.html" class="active">Operaciones</a></li>
+            <li><a href="network-security.html">Seguridad</a></li>
+            <li><a href="network-troubleshooting.html">Troubleshooting</a></li>
+        </ul>
+    </nav>
+
+    <header class="page-header">
+        <div class="container">
+            <h1>Domain 3: Network Operations</h1>
+            <p class="subtitle">16% del examen - Monitoreo, documentacion, alta disponibilidad y disaster recovery</p>
+            <div class="progress-bar">
+                <div class="progress-fill" style="width: 16%;"></div>
+            </div>
+        </div>
+    </header>
+
+    <main class="container">
+        <section class="content-section">
+            <h2>Monitoreo de Red</h2>
+
+            <div class="component-grid">
+                <div class="component-item">
+                    <h4>SNMP</h4>
+                    <p>Simple Network Management Protocol. Monitorea y gestiona dispositivos de red.</p>
+                    <ul>
+                        <li>Puerto 161 (queries), 162 (traps)</li>
+                        <li>v1/v2c: community strings (inseguro)</li>
+                        <li>v3: autenticacion y cifrado</li>
+                    </ul>
+                    <span class="exam-note">SNMPv3 es el unico seguro</span>
+                </div>
+                <div class="component-item">
+                    <h4>Syslog</h4>
+                    <p>Protocolo para centralizar logs de multiples dispositivos.</p>
+                    <ul>
+                        <li>Puerto 514 (UDP)</li>
+                        <li>Niveles 0-7 (0=emergencia, 7=debug)</li>
+                    </ul>
+                    <span class="exam-note">Centraliza logs para analisis</span>
+                </div>
+                <div class="component-item">
+                    <h4>NetFlow/sFlow/IPFIX</h4>
+                    <p>Analisis de flujos de trafico para entender patrones de uso.</p>
+                </div>
+                <div class="component-item">
+                    <h4>Packet Capture</h4>
+                    <p>Captura de paquetes para analisis detallado (Wireshark).</p>
+                </div>
+            </div>
+        </section>
+
+        <section class="content-section">
+            <h2>Documentacion de Red</h2>
+
+            <div class="component-grid">
+                <div class="component-item">
+                    <h4>Diagramas de Red</h4>
+                    <ul>
+                        <li>Diagrama fisico: ubicacion real de equipos</li>
+                        <li>Diagrama logico: flujo de datos y VLANs</li>
+                        <li>Diagrama de rack: disposicion en gabinetes</li>
+                    </ul>
+                </div>
+                <div class="component-item">
+                    <h4>Baseline</h4>
+                    <p>Documentacion del comportamiento normal de la red para comparar.</p>
+                    <span class="exam-note">Fundamental para detectar anomalias</span>
+                </div>
+                <div class="component-item">
+                    <h4>Change Management</h4>
+                    <p>Proceso formal para aprobar e implementar cambios en la red.</p>
+                </div>
+                <div class="component-item">
+                    <h4>Asset Management</h4>
+                    <p>Inventario de todos los equipos, licencias y configuraciones.</p>
+                </div>
+            </div>
+        </section>
+
+        <section class="content-section">
+            <h2>Alta Disponibilidad</h2>
+
+            <table class="comparison-table">
+                <thead>
+                    <tr>
+                        <th>Concepto</th>
+                        <th>Descripcion</th>
+                        <th>Ejemplo</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td><strong>Redundancia</strong></td>
+                        <td>Componentes duplicados para evitar fallos</td>
+                        <td>Dual power supply, RAID</td>
+                    </tr>
+                    <tr>
+                        <td><strong>Failover</strong></td>
+                        <td>Cambio automatico a sistema de respaldo</td>
+                        <td>Active-Standby, Active-Active</td>
+                    </tr>
+                    <tr>
+                        <td><strong>Load Balancing</strong></td>
+                        <td>Distribuir carga entre multiples sistemas</td>
+                        <td>Round-robin, least connections</td>
+                    </tr>
+                    <tr>
+                        <td><strong>Clustering</strong></td>
+                        <td>Multiples servidores actuando como uno</td>
+                        <td>Failover cluster</td>
+                    </tr>
+                    <tr>
+                        <td><strong>NIC Teaming</strong></td>
+                        <td>Multiples NICs trabajando juntas</td>
+                        <td>LACP, bonding</td>
+                    </tr>
+                </tbody>
+            </table>
+
+            <div class="exam-tip">
+                <h4>MTBF vs MTTR</h4>
+                <p><strong>MTBF</strong> = Mean Time Between Failures (tiempo promedio entre fallos)<br>
+                <strong>MTTR</strong> = Mean Time To Repair (tiempo promedio para reparar)</p>
+            </div>
+        </section>
+
+        <section class="content-section">
+            <h2>Disaster Recovery</h2>
+
+            <div class="component-grid">
+                <div class="component-item">
+                    <h4>RPO (Recovery Point Objective)</h4>
+                    <p>Cantidad maxima de datos que se pueden perder. Define frecuencia de backups.</p>
+                </div>
+                <div class="component-item">
+                    <h4>RTO (Recovery Time Objective)</h4>
+                    <p>Tiempo maximo aceptable para restaurar el servicio.</p>
+                </div>
+                <div class="component-item">
+                    <h4>Hot Site</h4>
+                    <p>Sitio de respaldo completamente operativo. Failover inmediato.</p>
+                </div>
+                <div class="component-item">
+                    <h4>Cold Site</h4>
+                    <p>Sitio con infraestructura basica. Requiere configuracion antes de usar.</p>
+                </div>
+            </div>
+
+            <h3>Tipos de Backup</h3>
+            <table class="comparison-table">
+                <thead>
+                    <tr>
+                        <th>Tipo</th>
+                        <th>Que respalda</th>
+                        <th>Tiempo</th>
+                        <th>Restauracion</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td><strong>Full</strong></td>
+                        <td>Todo</td>
+                        <td>Mas lento</td>
+                        <td>Mas rapida</td>
+                    </tr>
+                    <tr>
+                        <td><strong>Incremental</strong></td>
+                        <td>Cambios desde ultimo backup</td>
+                        <td>Mas rapido</td>
+                        <td>Mas lenta (requiere todos)</td>
+                    </tr>
+                    <tr>
+                        <td><strong>Differential</strong></td>
+                        <td>Cambios desde ultimo full</td>
+                        <td>Medio</td>
+                        <td>Media (full + ultimo diff)</td>
+                    </tr>
+                </tbody>
+            </table>
+        </section>
+
+        <section class="video-section">
+            <h3>Video Tutorial</h3>
+            <div class="video-placeholder">
+                <p>Espacio reservado para video sobre Network Operations</p>
+            </div>
+        </section>
+
+        <nav class="page-nav">
+            <a href="network-implementation.html" class="prev">← Network Implementation</a>
+            <a href="network-security.html" class="next">Network Security →</a>
+        </nav>
+    </main>
+
+    <footer class="footer">
+        <p>Guia de Estudio CompTIA Network+ N10-009</p>
+    </footer>
+</body>
+</html>

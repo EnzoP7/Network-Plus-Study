@@ -1,0 +1,243 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Capa 5 - Sesion | Modelo OSI - CompTIA Network+</title>
+    <link rel="stylesheet" href="../css/styles.css">
+</head>
+<body>
+    <nav class="navbar">
+        <a href="../index.html" class="logo">
+            <div class="logo-icon">N+</div>
+            <div class="logo-text">CompTIA <span>Network+</span></div>
+        </a>
+        <ul class="nav-links">
+            <li><a href="../index.html">Inicio</a></li>
+            <li><a href="network-fundamentals.html" class="active">Fundamentos</a></li>
+            <li><a href="network-implementation.html">Implementacion</a></li>
+            <li><a href="network-operations.html">Operaciones</a></li>
+            <li><a href="network-security.html">Seguridad</a></li>
+            <li><a href="network-troubleshooting.html">Troubleshooting</a></li>
+        </ul>
+    </nav>
+
+    <header class="page-header">
+        <div class="container">
+            <div class="breadcrumb">
+                <a href="../index.html">Inicio</a> / <a href="network-fundamentals.html">Fundamentos</a> / <a href="osi-model.html">Modelo OSI</a> / Capa 5
+            </div>
+            <h1>Capa 5 - Sesion (Session Layer)</h1>
+            <p class="subtitle">Gestion de sesiones de comunicacion</p>
+            <div style="margin-top: 1rem;">
+                <span class="tag tag-layer5">Capa 5</span>
+                <span class="tag">PDU: Datos</span>
+            </div>
+        </div>
+    </header>
+
+    <main class="container">
+        <section class="content-section">
+            <h2>Concepto Clave</h2>
+            <p>La <strong>Capa 5 - Sesion</strong> se encarga de <strong>crear, mantener y finalizar sesiones de comunicacion</strong> entre dispositivos. Una <strong>sesion</strong> es una conversacion logica que se mantiene <strong>separada de otras</strong> para que los datos no se mezclen.</p>
+
+            <div class="analogy-box">
+                <h4>Analogia del Aula</h4>
+                <ul>
+                    <li><strong>Sacar a un alumno al pasillo</strong> = Crear una sesion privada</li>
+                    <li><strong>Hablar ida y vuelta</strong> = Mantener la sesion</li>
+                    <li><strong>Volver al aula o que el alumno se duerma</strong> = Cerrar la sesion</li>
+                </ul>
+                <p>Esta analogia explica perfecto <strong>por que existe la capa de sesion</strong>: separar conversaciones para que no se mezclen.</p>
+            </div>
+        </section>
+
+        <section class="content-section">
+            <h2>¿Que es una Sesion?</h2>
+            <p>Una sesion es como una <strong>conversacion privada</strong> dentro de un entorno donde hay muchas conversaciones al mismo tiempo.</p>
+
+            <div class="info-box">
+                <h4>Una Sesion Sirve Para:</h4>
+                <ul>
+                    <li>Separar flujos de datos</li>
+                    <li>Evitar interferencias</li>
+                    <li>Mantener el orden logico de las comunicaciones</li>
+                    <li>Identificar cada conversacion con un ID unico</li>
+                </ul>
+            </div>
+        </section>
+
+        <section class="content-section">
+            <h2>Funciones Principales de la Capa 5</h2>
+
+            <div class="component-grid">
+                <div class="component-item">
+                    <h4>1. Establecimiento de Sesion</h4>
+                    <ul>
+                        <li>Verifica credenciales del usuario</li>
+                        <li>Asigna un <strong>ID de sesion</strong></li>
+                        <li>Negocia parametros (quien habla primero)</li>
+                        <li>Negocia que servicios se usan</li>
+                    </ul>
+                    <span class="exam-note">Ambas partes confirman: "estamos listos para hablar"</span>
+                </div>
+                <div class="component-item">
+                    <h4>2. Mantenimiento de Sesion</h4>
+                    <ul>
+                        <li>Transferencia continua de datos ida y vuelta</li>
+                        <li>Control de interrupciones</li>
+                        <li>Confirmaciones de recepcion (a nivel logico)</li>
+                        <li>Si hay un corte, la sesion puede <strong>reanudarse</strong></li>
+                    </ul>
+                </div>
+                <div class="component-item">
+                    <h4>3. Finalizacion (Desmontaje) de Sesion</h4>
+                    <ul>
+                        <li>Cierre ordenado cuando ambas partes terminan</li>
+                        <li>O cierre forzado si una parte <strong>desaparece</strong></li>
+                        <li>Liberacion de recursos del sistema</li>
+                    </ul>
+                    <span class="exam-note">Fundamental para no desperdiciar memoria</span>
+                </div>
+            </div>
+        </section>
+
+        <section class="content-section">
+            <h2>Modos de Comunicacion</h2>
+
+            <table class="comparison-table">
+                <thead>
+                    <tr>
+                        <th>Modo</th>
+                        <th>Descripcion</th>
+                        <th>Ejemplo</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td><strong>Simplex</strong></td>
+                        <td>Un solo sentido, unidireccional</td>
+                        <td>TV, radio</td>
+                    </tr>
+                    <tr>
+                        <td><strong>Half-Duplex</strong></td>
+                        <td>Ambos sentidos, pero no simultaneo</td>
+                        <td>Walkie-talkie</td>
+                    </tr>
+                    <tr>
+                        <td><strong>Full-Duplex</strong></td>
+                        <td>Ambos sentidos, simultaneo</td>
+                        <td>Telefono, videollamada</td>
+                    </tr>
+                </tbody>
+            </table>
+        </section>
+
+        <section class="content-section">
+            <h2>Protocolos de Capa 5</h2>
+            <p>Estos protocolos son <strong>muy preguntados en examenes</strong>:</p>
+
+            <div class="component-grid">
+                <div class="component-item">
+                    <h4>H.323</h4>
+                    <p>Establece, mantiene y finaliza <strong>comunicaciones de voz y video</strong>.</p>
+                    <ul>
+                        <li>Usado en videollamadas</li>
+                        <li>Skype, FaceTime, etc.</li>
+                    </ul>
+                </div>
+                <div class="component-item">
+                    <h4>RTP (Real-Time Transport Protocol)</h4>
+                    <p>Transporte de <strong>audio y video en tiempo real</strong>.</p>
+                    <ul>
+                        <li>Streaming bidireccional</li>
+                        <li>Llamadas VoIP</li>
+                    </ul>
+                </div>
+                <div class="component-item">
+                    <h4>NetBIOS</h4>
+                    <p>Usado principalmente en <strong>entornos Windows</strong>.</p>
+                    <ul>
+                        <li>Comparticion de archivos</li>
+                        <li>Nombres en red</li>
+                    </ul>
+                </div>
+            </div>
+
+            <div class="exam-tip">
+                <h4>Regla Mental para el Examen</h4>
+                <p>Si ves <strong>H.323, RTP o NetBIOS → Capa 5</strong></p>
+            </div>
+        </section>
+
+        <section class="content-section">
+            <h2>Importante para Network+</h2>
+
+            <div class="warning-box">
+                <h4>No Hay Dispositivos Fisicos de Capa 5</h4>
+                <p>La Capa 5 <strong>no tiene dispositivos fisicos propios</strong>. Opera principalmente mediante <strong>software y protocolos</strong> que gestionan sesiones.</p>
+            </div>
+        </section>
+
+        <section class="content-section">
+            <h2>Ejemplo Practico: Sesion de Login</h2>
+
+            <div class="info-box">
+                <h4>Cuando te Conectas a un Sitio Web con Login</h4>
+                <ol>
+                    <li><strong>Establecimiento:</strong> Ingresas usuario y contrasena, el servidor valida y te asigna un ID de sesion (cookie)</li>
+                    <li><strong>Mantenimiento:</strong> Navegas por el sitio, cada peticion incluye tu ID de sesion para identificarte</li>
+                    <li><strong>Finalizacion:</strong> Haces logout o la sesion expira por inactividad</li>
+                </ol>
+            </div>
+        </section>
+
+        <section class="content-section">
+            <h2>Puntos Clave para el Examen</h2>
+
+            <div class="exam-tip">
+                <h4>Resumen Rapido para Memorizar</h4>
+                <ul>
+                    <li><strong>Capa 5 = Sesion</strong></li>
+                    <li>Funcion = <strong>crear, mantener y cerrar conversaciones</strong></li>
+                    <li>Problema que resuelve = <strong>mezcla de datos</strong></li>
+                    <li>Protocolos clave = <strong>H.323, RTP, NetBIOS</strong></li>
+                    <li><strong>Sin dispositivos fisicos propios</strong></li>
+                </ul>
+            </div>
+
+            <div class="exam-tip">
+                <h4>Funciones Clave</h4>
+                <p><strong>Establecer</strong> → <strong>Mantener</strong> → <strong>Terminar</strong> sesiones</p>
+            </div>
+        </section>
+
+        <section class="video-section">
+            <h3>Video Tutorial</h3>
+            <div class="video-container">
+                <iframe
+                    src="https://drive.google.com/file/d/1xMTOKrzBaOSMO6Spv-xQ66UjI77ubw66/preview"
+                    width="100%"
+                    height="480"
+                    allow="autoplay"
+                    allowfullscreen
+                    title="OSI Capa 5 - Sesion">
+                </iframe>
+            </div>
+        </section>
+
+        <nav class="page-nav">
+            <a href="osi-layer4.html" class="prev">← Capa 4 - Transporte</a>
+            <a href="osi-layer6.html" class="next">Capa 6 - Presentacion →</a>
+        </nav>
+    </main>
+
+    <footer class="footer">
+        <p>Guia de Estudio CompTIA Network+ N10-009</p>
+        <div class="footer-links">
+            <a href="../index.html">Volver al Inicio</a>
+            <a href="osi-layer6.html">Siguiente: Capa 6</a>
+        </div>
+    </footer>
+</body>
+</html>

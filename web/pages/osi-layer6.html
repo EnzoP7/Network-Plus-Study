@@ -1,0 +1,291 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Capa 6 - Presentacion | Modelo OSI - CompTIA Network+</title>
+    <link rel="stylesheet" href="../css/styles.css">
+</head>
+<body>
+    <nav class="navbar">
+        <a href="../index.html" class="logo">
+            <div class="logo-icon">N+</div>
+            <div class="logo-text">CompTIA <span>Network+</span></div>
+        </a>
+        <ul class="nav-links">
+            <li><a href="../index.html">Inicio</a></li>
+            <li><a href="network-fundamentals.html" class="active">Fundamentos</a></li>
+            <li><a href="network-implementation.html">Implementacion</a></li>
+            <li><a href="network-operations.html">Operaciones</a></li>
+            <li><a href="network-security.html">Seguridad</a></li>
+            <li><a href="network-troubleshooting.html">Troubleshooting</a></li>
+        </ul>
+    </nav>
+
+    <header class="page-header">
+        <div class="container">
+            <div class="breadcrumb">
+                <a href="../index.html">Inicio</a> / <a href="network-fundamentals.html">Fundamentos</a> / <a href="osi-model.html">Modelo OSI</a> / Capa 6
+            </div>
+            <h1>Capa 6 - Presentacion (Presentation Layer)</h1>
+            <p class="subtitle">Formateo de datos y cifrado</p>
+            <div style="margin-top: 1rem;">
+                <span class="tag tag-layer6">Capa 6</span>
+                <span class="tag">PDU: Datos</span>
+            </div>
+        </div>
+    </header>
+
+    <main class="container">
+        <section class="content-section">
+            <h2>Concepto Clave</h2>
+            <p>La <strong>Capa 6 - Presentacion</strong> se encarga de <strong>formatear y cifrar los datos</strong> para que puedan ser entendidos y protegidos entre sistemas diferentes. Su funcion principal es asegurar que los datos sean <strong>legibles</strong> y <strong>seguros</strong> antes de llegar a la capa de aplicacion.</p>
+
+            <div class="analogy-box">
+                <h4>Analogia del Mundo Real</h4>
+                <p>La capa 6 es como un <strong>traductor y una caja fuerte</strong> al mismo tiempo:</p>
+                <ul>
+                    <li><strong>Traduce</strong> el mensaje para que todos lo entiendan (formato)</li>
+                    <li><strong>Lo guarda bajo llave</strong> para que nadie mas lo lea (cifrado)</li>
+                </ul>
+            </div>
+        </section>
+
+        <section class="content-section">
+            <h2>Funciones Clave de la Capa 6</h2>
+            <p>Si ves estas palabras en el examen, piensa automaticamente en <strong>Capa 6</strong>:</p>
+
+            <div class="exam-tip">
+                <h4>Palabras Clave para el Examen</h4>
+                <p><strong>Formateo de datos</strong> | <strong>Cifrado / Encriptacion</strong></p>
+            </div>
+
+            <div class="component-grid">
+                <div class="component-item">
+                    <h4>1. Formateo de Datos</h4>
+                    <p>Define <strong>como se representan los datos</strong> para que distintos dispositivos puedan interpretarlos correctamente.</p>
+                </div>
+                <div class="component-item">
+                    <h4>2. Cifrado de Datos</h4>
+                    <p>Protege la informacion mediante <strong>encriptacion</strong> para garantizar confidencialidad.</p>
+                </div>
+                <div class="component-item">
+                    <h4>3. Compresion</h4>
+                    <p><strong>Reduce el tamano</strong> de los datos para transmision mas eficiente.</p>
+                </div>
+            </div>
+        </section>
+
+        <section class="content-section">
+            <h2>1. Formateo de Datos</h2>
+            <p>La capa de presentacion define <strong>como se representan los datos</strong>, para que distintos dispositivos y sistemas puedan interpretarlos correctamente.</p>
+
+            <h3>Formatos de Texto</h3>
+            <table class="comparison-table">
+                <thead>
+                    <tr>
+                        <th>Formato</th>
+                        <th>Descripcion</th>
+                        <th>Ejemplo</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td><strong>ASCII</strong></td>
+                        <td>American Standard Code for Information Interchange</td>
+                        <td>Letra A = 65</td>
+                    </tr>
+                    <tr>
+                        <td><strong>Unicode</strong></td>
+                        <td>Estandar universal de caracteres</td>
+                        <td>Soporta emojis, otros idiomas</td>
+                    </tr>
+                    <tr>
+                        <td><strong>EBCDIC</strong></td>
+                        <td>Extended Binary Coded Decimal Interchange Code</td>
+                        <td>Usado en mainframes IBM</td>
+                    </tr>
+                </tbody>
+            </table>
+
+            <h3>Formatos Graficos</h3>
+            <div class="component-grid">
+                <div class="component-item">
+                    <h4>Imagenes</h4>
+                    <ul>
+                        <li><strong>GIF</strong> - Animaciones simples</li>
+                        <li><strong>JPEG</strong> - Fotografias</li>
+                        <li><strong>PNG</strong> - Imagenes con transparencia</li>
+                        <li><strong>SVG</strong> - Graficos vectoriales</li>
+                        <li><strong>TIF</strong> - Alta calidad, impresion</li>
+                    </ul>
+                </div>
+                <div class="component-item">
+                    <h4>Video</h4>
+                    <ul>
+                        <li><strong>MP4</strong> - El mas comun</li>
+                        <li><strong>MPEG</strong> - Estandar de video</li>
+                        <li><strong>MOV</strong> - Formato Apple</li>
+                        <li><strong>AVI</strong> - Formato Windows</li>
+                    </ul>
+                </div>
+            </div>
+
+            <div class="info-box">
+                <h4>Todo Son Unos y Ceros</h4>
+                <p>Aunque todo sea <strong>unos y ceros</strong>, el <strong>formato</strong> le dice al sistema si eso es texto, una imagen o un video.</p>
+            </div>
+        </section>
+
+        <section class="content-section">
+            <h2>2. Lenguajes de Formato</h2>
+            <p>Los lenguajes de presentacion indican <strong>como mostrar los datos</strong>:</p>
+
+            <div class="component-grid">
+                <div class="component-item">
+                    <h4>HTML</h4>
+                    <p>Define estructura de paginas web</p>
+                </div>
+                <div class="component-item">
+                    <h4>XML</h4>
+                    <p>Intercambio de datos estructurados</p>
+                </div>
+                <div class="component-item">
+                    <h4>PHP</h4>
+                    <p>Generacion dinamica de contenido</p>
+                </div>
+                <div class="component-item">
+                    <h4>JavaScript</h4>
+                    <p>Interactividad en navegadores</p>
+                </div>
+            </div>
+
+            <div class="info-box">
+                <h4>Ejemplo de Presentacion</h4>
+                <p>HTML toma texto ASCII y dice:</p>
+                <ul>
+                    <li>Esto va en <strong>negrita</strong></li>
+                    <li>Esto va <u>subrayado</u></li>
+                    <li>Este texto va mas grande</li>
+                </ul>
+                <p>Eso es <strong>presentacion</strong>, no aplicacion.</p>
+            </div>
+        </section>
+
+        <section class="content-section">
+            <h2>3. Cifrado de Datos</h2>
+            <p>La capa 6 tambien protege la informacion mediante <strong>encriptacion</strong>.</p>
+
+            <div class="component-grid">
+                <div class="component-item">
+                    <h4>Objetivo del Cifrado</h4>
+                    <ul>
+                        <li>Garantizar <strong>confidencialidad</strong></li>
+                        <li>Evitar que terceros lean los datos en transito</li>
+                        <li>Proteger datos almacenados</li>
+                    </ul>
+                </div>
+                <div class="component-item">
+                    <h4>Protocolos Clave</h4>
+                    <ul>
+                        <li><strong>TLS</strong> - Transport Layer Security</li>
+                        <li><strong>SSL</strong> - Secure Sockets Layer (obsoleto)</li>
+                    </ul>
+                    <span class="exam-note">El candado del navegador = TLS</span>
+                </div>
+            </div>
+
+            <div class="warning-box">
+                <h4>Ejemplo Clasico de Cifrado</h4>
+                <p>El <strong>candado</strong> del navegador web protege usuarios, contrasenas y tarjetas de credito.<br>
+                <strong>Cifrar datos = presentarlos de forma ilegible</strong> para cualquiera que no este autorizado.</p>
+            </div>
+        </section>
+
+        <section class="content-section">
+            <h2>Regla Mental para el Examen</h2>
+
+            <table class="comparison-table">
+                <thead>
+                    <tr>
+                        <th>Si Ves Esto...</th>
+                        <th>Piensa en...</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td>Formato de datos</td>
+                        <td><strong>Capa 6</strong></td>
+                    </tr>
+                    <tr>
+                        <td>Cifrado / TLS / SSL</td>
+                        <td><strong>Capa 6</strong></td>
+                    </tr>
+                    <tr>
+                        <td>Texto (ASCII, Unicode)</td>
+                        <td><strong>Capa 6</strong></td>
+                    </tr>
+                    <tr>
+                        <td>Imagenes (JPEG, PNG, GIF)</td>
+                        <td><strong>Capa 6</strong></td>
+                    </tr>
+                    <tr>
+                        <td>Video (MP4, MPEG)</td>
+                        <td><strong>Capa 6</strong></td>
+                    </tr>
+                    <tr>
+                        <td>Compresion de datos</td>
+                        <td><strong>Capa 6</strong></td>
+                    </tr>
+                </tbody>
+            </table>
+        </section>
+
+        <section class="content-section">
+            <h2>Puntos Clave para el Examen</h2>
+
+            <div class="exam-tip">
+                <h4>Resumen Rapido para Memorizar</h4>
+                <ul>
+                    <li><strong>Capa 6 = Presentacion</strong></li>
+                    <li>Funciones clave = <strong>formateo + cifrado</strong></li>
+                    <li>Ejemplos = <strong>ASCII, Unicode, HTML, JPEG, MP4, TLS, SSL</strong></li>
+                    <li>Enfoque = <strong>como se ve y como se protege el dato</strong></li>
+                </ul>
+            </div>
+
+            <div class="exam-tip">
+                <h4>TLS/SSL = Capa 6</h4>
+                <p>Cuando veas cifrado de comunicaciones, piensa en Capa 6 - Presentacion.</p>
+            </div>
+        </section>
+
+        <section class="video-section">
+            <h3>Video Tutorial</h3>
+            <div class="video-container">
+                <iframe
+                    src="https://drive.google.com/file/d/1wOoM-dKssPvkWyPPMj-ymGcf9nu0i56n/preview"
+                    width="100%"
+                    height="480"
+                    allow="autoplay"
+                    allowfullscreen
+                    title="OSI Capa 6 - Presentacion">
+                </iframe>
+            </div>
+        </section>
+
+        <nav class="page-nav">
+            <a href="osi-layer5.html" class="prev">← Capa 5 - Sesion</a>
+            <a href="osi-layer7.html" class="next">Capa 7 - Aplicacion →</a>
+        </nav>
+    </main>
+
+    <footer class="footer">
+        <p>Guia de Estudio CompTIA Network+ N10-009</p>
+        <div class="footer-links">
+            <a href="../index.html">Volver al Inicio</a>
+            <a href="osi-layer7.html">Siguiente: Capa 7</a>
+        </div>
+    </footer>
+</body>
+</html>

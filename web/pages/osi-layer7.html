@@ -1,0 +1,339 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Capa 7 - Aplicacion | Modelo OSI - CompTIA Network+</title>
+    <link rel="stylesheet" href="../css/styles.css">
+</head>
+<body>
+    <nav class="navbar">
+        <a href="../index.html" class="logo">
+            <div class="logo-icon">N+</div>
+            <div class="logo-text">CompTIA <span>Network+</span></div>
+        </a>
+        <ul class="nav-links">
+            <li><a href="../index.html">Inicio</a></li>
+            <li><a href="network-fundamentals.html" class="active">Fundamentos</a></li>
+            <li><a href="network-implementation.html">Implementacion</a></li>
+            <li><a href="network-operations.html">Operaciones</a></li>
+            <li><a href="network-security.html">Seguridad</a></li>
+            <li><a href="network-troubleshooting.html">Troubleshooting</a></li>
+        </ul>
+    </nav>
+
+    <header class="page-header">
+        <div class="container">
+            <div class="breadcrumb">
+                <a href="../index.html">Inicio</a> / <a href="network-fundamentals.html">Fundamentos</a> / <a href="osi-model.html">Modelo OSI</a> / Capa 7
+            </div>
+            <h1>Capa 7 - Aplicacion (Application Layer)</h1>
+            <p class="subtitle">Servicios de red para el usuario</p>
+            <div style="margin-top: 1rem;">
+                <span class="tag tag-layer7">Capa 7</span>
+                <span class="tag">PDU: Datos</span>
+            </div>
+        </div>
+    </header>
+
+    <main class="container">
+        <section class="content-section">
+            <h2>Concepto Clave</h2>
+            <p>La <strong>Capa 7 - Aplicacion</strong> proporciona <strong>servicios de red directamente a las aplicaciones del usuario</strong>, permitiendo la <strong>interaccion entre el usuario, el sistema operativo y la red</strong>. Aqui operan los <strong>protocolos de alto nivel</strong> que hacen posible servicios como correo, web, archivos y acceso remoto.</p>
+
+            <div class="warning-box">
+                <h4>Aclaracion CRITICA para el Examen</h4>
+                <p>Cuando OSI habla de <strong>aplicacion</strong>, <strong>NO</strong> se refiere a Chrome, Word o Outlook.<br>
+                Se refiere a los <strong>protocolos de red</strong> que esas aplicaciones usan por debajo.</p>
+                <p style="margin-top: 0.5rem;"><strong>Esto es una trampa clasica de Network+.</strong></p>
+            </div>
+
+            <div class="analogy-box">
+                <h4>Analogia del Mundo Real</h4>
+                <p>La capa 7 es como el <strong>mostrador de atencion al cliente</strong>:</p>
+                <ul>
+                    <li>El usuario pide un servicio (web, mail, archivos)</li>
+                    <li>El sistema sabe <strong>que servicio usar</strong> y <strong>como solicitarlo</strong></li>
+                    <li>Todo lo demas ocurre en capas inferiores</li>
+                </ul>
+            </div>
+        </section>
+
+        <section class="content-section">
+            <h2>Funciones Principales de la Capa 7</h2>
+
+            <div class="component-grid">
+                <div class="component-item">
+                    <h4>1. Servicios de Aplicacion</h4>
+                    <p>Servicios de red reutilizables por multiples aplicaciones:</p>
+                    <ul>
+                        <li>Transferencia de archivos</li>
+                        <li>Correo electronico</li>
+                        <li>Navegacion web</li>
+                        <li>Acceso remoto</li>
+                        <li>Gestion de red</li>
+                        <li>Procesos cliente-servidor</li>
+                    </ul>
+                </div>
+                <div class="component-item">
+                    <h4>2. Publicidad de Servicios</h4>
+                    <p>Los dispositivos anuncian <strong>que servicios ofrecen</strong> en la red:</p>
+                    <ul>
+                        <li>Una impresora que anuncia disponibilidad</li>
+                        <li>Un servidor de archivos que publica recursos</li>
+                        <li>Servicios gestionados por Active Directory</li>
+                    </ul>
+                    <span class="exam-note">Permite descubrimiento automatico</span>
+                </div>
+            </div>
+        </section>
+
+        <section class="content-section">
+            <h2>Protocolos Tipicos de Capa 7</h2>
+            <p>Estos protocolos son <strong>MUY IMPORTANTES</strong> para el examen:</p>
+
+            <h3>Correo Electronico</h3>
+            <table class="comparison-table">
+                <thead>
+                    <tr>
+                        <th>Protocolo</th>
+                        <th>Funcion</th>
+                        <th>Puerto</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td><strong>SMTP</strong></td>
+                        <td>Envio de correos</td>
+                        <td>25 / 587</td>
+                    </tr>
+                    <tr>
+                        <td><strong>POP3</strong></td>
+                        <td>Descarga de correos (elimina del servidor)</td>
+                        <td>110</td>
+                    </tr>
+                    <tr>
+                        <td><strong>IMAP</strong></td>
+                        <td>Acceso remoto al buzon (sincronizado)</td>
+                        <td>143</td>
+                    </tr>
+                </tbody>
+            </table>
+
+            <h3>Web</h3>
+            <table class="comparison-table">
+                <thead>
+                    <tr>
+                        <th>Protocolo</th>
+                        <th>Funcion</th>
+                        <th>Puerto</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td><strong>HTTP</strong></td>
+                        <td>Navegacion web (sin cifrar)</td>
+                        <td>80</td>
+                    </tr>
+                    <tr>
+                        <td><strong>HTTPS</strong></td>
+                        <td>Navegacion web (cifrada con TLS)</td>
+                        <td>443</td>
+                    </tr>
+                </tbody>
+            </table>
+
+            <h3>Resolucion de Nombres</h3>
+            <table class="comparison-table">
+                <thead>
+                    <tr>
+                        <th>Protocolo</th>
+                        <th>Funcion</th>
+                        <th>Puerto</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td><strong>DNS</strong></td>
+                        <td>Traduce nombres de dominio a IP</td>
+                        <td>53</td>
+                    </tr>
+                </tbody>
+            </table>
+
+            <h3>Transferencia de Archivos</h3>
+            <table class="comparison-table">
+                <thead>
+                    <tr>
+                        <th>Protocolo</th>
+                        <th>Funcion</th>
+                        <th>Puerto</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td><strong>FTP</strong></td>
+                        <td>Transferencia de archivos (sin cifrar)</td>
+                        <td>20/21</td>
+                    </tr>
+                    <tr>
+                        <td><strong>FTPS</strong></td>
+                        <td>FTP con TLS</td>
+                        <td>990</td>
+                    </tr>
+                    <tr>
+                        <td><strong>SFTP</strong></td>
+                        <td>FTP sobre SSH</td>
+                        <td>22</td>
+                    </tr>
+                </tbody>
+            </table>
+
+            <h3>Acceso Remoto</h3>
+            <table class="comparison-table">
+                <thead>
+                    <tr>
+                        <th>Protocolo</th>
+                        <th>Funcion</th>
+                        <th>Puerto</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td><strong>Telnet</strong></td>
+                        <td>Acceso remoto (sin cifrar - INSEGURO)</td>
+                        <td>23</td>
+                    </tr>
+                    <tr>
+                        <td><strong>SSH</strong></td>
+                        <td>Acceso remoto seguro (cifrado)</td>
+                        <td>22</td>
+                    </tr>
+                </tbody>
+            </table>
+
+            <h3>Gestion de Red</h3>
+            <table class="comparison-table">
+                <thead>
+                    <tr>
+                        <th>Protocolo</th>
+                        <th>Funcion</th>
+                        <th>Puerto</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td><strong>SNMP</strong></td>
+                        <td>Monitoreo y gestion de dispositivos de red</td>
+                        <td>161/162</td>
+                    </tr>
+                    <tr>
+                        <td><strong>DHCP</strong></td>
+                        <td>Asignacion automatica de IP</td>
+                        <td>67/68</td>
+                    </tr>
+                </tbody>
+            </table>
+        </section>
+
+        <section class="content-section">
+            <h2>Regla Directa para el Examen</h2>
+
+            <div class="exam-tip">
+                <h4>Si Ves Protocolos que el Usuario "Usa"</h4>
+                <p>Casi siempre es <strong>Capa 7 - Aplicacion</strong></p>
+            </div>
+
+            <div class="component-grid">
+                <div class="component-item">
+                    <h4>Capa 7</h4>
+                    <ul>
+                        <li>HTTP / HTTPS</li>
+                        <li>FTP / SFTP / FTPS</li>
+                        <li>SMTP / POP3 / IMAP</li>
+                        <li>DNS / DHCP</li>
+                        <li>SSH / Telnet</li>
+                        <li>SNMP</li>
+                    </ul>
+                </div>
+                <div class="component-item">
+                    <h4>NO es Capa 7</h4>
+                    <ul>
+                        <li>Chrome (es una aplicacion de usuario)</li>
+                        <li>Outlook (es una aplicacion de usuario)</li>
+                        <li>Word (es una aplicacion de usuario)</li>
+                    </ul>
+                    <span class="exam-note">Recuerda: protocolos, no programas</span>
+                </div>
+            </div>
+        </section>
+
+        <section class="content-section">
+            <h2>Dispositivos de Capa 7</h2>
+
+            <div class="component-grid">
+                <div class="component-item">
+                    <h4>Firewall L7 / WAF</h4>
+                    <p>Inspecciona contenido de aplicacion (URLs, headers HTTP)</p>
+                </div>
+                <div class="component-item">
+                    <h4>Proxy</h4>
+                    <p>Intermediario para solicitudes de aplicacion</p>
+                </div>
+                <div class="component-item">
+                    <h4>Load Balancer L7</h4>
+                    <p>Distribuye trafico basado en contenido de aplicacion</p>
+                </div>
+            </div>
+        </section>
+
+        <section class="content-section">
+            <h2>Puntos Clave para el Examen</h2>
+
+            <div class="exam-tip">
+                <h4>Resumen Rapido para Memorizar</h4>
+                <ul>
+                    <li><strong>Capa 7 = Aplicacion</strong></li>
+                    <li>Funcion = <strong>servicios de red para el usuario</strong></li>
+                    <li><strong>No son programas, son PROTOCOLOS</strong></li>
+                    <li>Ejemplos clave = <strong>HTTP, HTTPS, DNS, FTP, SMTP, POP3, IMAP, SSH, SNMP</strong></li>
+                    <li>Concepto extra = <strong>publicidad de servicios</strong></li>
+                </ul>
+            </div>
+
+            <div class="exam-tip">
+                <h4>Trampa Comun</h4>
+                <p>Capa 7 ≠ Chrome, Word, Outlook<br>
+                Capa 7 = HTTP, SMTP, DNS (los protocolos que usan esos programas)</p>
+            </div>
+        </section>
+
+        <section class="video-section">
+            <h3>Video Tutorial</h3>
+            <div class="video-container">
+                <iframe
+                    src="https://drive.google.com/file/d/1SeidDiXXk9wi8anxOtY4WckXBWK_hmkK/preview"
+                    width="100%"
+                    height="480"
+                    allow="autoplay"
+                    allowfullscreen
+                    title="OSI Capa 7 - Aplicacion">
+                </iframe>
+            </div>
+        </section>
+
+        <nav class="page-nav">
+            <a href="osi-layer6.html" class="prev">← Capa 6 - Presentacion</a>
+            <a href="osi-encapsulation.html" class="next">Encapsulacion y Desencapsulacion →</a>
+        </nav>
+    </main>
+
+    <footer class="footer">
+        <p>Guia de Estudio CompTIA Network+ N10-009</p>
+        <div class="footer-links">
+            <a href="../index.html">Volver al Inicio</a>
+            <a href="osi-encapsulation.html">Siguiente: Encapsulacion</a>
+        </div>
+    </footer>
+</body>
+</html>

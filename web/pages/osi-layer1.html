@@ -1,0 +1,273 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Capa 1 - Fisica | Modelo OSI - CompTIA Network+</title>
+    <link rel="stylesheet" href="../css/styles.css">
+</head>
+<body>
+    <nav class="navbar">
+        <a href="../index.html" class="logo">
+            <div class="logo-icon">N+</div>
+            <div class="logo-text">CompTIA <span>Network+</span></div>
+        </a>
+        <ul class="nav-links">
+            <li><a href="../index.html">Inicio</a></li>
+            <li><a href="network-fundamentals.html" class="active">Fundamentos</a></li>
+            <li><a href="network-implementation.html">Implementacion</a></li>
+            <li><a href="network-operations.html">Operaciones</a></li>
+            <li><a href="network-security.html">Seguridad</a></li>
+            <li><a href="network-troubleshooting.html">Troubleshooting</a></li>
+        </ul>
+    </nav>
+
+    <header class="page-header">
+        <div class="container">
+            <div class="breadcrumb">
+                <a href="../index.html">Inicio</a> / <a href="network-fundamentals.html">Fundamentos</a> / <a href="osi-model.html">Modelo OSI</a> / Capa 1
+            </div>
+            <h1>Capa 1 - Fisica (Physical Layer)</h1>
+            <p class="subtitle">Transmision de bits a traves del medio fisico</p>
+            <div style="margin-top: 1rem;">
+                <span class="tag tag-layer1">Capa 1</span>
+                <span class="tag">PDU: Bits</span>
+            </div>
+        </div>
+    </header>
+
+    <main class="container">
+        <section class="content-section">
+            <h2>Concepto Clave</h2>
+            <p>La <strong>Capa 1 - Fisica</strong> del modelo OSI se encarga de la <strong>transmision de bits (0 y 1)</strong> a traves del medio. Define las <strong>caracteristicas fisicas, electricas y de senalizacion</strong> de la red: tipo de cable, voltajes, luz, radiofrecuencia, conectores y topologia fisica. No hay logica ni analisis: <strong>solo se envian y repiten bits</strong>.</p>
+
+            <div class="analogy-box">
+                <h4>Analogia del Mundo Real</h4>
+                <p>La capa fisica es como la <strong>carretera y los cables electricos</strong> de una ciudad. No decide a donde va el mensaje ni que significa; solo se asegura de que <strong>la senal viaje fisicamente</strong>. Si la carretera esta rota o el cable cortado, <strong>nada pasa</strong>, sin importar lo bueno que sea el mensaje.</p>
+            </div>
+        </section>
+
+        <section class="content-section">
+            <h2>Representacion de Bits por Medio</h2>
+            <p>Los datos en capa 1 se transmiten como <strong>bits</strong>. Cada medio tiene una forma diferente de representar estos unos y ceros:</p>
+
+            <table class="comparison-table">
+                <thead>
+                    <tr>
+                        <th>Medio</th>
+                        <th>Representacion de Bits</th>
+                        <th>Ejemplo</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td><strong>Cobre (UTP/STP)</strong></td>
+                        <td>Niveles de voltaje</td>
+                        <td>+5V = 1, 0V = 0</td>
+                    </tr>
+                    <tr>
+                        <td><strong>Fibra Optica</strong></td>
+                        <td>Presencia/ausencia de luz</td>
+                        <td>Luz encendida = 1, apagada = 0</td>
+                    </tr>
+                    <tr>
+                        <td><strong>Inalambrico</strong></td>
+                        <td>Ondas de radio</td>
+                        <td>Wi-Fi, Bluetooth, NFC</td>
+                    </tr>
+                </tbody>
+            </table>
+
+            <div class="exam-tip">
+                <h4>Punto Clave para el Examen</h4>
+                <p>Los datos en capa 1 siempre se llaman <strong>BITS</strong>. Recuerda: "Por favor, no tire la pizza de salchicha" - La P de "Por favor" = Physical = Bits</p>
+            </div>
+        </section>
+
+        <section class="content-section">
+            <h2>Cables y Conectores</h2>
+
+            <div class="component-grid">
+                <div class="component-item">
+                    <h4>Cables de Cobre</h4>
+                    <ul>
+                        <li><strong>Cat5e:</strong> Hasta 1 Gbps, 100m</li>
+                        <li><strong>Cat6:</strong> Hasta 10 Gbps (55m)</li>
+                        <li><strong>Cat6a:</strong> 10 Gbps a 100m</li>
+                        <li><strong>Coaxial:</strong> TV cable, redes antiguas</li>
+                    </ul>
+                </div>
+                <div class="component-item">
+                    <h4>Conectores</h4>
+                    <ul>
+                        <li><strong>RJ45:</strong> Ethernet (8 pines)</li>
+                        <li><strong>RJ11:</strong> Telefonia (6 pines)</li>
+                        <li><strong>LC, SC, ST:</strong> Fibra optica</li>
+                        <li><strong>BNC:</strong> Coaxial</li>
+                    </ul>
+                </div>
+            </div>
+
+            <h3>Estandares de Cableado TIA/EIA</h3>
+            <table class="comparison-table">
+                <thead>
+                    <tr>
+                        <th>Estandar</th>
+                        <th>Orden de Pines</th>
+                        <th>Uso</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td><strong>T568A</strong></td>
+                        <td>Blanco/Verde, Verde, Blanco/Naranja, Azul, Blanco/Azul, Naranja, Blanco/Marron, Marron</td>
+                        <td>Cables cruzados (un extremo)</td>
+                    </tr>
+                    <tr>
+                        <td><strong>T568B</strong></td>
+                        <td>Blanco/Naranja, Naranja, Blanco/Verde, Azul, Blanco/Azul, Verde, Blanco/Marron, Marron</td>
+                        <td>Mas comun, cables directos</td>
+                    </tr>
+                </tbody>
+            </table>
+
+            <div class="exam-tip">
+                <h4>Cable Directo vs Cruzado</h4>
+                <p><strong>Directo:</strong> T568B en ambos extremos (switch a PC)<br>
+                <strong>Cruzado:</strong> T568A en un extremo, T568B en otro (PC a PC, switch a switch)</p>
+            </div>
+        </section>
+
+        <section class="content-section">
+            <h2>Sincronizacion de Comunicaciones</h2>
+
+            <div class="component-grid">
+                <div class="component-item">
+                    <h4>Comunicacion Asincrona</h4>
+                    <p>Usa <strong>bit de inicio y parada</strong> para sincronizar. Como dejar un mensaje de voz: el receptor lo escucha despues.</p>
+                    <span class="exam-note">No hay reloj comun</span>
+                </div>
+                <div class="component-item">
+                    <h4>Comunicacion Sincrona</h4>
+                    <p>Usa un <strong>reloj comun</strong> entre emisor y receptor. Como una llamada telefonica en tiempo real.</p>
+                    <span class="exam-note">Ambos sincronizados por reloj</span>
+                </div>
+            </div>
+        </section>
+
+        <section class="content-section">
+            <h2>Uso del Ancho de Banda</h2>
+
+            <div class="component-grid">
+                <div class="component-item">
+                    <h4>Banda Base (Baseband)</h4>
+                    <p>Todo el ancho de banda para <strong>una sola transmision</strong>.</p>
+                    <ul>
+                        <li>Ejemplo: Red Ethernet</li>
+                        <li>Una senal a la vez</li>
+                        <li>Mayor velocidad por canal</li>
+                    </ul>
+                </div>
+                <div class="component-item">
+                    <h4>Banda Ancha (Broadband)</h4>
+                    <p>Ancho de banda <strong>dividido en canales</strong>.</p>
+                    <ul>
+                        <li>Ejemplo: TV por cable (200+ canales)</li>
+                        <li>Multiples senales simultaneas</li>
+                        <li>Cada canal tiene su frecuencia</li>
+                    </ul>
+                </div>
+            </div>
+
+            <h3>Multiplexacion</h3>
+            <p>Permite que <strong>varios dispositivos compartan el medio</strong>:</p>
+            <ul>
+                <li><strong>TDM (Time Division Multiplexing):</strong> Cada sesion usa franjas horarias dedicadas</li>
+                <li><strong>StatTDM:</strong> Asigna dinamicamente segun necesidad (mas eficiente)</li>
+                <li><strong>FDM (Frequency Division Multiplexing):</strong> Divide en canales de frecuencia</li>
+            </ul>
+        </section>
+
+        <section class="content-section">
+            <h2>Dispositivos de Capa 1</h2>
+            <p>Los dispositivos de capa 1 son <strong>"tontos"</strong>: lo que entra, sale. No analizan ni filtran.</p>
+
+            <div class="component-grid">
+                <div class="component-item">
+                    <h4>Hub (Concentrador)</h4>
+                    <p>Repite la senal a <strong>todos los puertos</strong>. Genera colisiones.</p>
+                    <span class="exam-note">Dispositivo obsoleto pero aparece en examen</span>
+                </div>
+                <div class="component-item">
+                    <h4>Repetidor</h4>
+                    <p><strong>Amplifica la senal</strong> para extender la distancia del cable.</p>
+                </div>
+                <div class="component-item">
+                    <h4>Convertidor de Medios</h4>
+                    <p>Convierte entre tipos de medios (ej: cobre a fibra).</p>
+                </div>
+                <div class="component-item">
+                    <h4>Cables y Conectores</h4>
+                    <p>El medio fisico en si: UTP, fibra, coaxial.</p>
+                </div>
+            </div>
+
+            <div class="warning-box">
+                <h4>Importante para el Examen</h4>
+                <p>Los dispositivos de Capa 1 <strong>simplemente repiten lo que reciben</strong>. No tienen inteligencia ni logica. Un hub envia todo a todos los puertos, a diferencia de un switch (Capa 2) que envia solo al puerto correcto.</p>
+            </div>
+        </section>
+
+        <section class="content-section">
+            <h2>Puntos Clave para el Examen</h2>
+
+            <div class="exam-tip">
+                <h4>PDU de Capa 1</h4>
+                <p>Los datos en capa 1 se llaman <strong>BITS</strong></p>
+            </div>
+
+            <div class="exam-tip">
+                <h4>Dispositivos Capa 1</h4>
+                <p>Hub, Repetidor, Cables, Conectores, Convertidores de medios</p>
+            </div>
+
+            <div class="exam-tip">
+                <h4>Estandares de Cableado</h4>
+                <p>TIA/EIA-568A y TIA/EIA-568B definen el orden de colores en conectores RJ45</p>
+            </div>
+
+            <div class="exam-tip">
+                <h4>Caracteristica Principal</h4>
+                <p>Capa 1 = <strong>Sin logica</strong>. Solo transmite senales fisicas (electricas, opticas, radio)</p>
+            </div>
+        </section>
+
+        <section class="video-section">
+            <h3>Video Tutorial</h3>
+            <div class="video-container">
+                <iframe
+                    src="https://drive.google.com/file/d/1GhTxSIXBnET8m1zQAjF_aXDppY_JjRFR/preview"
+                    width="100%"
+                    height="480"
+                    allow="autoplay"
+                    allowfullscreen
+                    title="OSI Capa 1 - Fisica">
+                </iframe>
+            </div>
+        </section>
+
+        <nav class="page-nav">
+            <a href="osi-model.html" class="prev">← Modelo OSI</a>
+            <a href="osi-layer2.html" class="next">Capa 2 - Enlace de Datos →</a>
+        </nav>
+    </main>
+
+    <footer class="footer">
+        <p>Guia de Estudio CompTIA Network+ N10-009</p>
+        <div class="footer-links">
+            <a href="../index.html">Volver al Inicio</a>
+            <a href="osi-layer2.html">Siguiente: Capa 2</a>
+        </div>
+    </footer>
+</body>
+</html>

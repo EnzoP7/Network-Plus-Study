@@ -1,0 +1,274 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Network Geography - CompTIA Network+</title>
+    <link rel="stylesheet" href="../css/styles.css">
+</head>
+<body>
+    <!-- Navigation -->
+    <nav class="navbar">
+        <a href="../index.html" class="logo">
+            <div class="logo-icon">N+</div>
+            <div class="logo-text">CompTIA <span>Network+</span></div>
+        </a>
+        <ul class="nav-links">
+            <li><a href="../index.html">Inicio</a></li>
+            <li><a href="network-fundamentals.html" class="active">Fundamentos</a></li>
+            <li><a href="network-implementation.html">Implementacion</a></li>
+            <li><a href="network-operations.html">Operaciones</a></li>
+            <li><a href="network-security.html">Seguridad</a></li>
+            <li><a href="network-troubleshooting.html">Troubleshooting</a></li>
+        </ul>
+    </nav>
+
+    <!-- Page Header -->
+    <header class="page-header">
+        <div class="container">
+            <div class="breadcrumb">
+                <a href="../index.html">Inicio</a> / <a href="network-fundamentals.html">Fundamentos</a> / Network Geography
+            </div>
+            <h1>Network Geography</h1>
+            <p class="subtitle">Clasificacion de redes segun su alcance geografico y area de cobertura</p>
+        </div>
+    </header>
+
+    <!-- Main Content -->
+    <main class="container">
+        <!-- Concept Overview -->
+        <section class="content-section">
+            <h2>Concepto Clave</h2>
+            <p>La geografia de red describe como se clasifican las redes segun su alcance geografico. Comprender estas clasificaciones es esencial para disenar, implementar y gestionar infraestructuras de red adecuadas para cada escenario.</p>
+
+            <div class="analogy-box">
+                <h4>Analogia del Mundo Real</h4>
+                <p>Piensa en diferentes niveles de transporte:</p>
+                <ul>
+                    <li><strong>PAN:</strong> Tu cuerpo y lo que llevas encima (telefono, reloj, auriculares)</li>
+                    <li><strong>LAN:</strong> Tu casa o edificio de oficinas</li>
+                    <li><strong>CAN:</strong> Un campus universitario o parque empresarial</li>
+                    <li><strong>MAN:</strong> El sistema de transporte de una ciudad</li>
+                    <li><strong>WAN:</strong> Red de carreteras entre ciudades y paises</li>
+                </ul>
+            </div>
+        </section>
+
+        <!-- Network Types -->
+        <section class="content-section">
+            <h2>Tipos de Redes por Alcance</h2>
+
+            <div class="component-grid">
+                <!-- PAN -->
+                <div class="component-item">
+                    <h4>PAN - Personal Area Network</h4>
+                    <p>Red de muy corto alcance (metros). Conecta dispositivos personales como:</p>
+                    <ul>
+                        <li>Smartphones</li>
+                        <li>Smartwatches</li>
+                        <li>Auriculares Bluetooth</li>
+                        <li>Teclados/Mouse inalambricos</li>
+                    </ul>
+                    <span class="exam-note">Tecnologias: Bluetooth, NFC, USB</span>
+                </div>
+
+                <!-- LAN -->
+                <div class="component-item">
+                    <h4>LAN - Local Area Network</h4>
+                    <p>Red local que cubre un area pequena como una oficina, piso o edificio.</p>
+                    <ul>
+                        <li>Alta velocidad (1-10+ Gbps)</li>
+                        <li>Baja latencia</li>
+                        <li>Administracion local</li>
+                        <li>Tecnologia principal: Ethernet</li>
+                    </ul>
+                    <span class="exam-note">Punto examen: La mas comun en entornos empresariales</span>
+                </div>
+
+                <!-- WLAN -->
+                <div class="component-item">
+                    <h4>WLAN - Wireless LAN</h4>
+                    <p>LAN inalambrica que usa Wi-Fi para conectar dispositivos sin cables.</p>
+                    <ul>
+                        <li>Estandar IEEE 802.11</li>
+                        <li>Diferentes bandas: 2.4 GHz, 5 GHz, 6 GHz</li>
+                        <li>Requiere Access Points</li>
+                    </ul>
+                    <span class="exam-note">Punto examen: Misma funcion que LAN pero sin cables</span>
+                </div>
+
+                <!-- CAN -->
+                <div class="component-item">
+                    <h4>CAN - Campus Area Network</h4>
+                    <p>Conecta multiples LANs dentro de un area geografica limitada como un campus.</p>
+                    <ul>
+                        <li>Universidades</li>
+                        <li>Parques empresariales</li>
+                        <li>Complejos hospitalarios</li>
+                        <li>Bases militares</li>
+                    </ul>
+                    <span class="exam-note">Punto examen: Multiples edificios, una organizacion</span>
+                </div>
+
+                <!-- MAN -->
+                <div class="component-item">
+                    <h4>MAN - Metropolitan Area Network</h4>
+                    <p>Cubre una ciudad o area metropolitana. Conecta LANs y CANs distantes.</p>
+                    <ul>
+                        <li>Alcance: 5-50 km</li>
+                        <li>Usa fibra optica generalmente</li>
+                        <li>Conecta sucursales en una ciudad</li>
+                        <li>Puede ser publica o privada</li>
+                    </ul>
+                    <span class="exam-note">Punto examen: Escala de ciudad</span>
+                </div>
+
+                <!-- WAN -->
+                <div class="component-item">
+                    <h4>WAN - Wide Area Network</h4>
+                    <p>Red de gran alcance que cubre paises o continentes. Internet es el ejemplo mas grande.</p>
+                    <ul>
+                        <li>Conecta LANs distantes geograficamente</li>
+                        <li>Usa multiples tecnologias</li>
+                        <li>Mayor latencia que LAN</li>
+                        <li>Generalmente opera por ISPs</li>
+                    </ul>
+                    <span class="exam-note">Punto examen: Internet es una WAN global</span>
+                </div>
+            </div>
+        </section>
+
+        <!-- Comparison Table -->
+        <section class="content-section">
+            <h2>Comparacion de Tipos de Red</h2>
+
+            <table class="comparison-table">
+                <thead>
+                    <tr>
+                        <th>Tipo</th>
+                        <th>Alcance</th>
+                        <th>Velocidad</th>
+                        <th>Ejemplo</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td><strong>PAN</strong></td>
+                        <td>1-10 metros</td>
+                        <td>Baja-Media</td>
+                        <td>Bluetooth entre telefono y auriculares</td>
+                    </tr>
+                    <tr>
+                        <td><strong>LAN</strong></td>
+                        <td>1 edificio</td>
+                        <td>Alta (1-10 Gbps)</td>
+                        <td>Red de oficina</td>
+                    </tr>
+                    <tr>
+                        <td><strong>WLAN</strong></td>
+                        <td>1 edificio</td>
+                        <td>Media-Alta</td>
+                        <td>Wi-Fi corporativo</td>
+                    </tr>
+                    <tr>
+                        <td><strong>CAN</strong></td>
+                        <td>Campus</td>
+                        <td>Alta</td>
+                        <td>Universidad</td>
+                    </tr>
+                    <tr>
+                        <td><strong>MAN</strong></td>
+                        <td>Ciudad</td>
+                        <td>Media-Alta</td>
+                        <td>Red metropolitana municipal</td>
+                    </tr>
+                    <tr>
+                        <td><strong>WAN</strong></td>
+                        <td>Global</td>
+                        <td>Variable</td>
+                        <td>Internet, red corporativa global</td>
+                    </tr>
+                </tbody>
+            </table>
+        </section>
+
+        <!-- Special Networks -->
+        <section class="content-section">
+            <h2>Redes Especiales</h2>
+
+            <div class="component-grid">
+                <!-- SAN -->
+                <div class="component-item">
+                    <h4>SAN - Storage Area Network</h4>
+                    <p>Red dedicada de alta velocidad para almacenamiento. No es una clasificacion geografica sino funcional.</p>
+                    <span class="exam-note">Usa Fibre Channel o iSCSI</span>
+                </div>
+
+                <!-- SDWAN -->
+                <div class="component-item">
+                    <h4>SD-WAN - Software Defined WAN</h4>
+                    <p>WAN gestionada por software que optimiza el trafico entre sucursales usando multiples conexiones.</p>
+                    <span class="exam-note">Punto examen: Simplifica gestion de WAN corporativa</span>
+                </div>
+
+                <!-- MPLS -->
+                <div class="component-item">
+                    <h4>MPLS</h4>
+                    <p>Multiprotocol Label Switching. Tecnologia WAN que usa etiquetas para enrutar trafico de forma eficiente.</p>
+                    <span class="exam-note">Punto examen: Alta calidad de servicio (QoS)</span>
+                </div>
+            </div>
+        </section>
+
+        <!-- Exam Tips -->
+        <section class="content-section">
+            <h2>Puntos Clave para el Examen</h2>
+
+            <div class="exam-tip">
+                <h4>Memoriza la jerarquia</h4>
+                <p>PAN → LAN → CAN → MAN → WAN (de menor a mayor alcance)</p>
+            </div>
+
+            <div class="exam-tip">
+                <h4>LAN vs WAN</h4>
+                <p>LAN = alta velocidad, baja latencia, local | WAN = menor velocidad, mayor latencia, distribuida</p>
+            </div>
+
+            <div class="exam-tip">
+                <h4>Pregunta tipica</h4>
+                <p>"Una empresa quiere conectar sus oficinas en diferentes ciudades..." → Respuesta: WAN</p>
+            </div>
+        </section>
+
+        <!-- Video Section -->
+        <section class="video-section">
+            <h3>Video Tutorial</h3>
+            <div class="video-container">
+                <iframe
+                    src="https://drive.google.com/file/d/10rjvPOJ3ptr91Xu0igZinjf3NPVja3CM/preview"
+                    width="100%"
+                    height="480"
+                    allow="autoplay"
+                    allowfullscreen
+                    title="Geografia de Red">
+                </iframe>
+            </div>
+        </section>
+
+        <!-- Navigation -->
+        <nav class="page-nav">
+            <a href="network-components.html" class="prev">← Network Components</a>
+            <a href="network-resources.html" class="next">Network Resources →</a>
+        </nav>
+    </main>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <p>Guia de Estudio CompTIA Network+ N10-009</p>
+        <div class="footer-links">
+            <a href="../index.html">Volver al Inicio</a>
+            <a href="network-resources.html">Siguiente Tema</a>
+        </div>
+    </footer>
+</body>
+</html>

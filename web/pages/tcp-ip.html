@@ -1,0 +1,514 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>TCP/IP y Protocolos - CompTIA Network+</title>
+    <link rel="stylesheet" href="../css/styles.css">
+</head>
+<body>
+    <!-- Navigation -->
+    <nav class="navbar">
+        <a href="../index.html" class="logo">
+            <div class="logo-icon">N+</div>
+            <div class="logo-text">CompTIA <span>Network+</span></div>
+        </a>
+        <ul class="nav-links">
+            <li><a href="../index.html">Inicio</a></li>
+            <li><a href="network-fundamentals.html" class="active">Fundamentos</a></li>
+            <li><a href="network-implementation.html">Implementacion</a></li>
+            <li><a href="network-operations.html">Operaciones</a></li>
+            <li><a href="network-security.html">Seguridad</a></li>
+            <li><a href="network-troubleshooting.html">Troubleshooting</a></li>
+        </ul>
+    </nav>
+
+    <!-- Page Header -->
+    <header class="page-header">
+        <div class="container">
+            <div class="breadcrumb">
+                <a href="../index.html">Inicio</a> / <a href="network-fundamentals.html">Fundamentos</a> / TCP/IP
+            </div>
+            <h1>TCP/IP y Protocolos</h1>
+            <p class="subtitle">El modelo practico de Internet y los protocolos fundamentales</p>
+        </div>
+    </header>
+
+    <!-- Main Content -->
+    <main class="container">
+        <!-- TCP/IP Model -->
+        <section class="content-section">
+            <h2>Modelo TCP/IP</h2>
+            <p>El modelo TCP/IP es el modelo practico usado en Internet. Tiene 4 capas (a veces 5) y es mas simple que OSI. Es el estandar real de las comunicaciones de red modernas.</p>
+
+            <table class="comparison-table">
+                <thead>
+                    <tr>
+                        <th>Capa TCP/IP</th>
+                        <th>Equivalente OSI</th>
+                        <th>Protocolos</th>
+                        <th>Funcion</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td><strong>4. Aplicacion</strong></td>
+                        <td>7, 6, 5</td>
+                        <td>HTTP, FTP, SMTP, DNS, SSH</td>
+                        <td>Servicios de usuario</td>
+                    </tr>
+                    <tr>
+                        <td><strong>3. Transporte</strong></td>
+                        <td>4</td>
+                        <td>TCP, UDP</td>
+                        <td>Entrega de datos</td>
+                    </tr>
+                    <tr>
+                        <td><strong>2. Internet</strong></td>
+                        <td>3</td>
+                        <td>IP, ICMP, ARP</td>
+                        <td>Enrutamiento</td>
+                    </tr>
+                    <tr>
+                        <td><strong>1. Acceso a Red</strong></td>
+                        <td>2, 1</td>
+                        <td>Ethernet, Wi-Fi</td>
+                        <td>Acceso fisico</td>
+                    </tr>
+                </tbody>
+            </table>
+        </section>
+
+        <!-- TCP vs UDP -->
+        <section class="content-section">
+            <h2>TCP vs UDP</h2>
+
+            <p>Los dos protocolos de transporte principales. Elegir entre ellos depende de si priorizas confiabilidad o velocidad.</p>
+
+            <table class="comparison-table">
+                <thead>
+                    <tr>
+                        <th>Caracteristica</th>
+                        <th>TCP</th>
+                        <th>UDP</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td><strong>Nombre</strong></td>
+                        <td>Transmission Control Protocol</td>
+                        <td>User Datagram Protocol</td>
+                    </tr>
+                    <tr>
+                        <td><strong>Conexion</strong></td>
+                        <td>Orientado a conexion</td>
+                        <td>Sin conexion</td>
+                    </tr>
+                    <tr>
+                        <td><strong>Confiabilidad</strong></td>
+                        <td>Garantiza entrega</td>
+                        <td>Best effort (no garantiza)</td>
+                    </tr>
+                    <tr>
+                        <td><strong>Orden</strong></td>
+                        <td>Entrega ordenada</td>
+                        <td>Sin orden garantizado</td>
+                    </tr>
+                    <tr>
+                        <td><strong>Velocidad</strong></td>
+                        <td>Mas lento (overhead)</td>
+                        <td>Mas rapido</td>
+                    </tr>
+                    <tr>
+                        <td><strong>Handshake</strong></td>
+                        <td>Si (3-way)</td>
+                        <td>No</td>
+                    </tr>
+                    <tr>
+                        <td><strong>Usos</strong></td>
+                        <td>Web, email, archivos</td>
+                        <td>Streaming, VoIP, DNS queries</td>
+                    </tr>
+                </tbody>
+            </table>
+
+            <h3>TCP Three-Way Handshake</h3>
+            <div class="diagram-container">
+                <pre style="text-align: left; color: var(--text-primary);">
+    Cliente                         Servidor
+       |                               |
+       |-------- SYN (seq=x) --------->|  1. Cliente inicia conexion
+       |                               |
+       |<----- SYN-ACK (seq=y, ack=x+1)|  2. Servidor responde
+       |                               |
+       |-------- ACK (ack=y+1) ------->|  3. Cliente confirma
+       |                               |
+       |====== CONEXION ESTABLECIDA ===|
+                </pre>
+            </div>
+
+            <div class="exam-tip">
+                <h4>Clave de Examen</h4>
+                <p>TCP = SYN, SYN-ACK, ACK (3-way handshake). Termina con FIN-ACK o RST.</p>
+            </div>
+        </section>
+
+        <!-- Common Protocols -->
+        <section class="content-section">
+            <h2>Protocolos Comunes y Puertos</h2>
+
+            <h3>Protocolos de Aplicacion</h3>
+            <table class="comparison-table">
+                <thead>
+                    <tr>
+                        <th>Protocolo</th>
+                        <th>Puerto</th>
+                        <th>TCP/UDP</th>
+                        <th>Descripcion</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td><strong>FTP</strong></td>
+                        <td>20 (datos), 21 (control)</td>
+                        <td>TCP</td>
+                        <td>Transferencia de archivos</td>
+                    </tr>
+                    <tr>
+                        <td><strong>SSH</strong></td>
+                        <td>22</td>
+                        <td>TCP</td>
+                        <td>Shell seguro, reemplazo de Telnet</td>
+                    </tr>
+                    <tr>
+                        <td><strong>Telnet</strong></td>
+                        <td>23</td>
+                        <td>TCP</td>
+                        <td>Terminal remoto (inseguro)</td>
+                    </tr>
+                    <tr>
+                        <td><strong>SMTP</strong></td>
+                        <td>25 (587 con TLS)</td>
+                        <td>TCP</td>
+                        <td>Envio de correo</td>
+                    </tr>
+                    <tr>
+                        <td><strong>DNS</strong></td>
+                        <td>53</td>
+                        <td>TCP/UDP</td>
+                        <td>Resolucion de nombres</td>
+                    </tr>
+                    <tr>
+                        <td><strong>DHCP</strong></td>
+                        <td>67 (server), 68 (client)</td>
+                        <td>UDP</td>
+                        <td>Asignacion automatica de IP</td>
+                    </tr>
+                    <tr>
+                        <td><strong>TFTP</strong></td>
+                        <td>69</td>
+                        <td>UDP</td>
+                        <td>Transferencia simple de archivos</td>
+                    </tr>
+                    <tr>
+                        <td><strong>HTTP</strong></td>
+                        <td>80</td>
+                        <td>TCP</td>
+                        <td>Web sin cifrar</td>
+                    </tr>
+                    <tr>
+                        <td><strong>POP3</strong></td>
+                        <td>110 (995 con TLS)</td>
+                        <td>TCP</td>
+                        <td>Recepcion de correo</td>
+                    </tr>
+                    <tr>
+                        <td><strong>NTP</strong></td>
+                        <td>123</td>
+                        <td>UDP</td>
+                        <td>Sincronizacion de tiempo</td>
+                    </tr>
+                    <tr>
+                        <td><strong>NetBIOS</strong></td>
+                        <td>137-139</td>
+                        <td>TCP/UDP</td>
+                        <td>Comparticion Windows legacy</td>
+                    </tr>
+                    <tr>
+                        <td><strong>IMAP</strong></td>
+                        <td>143 (993 con TLS)</td>
+                        <td>TCP</td>
+                        <td>Acceso a correo (sync)</td>
+                    </tr>
+                    <tr>
+                        <td><strong>SNMP</strong></td>
+                        <td>161 (traps: 162)</td>
+                        <td>UDP</td>
+                        <td>Gestion de red</td>
+                    </tr>
+                    <tr>
+                        <td><strong>LDAP</strong></td>
+                        <td>389 (636 con TLS)</td>
+                        <td>TCP</td>
+                        <td>Directorio (Active Directory)</td>
+                    </tr>
+                    <tr>
+                        <td><strong>HTTPS</strong></td>
+                        <td>443</td>
+                        <td>TCP</td>
+                        <td>Web cifrado (TLS)</td>
+                    </tr>
+                    <tr>
+                        <td><strong>SMB</strong></td>
+                        <td>445</td>
+                        <td>TCP</td>
+                        <td>Comparticion de archivos Windows</td>
+                    </tr>
+                    <tr>
+                        <td><strong>Syslog</strong></td>
+                        <td>514</td>
+                        <td>UDP</td>
+                        <td>Logs centralizados</td>
+                    </tr>
+                    <tr>
+                        <td><strong>SMTP TLS</strong></td>
+                        <td>587</td>
+                        <td>TCP</td>
+                        <td>Envio de correo seguro</td>
+                    </tr>
+                    <tr>
+                        <td><strong>RDP</strong></td>
+                        <td>3389</td>
+                        <td>TCP</td>
+                        <td>Escritorio remoto Windows</td>
+                    </tr>
+                </tbody>
+            </table>
+        </section>
+
+        <!-- ICMP and ARP -->
+        <section class="content-section">
+            <h2>Protocolos de Soporte</h2>
+
+            <div class="component-grid">
+                <div class="component-item">
+                    <h4>ICMP (Internet Control Message Protocol)</h4>
+                    <ul>
+                        <li>Mensajes de control y error</li>
+                        <li>Usado por ping y traceroute</li>
+                        <li>No transporta datos de aplicacion</li>
+                        <li>Tipos: Echo Request (8), Echo Reply (0)</li>
+                    </ul>
+                    <span class="exam-note">Ping = ICMP Echo Request/Reply</span>
+                </div>
+
+                <div class="component-item">
+                    <h4>ARP (Address Resolution Protocol)</h4>
+                    <ul>
+                        <li>Resuelve IP a direccion MAC</li>
+                        <li>Opera en capa 2-3</li>
+                        <li>Mantiene tabla ARP en cache</li>
+                        <li>ARP Request = broadcast, ARP Reply = unicast</li>
+                    </ul>
+                    <span class="exam-note">IP → MAC = ARP</span>
+                </div>
+
+                <div class="component-item">
+                    <h4>NDP (Neighbor Discovery Protocol)</h4>
+                    <ul>
+                        <li>Version IPv6 de ARP</li>
+                        <li>Descubre routers y vecinos</li>
+                        <li>Usa mensajes ICMPv6</li>
+                    </ul>
+                    <span class="exam-note">IPv6 usa NDP en lugar de ARP</span>
+                </div>
+
+                <div class="component-item">
+                    <h4>IGMP (Internet Group Management Protocol)</h4>
+                    <ul>
+                        <li>Gestion de grupos multicast</li>
+                        <li>Hosts se unen/salen de grupos</li>
+                        <li>Usado para streaming, videoconferencia</li>
+                    </ul>
+                    <span class="exam-note">Multicast = IGMP</span>
+                </div>
+            </div>
+        </section>
+
+        <!-- DHCP Process -->
+        <section class="content-section">
+            <h2>Proceso DHCP (DORA)</h2>
+
+            <p>DHCP asigna automaticamente direcciones IP a los clientes. El proceso se conoce como DORA.</p>
+
+            <div class="diagram-container">
+                <pre style="text-align: left; color: var(--text-primary);">
+    Cliente                         Servidor DHCP
+       |                                  |
+       |--- DISCOVER (broadcast) -------->|  D - Cliente busca servidor
+       |                                  |
+       |<------ OFFER (unicast) ----------|  O - Servidor ofrece IP
+       |                                  |
+       |--- REQUEST (broadcast) --------->|  R - Cliente acepta oferta
+       |                                  |
+       |<---- ACKNOWLEDGE (unicast) ------|  A - Servidor confirma
+       |                                  |
+       |==== IP ASIGNADA ================|
+                </pre>
+            </div>
+
+            <div class="exam-tip">
+                <h4>DORA</h4>
+                <p><strong>D</strong>iscover → <strong>O</strong>ffer → <strong>R</strong>equest → <strong>A</strong>cknowledge</p>
+            </div>
+        </section>
+
+        <!-- DNS -->
+        <section class="content-section">
+            <h2>DNS (Domain Name System)</h2>
+
+            <p>Traduce nombres de dominio a direcciones IP. Es jerarquico y distribuido.</p>
+
+            <h3>Tipos de Registros DNS</h3>
+            <table class="comparison-table">
+                <thead>
+                    <tr>
+                        <th>Registro</th>
+                        <th>Funcion</th>
+                        <th>Ejemplo</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td><strong>A</strong></td>
+                        <td>Nombre a IPv4</td>
+                        <td>www.ejemplo.com → 192.168.1.1</td>
+                    </tr>
+                    <tr>
+                        <td><strong>AAAA</strong></td>
+                        <td>Nombre a IPv6</td>
+                        <td>www.ejemplo.com → 2001:db8::1</td>
+                    </tr>
+                    <tr>
+                        <td><strong>CNAME</strong></td>
+                        <td>Alias de otro nombre</td>
+                        <td>mail.ejemplo.com → www.ejemplo.com</td>
+                    </tr>
+                    <tr>
+                        <td><strong>MX</strong></td>
+                        <td>Servidor de correo</td>
+                        <td>ejemplo.com → mail.ejemplo.com</td>
+                    </tr>
+                    <tr>
+                        <td><strong>PTR</strong></td>
+                        <td>IP a nombre (reverse)</td>
+                        <td>192.168.1.1 → www.ejemplo.com</td>
+                    </tr>
+                    <tr>
+                        <td><strong>NS</strong></td>
+                        <td>Servidor de nombres autoritativo</td>
+                        <td>ejemplo.com → ns1.ejemplo.com</td>
+                    </tr>
+                    <tr>
+                        <td><strong>SOA</strong></td>
+                        <td>Info autoritativa de zona</td>
+                        <td>Incluye serial, refresh, retry, expire</td>
+                    </tr>
+                    <tr>
+                        <td><strong>TXT</strong></td>
+                        <td>Texto arbitrario</td>
+                        <td>SPF records, verificaciones</td>
+                    </tr>
+                    <tr>
+                        <td><strong>SRV</strong></td>
+                        <td>Servicio especifico</td>
+                        <td>_sip._tcp.ejemplo.com</td>
+                    </tr>
+                </tbody>
+            </table>
+
+            <div class="exam-tip">
+                <h4>Registros mas preguntados</h4>
+                <p>A = IPv4 | AAAA = IPv6 | MX = Mail | CNAME = Alias | PTR = Reverse lookup</p>
+            </div>
+        </section>
+
+        <!-- Port Ranges -->
+        <section class="content-section">
+            <h2>Rangos de Puertos</h2>
+
+            <table class="comparison-table">
+                <thead>
+                    <tr>
+                        <th>Rango</th>
+                        <th>Nombre</th>
+                        <th>Uso</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td><strong>0-1023</strong></td>
+                        <td>Well-Known Ports</td>
+                        <td>Servicios estandar (HTTP, FTP, SSH)</td>
+                    </tr>
+                    <tr>
+                        <td><strong>1024-49151</strong></td>
+                        <td>Registered Ports</td>
+                        <td>Aplicaciones registradas</td>
+                    </tr>
+                    <tr>
+                        <td><strong>49152-65535</strong></td>
+                        <td>Dynamic/Private Ports</td>
+                        <td>Puertos efimeros de cliente</td>
+                    </tr>
+                </tbody>
+            </table>
+        </section>
+
+        <!-- Exam Points -->
+        <section class="content-section">
+            <h2>Puntos Clave para el Examen</h2>
+
+            <div class="exam-tip">
+                <h4>Memoriza estos puertos</h4>
+                <p>21-FTP, 22-SSH, 23-Telnet, 25-SMTP, 53-DNS, 80-HTTP, 443-HTTPS, 3389-RDP</p>
+            </div>
+
+            <div class="exam-tip">
+                <h4>TCP vs UDP - Cuando usar</h4>
+                <p>TCP = cuando necesitas garantia de entrega (web, email, archivos)<br>
+                UDP = cuando necesitas velocidad (streaming, VoIP, DNS queries)</p>
+            </div>
+
+            <div class="exam-tip">
+                <h4>DHCP DORA</h4>
+                <p>Discover (broadcast) → Offer → Request (broadcast) → Acknowledge</p>
+            </div>
+        </section>
+
+        <!-- Video Section -->
+        <section class="video-section">
+            <h3>Video Tutorial</h3>
+            <div class="video-placeholder">
+                <p>Espacio reservado para video educativo sobre TCP/IP y Protocolos</p>
+                <p style="margin-top: 1rem; font-size: 0.9rem;">Agrega un video sobre TCP/IP, puertos y protocolos</p>
+            </div>
+        </section>
+
+        <!-- Navigation -->
+        <nav class="page-nav">
+            <a href="osi-model.html" class="prev">← Modelo OSI</a>
+            <a href="ip-addressing.html" class="next">Direccionamiento IP →</a>
+        </nav>
+    </main>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <p>Guia de Estudio CompTIA Network+ N10-009</p>
+        <div class="footer-links">
+            <a href="../index.html">Volver al Inicio</a>
+            <a href="ip-addressing.html">Siguiente Tema</a>
+        </div>
+    </footer>
+</body>
+</html>

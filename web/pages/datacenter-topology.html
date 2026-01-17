@@ -1,0 +1,377 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Datacenter Topology - CompTIA Network+</title>
+    <link rel="stylesheet" href="../css/styles.css">
+</head>
+<body>
+    <!-- Navigation -->
+    <nav class="navbar">
+        <a href="../index.html" class="logo">
+            <div class="logo-icon">N+</div>
+            <div class="logo-text">CompTIA <span>Network+</span></div>
+        </a>
+        <ul class="nav-links">
+            <li><a href="../index.html">Inicio</a></li>
+            <li><a href="network-fundamentals.html" class="active">Fundamentos</a></li>
+            <li><a href="network-implementation.html">Implementacion</a></li>
+            <li><a href="network-operations.html">Operaciones</a></li>
+            <li><a href="network-security.html">Seguridad</a></li>
+            <li><a href="network-troubleshooting.html">Troubleshooting</a></li>
+        </ul>
+    </nav>
+
+    <!-- Page Header -->
+    <header class="page-header">
+        <div class="container">
+            <div class="breadcrumb">
+                <a href="../index.html">Inicio</a> / <a href="network-fundamentals.html">Fundamentos</a> / Datacenter Topology
+            </div>
+            <h1>Datacenter Topology</h1>
+            <p class="subtitle">Arquitectura y diseno de redes en centros de datos</p>
+        </div>
+    </header>
+
+    <!-- Main Content -->
+    <main class="container">
+        <!-- Concept Overview -->
+        <section class="content-section">
+            <h2>Que es un Data Center?</h2>
+            <p>Un centro de datos es una instalacion que contiene servidores, almacenamiento y equipos de red. Se usa para procesar, almacenar y distribuir grandes volumenes de datos. Pueden variar desde una sola sala hasta instalaciones gigantescas con miles de servidores.</p>
+
+            <div class="analogy-box">
+                <h4>Analogia del Mundo Real</h4>
+                <p>Piensa en un datacenter como una ciudad industrial:</p>
+                <ul>
+                    <li><strong>Servidores:</strong> Las fabricas que procesan datos</li>
+                    <li><strong>Almacenamiento:</strong> Los almacenes que guardan materiales</li>
+                    <li><strong>Red:</strong> Las calles y autopistas que conectan todo</li>
+                    <li><strong>Refrigeracion:</strong> El sistema de agua y aire de la ciudad</li>
+                    <li><strong>Energia:</strong> La red electrica que mantiene todo funcionando</li>
+                </ul>
+            </div>
+        </section>
+
+        <!-- Three-Tier Architecture -->
+        <section class="content-section">
+            <h2>Arquitectura de Tres Capas (Three-Tier)</h2>
+
+            <p>El modelo tradicional de datacenter utiliza tres capas jerarquicas. Este diseno ha sido el estandar por muchos anos.</p>
+
+            <div class="component-grid">
+                <!-- Core Layer -->
+                <div class="component-item">
+                    <h4>Capa Core (Nucleo)</h4>
+                    <ul>
+                        <li>Backbone de alta velocidad</li>
+                        <li>Conecta capas de distribucion</li>
+                        <li>Minimo procesamiento de paquetes</li>
+                        <li>Maxima velocidad y disponibilidad</li>
+                        <li>Routers/switches de alto rendimiento</li>
+                    </ul>
+                    <span class="exam-note">Objetivo: Transporte rapido sin latencia</span>
+                </div>
+
+                <!-- Distribution Layer -->
+                <div class="component-item">
+                    <h4>Capa Distribution (Distribucion)</h4>
+                    <ul>
+                        <li>Agrega conexiones de acceso</li>
+                        <li>Implementa politicas de red</li>
+                        <li>Enrutamiento entre VLANs</li>
+                        <li>Filtrado y seguridad (ACLs)</li>
+                        <li>Balanceo de carga</li>
+                    </ul>
+                    <span class="exam-note">Objetivo: Control y politicas</span>
+                </div>
+
+                <!-- Access Layer -->
+                <div class="component-item" style="grid-column: span 2;">
+                    <h4>Capa Access (Acceso)</h4>
+                    <ul>
+                        <li>Conecta dispositivos finales (servidores, usuarios)</li>
+                        <li>Switches de acceso</li>
+                        <li>VLANs y segmentacion</li>
+                        <li>PoE para dispositivos</li>
+                        <li>Seguridad de puerto</li>
+                    </ul>
+                    <span class="exam-note">Objetivo: Conectividad de endpoints</span>
+                </div>
+            </div>
+
+            <div class="exam-tip">
+                <h4>Jerarquia Three-Tier</h4>
+                <p><strong>Core</strong> (velocidad) → <strong>Distribution</strong> (politicas) → <strong>Access</strong> (endpoints)</p>
+            </div>
+        </section>
+
+        <!-- Spine-Leaf Architecture -->
+        <section class="content-section">
+            <h2>Arquitectura Spine-Leaf</h2>
+
+            <p>Diseno moderno de datacenter que reemplaza el modelo de tres capas con una arquitectura mas plana y escalable. Ideal para trafico Este-Oeste (servidor a servidor).</p>
+
+            <div class="component-grid">
+                <div class="component-item">
+                    <h4>Spine (Columna Vertebral)</h4>
+                    <ul>
+                        <li>Switches de alta capacidad</li>
+                        <li>No conectados entre si</li>
+                        <li>Conectados a TODOS los Leaf</li>
+                        <li>Solo enrutan trafico</li>
+                        <li>Agregar capacidad = agregar spines</li>
+                    </ul>
+                </div>
+                <div class="component-item">
+                    <h4>Leaf (Hojas)</h4>
+                    <ul>
+                        <li>Switches de acceso</li>
+                        <li>Conectados a TODOS los Spine</li>
+                        <li>Conectan servidores y storage</li>
+                        <li>No conectados entre si</li>
+                        <li>Agregar servidores = agregar leafs</li>
+                    </ul>
+                </div>
+            </div>
+
+            <h3>Ventajas de Spine-Leaf</h3>
+            <div class="component-grid">
+                <div class="component-item">
+                    <h4>Latencia Predecible</h4>
+                    <p>Siempre el mismo numero de saltos entre cualquier par de servidores (maximo 2)</p>
+                </div>
+                <div class="component-item">
+                    <h4>Escalabilidad</h4>
+                    <p>Agregar capacidad es simple: mas spines o mas leafs</p>
+                </div>
+                <div class="component-item">
+                    <h4>Trafico Este-Oeste</h4>
+                    <p>Optimizado para comunicacion servidor-servidor (comun en virtualizacion)</p>
+                </div>
+                <div class="component-item">
+                    <h4>Redundancia</h4>
+                    <p>Multiples caminos entre cualquier punto. No hay STP tradicional.</p>
+                </div>
+            </div>
+
+            <div class="exam-tip">
+                <h4>Clave de Examen</h4>
+                <p>Spine-Leaf = Datacenter moderno, latencia baja y predecible, trafico Este-Oeste</p>
+            </div>
+        </section>
+
+        <!-- Traffic Patterns -->
+        <section class="content-section">
+            <h2>Patrones de Trafico</h2>
+
+            <table class="comparison-table">
+                <thead>
+                    <tr>
+                        <th>Patron</th>
+                        <th>Descripcion</th>
+                        <th>Ejemplo</th>
+                        <th>Arquitectura Optima</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td><strong>Norte-Sur</strong></td>
+                        <td>Trafico que entra/sale del datacenter</td>
+                        <td>Usuario accediendo a un sitio web</td>
+                        <td>Three-Tier tradicional</td>
+                    </tr>
+                    <tr>
+                        <td><strong>Este-Oeste</strong></td>
+                        <td>Trafico entre servidores internos</td>
+                        <td>App server consultando DB server</td>
+                        <td>Spine-Leaf</td>
+                    </tr>
+                </tbody>
+            </table>
+
+            <div class="exam-tip">
+                <h4>Tendencia Actual</h4>
+                <p>El trafico Este-Oeste ha crecido enormemente con virtualizacion y microservicios. Por eso Spine-Leaf es el diseno preferido en datacenters modernos.</p>
+            </div>
+        </section>
+
+        <!-- Colocation and Tiers -->
+        <section class="content-section">
+            <h2>Tipos de Datacenter</h2>
+
+            <div class="component-grid">
+                <div class="component-item">
+                    <h4>On-Premises (Privado)</h4>
+                    <p>Datacenter propio de la organizacion. Control total pero alto costo.</p>
+                </div>
+                <div class="component-item">
+                    <h4>Colocation (Colo)</h4>
+                    <p>Espacio alquilado en datacenter de terceros. La empresa pone sus equipos.</p>
+                </div>
+                <div class="component-item">
+                    <h4>Cloud (Nube)</h4>
+                    <p>Infraestructura alquilada bajo demanda (AWS, Azure, GCP).</p>
+                </div>
+                <div class="component-item">
+                    <h4>Edge</h4>
+                    <p>Pequenos datacenters cerca de los usuarios para baja latencia.</p>
+                </div>
+            </div>
+
+            <h3>Clasificacion por Tiers (Uptime Institute)</h3>
+            <table class="comparison-table">
+                <thead>
+                    <tr>
+                        <th>Tier</th>
+                        <th>Uptime</th>
+                        <th>Downtime/Ano</th>
+                        <th>Caracteristicas</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td><strong>Tier I</strong></td>
+                        <td>99.671%</td>
+                        <td>28.8 horas</td>
+                        <td>Sin redundancia</td>
+                    </tr>
+                    <tr>
+                        <td><strong>Tier II</strong></td>
+                        <td>99.741%</td>
+                        <td>22 horas</td>
+                        <td>Redundancia parcial</td>
+                    </tr>
+                    <tr>
+                        <td><strong>Tier III</strong></td>
+                        <td>99.982%</td>
+                        <td>1.6 horas</td>
+                        <td>Mantenimiento sin caidas</td>
+                    </tr>
+                    <tr>
+                        <td><strong>Tier IV</strong></td>
+                        <td>99.995%</td>
+                        <td>26 minutos</td>
+                        <td>Tolerante a fallos</td>
+                    </tr>
+                </tbody>
+            </table>
+        </section>
+
+        <!-- Datacenter Components -->
+        <section class="content-section">
+            <h2>Componentes de Infraestructura</h2>
+
+            <div class="component-grid">
+                <div class="component-item">
+                    <h4>PDU (Power Distribution Unit)</h4>
+                    <p>Distribuye energia electrica a los racks de servidores</p>
+                </div>
+                <div class="component-item">
+                    <h4>UPS (Uninterruptible Power Supply)</h4>
+                    <p>Baterias que mantienen operacion durante cortes electricos</p>
+                </div>
+                <div class="component-item">
+                    <h4>Generadores</h4>
+                    <p>Backup de energia a largo plazo si falla la red electrica</p>
+                </div>
+                <div class="component-item">
+                    <h4>HVAC</h4>
+                    <p>Sistema de refrigeracion y control de temperatura/humedad</p>
+                </div>
+                <div class="component-item">
+                    <h4>Hot/Cold Aisle</h4>
+                    <p>Diseno de pasillos calientes y frios para eficiencia termica</p>
+                </div>
+                <div class="component-item">
+                    <h4>Cableado Estructurado</h4>
+                    <p>Organizacion de cables de red y fibra optica</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- Software Defined -->
+        <section class="content-section">
+            <h2>Software-Defined Datacenter (SDDC)</h2>
+
+            <p>Concepto donde toda la infraestructura del datacenter es virtualizada y controlada por software.</p>
+
+            <div class="component-grid">
+                <div class="component-item">
+                    <h4>SDN (Software-Defined Networking)</h4>
+                    <p>Red controlada por software. Separa plano de control del plano de datos.</p>
+                    <span class="exam-note">Punto examen: Centralizacion del control de red</span>
+                </div>
+                <div class="component-item">
+                    <h4>SDS (Software-Defined Storage)</h4>
+                    <p>Almacenamiento virtualizado y gestionado por software.</p>
+                </div>
+                <div class="component-item">
+                    <h4>NFV (Network Functions Virtualization)</h4>
+                    <p>Funciones de red (firewall, load balancer) como software en lugar de hardware.</p>
+                </div>
+                <div class="component-item">
+                    <h4>Hyperconverged Infrastructure</h4>
+                    <p>Computo, storage y red integrados en una sola plataforma.</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- Exam Points -->
+        <section class="content-section">
+            <h2>Puntos Clave para el Examen</h2>
+
+            <div class="exam-tip">
+                <h4>Three-Tier vs Spine-Leaf</h4>
+                <p>Three-Tier = tradicional, jerarquico | Spine-Leaf = moderno, plano, baja latencia</p>
+            </div>
+
+            <div class="exam-tip">
+                <h4>Trafico Este-Oeste</h4>
+                <p>Servidor a servidor. Dominante en datacenters modernos con virtualizacion.</p>
+            </div>
+
+            <div class="exam-tip">
+                <h4>SDN</h4>
+                <p>Separa control de datos. Permite gestion centralizada de la red.</p>
+            </div>
+
+            <div class="exam-tip">
+                <h4>Tier IV</h4>
+                <p>Maxima disponibilidad: 99.995%. Tolerante a fallos.</p>
+            </div>
+        </section>
+
+        <!-- Video Section -->
+        <section class="video-section">
+            <h3>Video Tutorial</h3>
+            <div class="video-container">
+                <iframe
+                    src="https://drive.google.com/file/d/11ZCwZqLUY1XUKkeCcdenluiKAqvh1zV_/preview"
+                    width="100%"
+                    height="480"
+                    allow="autoplay"
+                    allowfullscreen
+                    title="Topologias de Centros de Datos">
+                </iframe>
+            </div>
+        </section>
+
+        <!-- Navigation -->
+        <nav class="page-nav">
+            <a href="wireless-topology.html" class="prev">← Wireless Network Topology</a>
+            <a href="osi-model.html" class="next">Modelo OSI →</a>
+        </nav>
+    </main>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <p>Guia de Estudio CompTIA Network+ N10-009</p>
+        <div class="footer-links">
+            <a href="../index.html">Volver al Inicio</a>
+            <a href="osi-model.html">Siguiente Tema</a>
+        </div>
+    </footer>
+</body>
+</html>

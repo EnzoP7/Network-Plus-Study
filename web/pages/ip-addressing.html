@@ -1,0 +1,430 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Direccionamiento IP - CompTIA Network+</title>
+    <link rel="stylesheet" href="../css/styles.css">
+</head>
+<body>
+    <!-- Navigation -->
+    <nav class="navbar">
+        <a href="../index.html" class="logo">
+            <div class="logo-icon">N+</div>
+            <div class="logo-text">CompTIA <span>Network+</span></div>
+        </a>
+        <ul class="nav-links">
+            <li><a href="../index.html">Inicio</a></li>
+            <li><a href="network-fundamentals.html" class="active">Fundamentos</a></li>
+            <li><a href="network-implementation.html">Implementacion</a></li>
+            <li><a href="network-operations.html">Operaciones</a></li>
+            <li><a href="network-security.html">Seguridad</a></li>
+            <li><a href="network-troubleshooting.html">Troubleshooting</a></li>
+        </ul>
+    </nav>
+
+    <!-- Page Header -->
+    <header class="page-header">
+        <div class="container">
+            <div class="breadcrumb">
+                <a href="../index.html">Inicio</a> / <a href="network-fundamentals.html">Fundamentos</a> / Direccionamiento IP
+            </div>
+            <h1>Direccionamiento IP</h1>
+            <p class="subtitle">IPv4, IPv6, Subnetting y conceptos de direccionamiento</p>
+        </div>
+    </header>
+
+    <!-- Main Content -->
+    <main class="container">
+        <!-- IPv4 Basics -->
+        <section class="content-section">
+            <h2>IPv4 - Fundamentos</h2>
+
+            <p>IPv4 usa direcciones de 32 bits representadas en notacion decimal con puntos (dotted decimal). Cada octeto va de 0 a 255.</p>
+
+            <div class="diagram-container">
+                <pre style="text-align: left; color: var(--text-primary);">
+    Direccion IPv4: 192.168.1.100
+
+    Binario:  11000000.10101000.00000001.01100100
+              -------- -------- -------- --------
+               192      168       1       100
+
+    32 bits = 4 octetos de 8 bits cada uno
+                </pre>
+            </div>
+
+            <h3>Clases de Direcciones IPv4</h3>
+            <table class="comparison-table">
+                <thead>
+                    <tr>
+                        <th>Clase</th>
+                        <th>Rango Primer Octeto</th>
+                        <th>Mascara Default</th>
+                        <th>Uso</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td><strong>A</strong></td>
+                        <td>1-126</td>
+                        <td>255.0.0.0 (/8)</td>
+                        <td>Redes muy grandes</td>
+                    </tr>
+                    <tr>
+                        <td><strong>B</strong></td>
+                        <td>128-191</td>
+                        <td>255.255.0.0 (/16)</td>
+                        <td>Redes medianas</td>
+                    </tr>
+                    <tr>
+                        <td><strong>C</strong></td>
+                        <td>192-223</td>
+                        <td>255.255.255.0 (/24)</td>
+                        <td>Redes pequenas</td>
+                    </tr>
+                    <tr>
+                        <td><strong>D</strong></td>
+                        <td>224-239</td>
+                        <td>N/A</td>
+                        <td>Multicast</td>
+                    </tr>
+                    <tr>
+                        <td><strong>E</strong></td>
+                        <td>240-255</td>
+                        <td>N/A</td>
+                        <td>Experimental</td>
+                    </tr>
+                </tbody>
+            </table>
+
+            <div class="exam-tip">
+                <h4>Nota sobre 127.x.x.x</h4>
+                <p>127.0.0.0/8 esta reservado para loopback. 127.0.0.1 = localhost</p>
+            </div>
+        </section>
+
+        <!-- Private vs Public -->
+        <section class="content-section">
+            <h2>Direcciones Privadas vs Publicas</h2>
+
+            <h3>Rangos Privados (RFC 1918)</h3>
+            <table class="comparison-table">
+                <thead>
+                    <tr>
+                        <th>Clase</th>
+                        <th>Rango</th>
+                        <th>CIDR</th>
+                        <th>Cantidad de IPs</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td><strong>A</strong></td>
+                        <td>10.0.0.0 - 10.255.255.255</td>
+                        <td>10.0.0.0/8</td>
+                        <td>16,777,216</td>
+                    </tr>
+                    <tr>
+                        <td><strong>B</strong></td>
+                        <td>172.16.0.0 - 172.31.255.255</td>
+                        <td>172.16.0.0/12</td>
+                        <td>1,048,576</td>
+                    </tr>
+                    <tr>
+                        <td><strong>C</strong></td>
+                        <td>192.168.0.0 - 192.168.255.255</td>
+                        <td>192.168.0.0/16</td>
+                        <td>65,536</td>
+                    </tr>
+                </tbody>
+            </table>
+
+            <h3>Direcciones Especiales</h3>
+            <div class="component-grid">
+                <div class="component-item">
+                    <h4>Loopback</h4>
+                    <p>127.0.0.1 (IPv4) / ::1 (IPv6)</p>
+                    <span class="exam-note">Para probar el stack TCP/IP local</span>
+                </div>
+                <div class="component-item">
+                    <h4>APIPA</h4>
+                    <p>169.254.0.0/16</p>
+                    <span class="exam-note">Asignada automaticamente si DHCP falla</span>
+                </div>
+                <div class="component-item">
+                    <h4>Broadcast</h4>
+                    <p>255.255.255.255</p>
+                    <span class="exam-note">Broadcast a toda la red local</span>
+                </div>
+                <div class="component-item">
+                    <h4>Default Route</h4>
+                    <p>0.0.0.0/0</p>
+                    <span class="exam-note">Ruta por defecto, match all</span>
+                </div>
+            </div>
+        </section>
+
+        <!-- Subnetting -->
+        <section class="content-section">
+            <h2>Subnetting</h2>
+
+            <p>Subnetting divide una red grande en subredes mas pequenas. Es FUNDAMENTAL para el examen Network+.</p>
+
+            <h3>Tabla de Subnetting (Memorizar)</h3>
+            <table class="comparison-table">
+                <thead>
+                    <tr>
+                        <th>CIDR</th>
+                        <th>Mascara</th>
+                        <th>Hosts Usables</th>
+                        <th>Magic Number</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td>/24</td>
+                        <td>255.255.255.0</td>
+                        <td>254</td>
+                        <td>256</td>
+                    </tr>
+                    <tr>
+                        <td>/25</td>
+                        <td>255.255.255.128</td>
+                        <td>126</td>
+                        <td>128</td>
+                    </tr>
+                    <tr>
+                        <td>/26</td>
+                        <td>255.255.255.192</td>
+                        <td>62</td>
+                        <td>64</td>
+                    </tr>
+                    <tr>
+                        <td>/27</td>
+                        <td>255.255.255.224</td>
+                        <td>30</td>
+                        <td>32</td>
+                    </tr>
+                    <tr>
+                        <td>/28</td>
+                        <td>255.255.255.240</td>
+                        <td>14</td>
+                        <td>16</td>
+                    </tr>
+                    <tr>
+                        <td>/29</td>
+                        <td>255.255.255.248</td>
+                        <td>6</td>
+                        <td>8</td>
+                    </tr>
+                    <tr>
+                        <td>/30</td>
+                        <td>255.255.255.252</td>
+                        <td>2</td>
+                        <td>4</td>
+                    </tr>
+                    <tr>
+                        <td>/31</td>
+                        <td>255.255.255.254</td>
+                        <td>2 (punto a punto)</td>
+                        <td>2</td>
+                    </tr>
+                    <tr>
+                        <td>/32</td>
+                        <td>255.255.255.255</td>
+                        <td>1 (host)</td>
+                        <td>1</td>
+                    </tr>
+                </tbody>
+            </table>
+
+            <h3>Formula de Hosts</h3>
+            <div class="analogy-box">
+                <h4>Hosts usables = 2^n - 2</h4>
+                <p>Donde n = bits de host (bits en 0 de la mascara)</p>
+                <p>Se restan 2: uno para network ID, otro para broadcast</p>
+                <p><strong>Ejemplo /24:</strong> 32 - 24 = 8 bits host → 2^8 - 2 = 254 hosts</p>
+            </div>
+
+            <h3>Ejemplo de Subnetting</h3>
+            <div class="diagram-container">
+                <pre style="text-align: left; color: var(--text-primary);">
+    Red: 192.168.1.0/26
+
+    Mascara: 255.255.255.192 (26 bits de red, 6 bits de host)
+
+    Hosts usables: 2^6 - 2 = 62 hosts
+    Magic number: 256 - 192 = 64
+
+    Subredes:
+    192.168.1.0   - 192.168.1.63   (Network: .0, Broadcast: .63)
+    192.168.1.64  - 192.168.1.127  (Network: .64, Broadcast: .127)
+    192.168.1.128 - 192.168.1.191  (Network: .128, Broadcast: .191)
+    192.168.1.192 - 192.168.1.255  (Network: .192, Broadcast: .255)
+                </pre>
+            </div>
+        </section>
+
+        <!-- IPv6 -->
+        <section class="content-section">
+            <h2>IPv6</h2>
+
+            <p>IPv6 usa direcciones de 128 bits, representadas en hexadecimal separado por dos puntos.</p>
+
+            <div class="diagram-container">
+                <pre style="text-align: left; color: var(--text-primary);">
+    IPv6 Completo: 2001:0db8:0000:0000:0000:0000:0000:0001
+
+    Simplificado:  2001:db8::1
+
+    Reglas de simplificacion:
+    - Eliminar ceros a la izquierda: 0db8 → db8
+    - Reemplazar grupos de ceros consecutivos con :: (solo una vez)
+                </pre>
+            </div>
+
+            <h3>Tipos de Direcciones IPv6</h3>
+            <table class="comparison-table">
+                <thead>
+                    <tr>
+                        <th>Tipo</th>
+                        <th>Prefijo</th>
+                        <th>Descripcion</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td><strong>Global Unicast</strong></td>
+                        <td>2000::/3</td>
+                        <td>Equivalente a IP publica (enrutable)</td>
+                    </tr>
+                    <tr>
+                        <td><strong>Link-Local</strong></td>
+                        <td>fe80::/10</td>
+                        <td>Solo en enlace local (no enrutable)</td>
+                    </tr>
+                    <tr>
+                        <td><strong>Unique Local (ULA)</strong></td>
+                        <td>fc00::/7</td>
+                        <td>Similar a privadas IPv4</td>
+                    </tr>
+                    <tr>
+                        <td><strong>Multicast</strong></td>
+                        <td>ff00::/8</td>
+                        <td>Grupo de destinos</td>
+                    </tr>
+                    <tr>
+                        <td><strong>Loopback</strong></td>
+                        <td>::1</td>
+                        <td>Localhost</td>
+                    </tr>
+                    <tr>
+                        <td><strong>Unspecified</strong></td>
+                        <td>::</td>
+                        <td>Sin direccion (como 0.0.0.0)</td>
+                    </tr>
+                </tbody>
+            </table>
+
+            <div class="exam-tip">
+                <h4>Diferencias IPv6 vs IPv4</h4>
+                <p>IPv6 NO tiene broadcast - usa multicast. IPv6 NO usa ARP - usa NDP (Neighbor Discovery Protocol)</p>
+            </div>
+        </section>
+
+        <!-- NAT -->
+        <section class="content-section">
+            <h2>NAT (Network Address Translation)</h2>
+
+            <p>NAT permite que multiples dispositivos con IPs privadas compartan una IP publica para acceder a Internet.</p>
+
+            <div class="component-grid">
+                <div class="component-item">
+                    <h4>SNAT (Source NAT)</h4>
+                    <p>Cambia IP origen. Usado para que hosts internos accedan a Internet.</p>
+                </div>
+                <div class="component-item">
+                    <h4>DNAT (Destination NAT)</h4>
+                    <p>Cambia IP destino. Usado para port forwarding.</p>
+                </div>
+                <div class="component-item">
+                    <h4>PAT (Port Address Translation)</h4>
+                    <p>Multiples IPs internas comparten una IP publica usando diferentes puertos.</p>
+                    <span class="exam-note">Tambien llamado NAT Overload</span>
+                </div>
+                <div class="component-item">
+                    <h4>Static NAT</h4>
+                    <p>Mapeo 1:1 entre IP privada e IP publica.</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- VLSM -->
+        <section class="content-section">
+            <h2>VLSM (Variable Length Subnet Mask)</h2>
+
+            <p>VLSM permite usar diferentes mascaras de subred dentro de la misma red, optimizando el uso de direcciones IP.</p>
+
+            <div class="exam-tip">
+                <h4>Ejemplo VLSM</h4>
+                <p>Red 192.168.1.0/24 dividida en:</p>
+                <ul>
+                    <li>Oficina principal (100 hosts): 192.168.1.0/25</li>
+                    <li>Oficina sucursal (50 hosts): 192.168.1.128/26</li>
+                    <li>Enlace WAN (2 hosts): 192.168.1.192/30</li>
+                </ul>
+            </div>
+        </section>
+
+        <!-- Exam Points -->
+        <section class="content-section">
+            <h2>Puntos Clave para el Examen</h2>
+
+            <div class="exam-tip">
+                <h4>Rangos Privados - MEMORIZAR</h4>
+                <p>10.0.0.0/8 | 172.16.0.0/12 | 192.168.0.0/16</p>
+            </div>
+
+            <div class="exam-tip">
+                <h4>APIPA</h4>
+                <p>169.254.x.x = DHCP fallo. Cliente se auto-asigno IP.</p>
+            </div>
+
+            <div class="exam-tip">
+                <h4>Subnetting rapido</h4>
+                <p>/24 = 254 hosts | /25 = 126 | /26 = 62 | /27 = 30 | /28 = 14 | /30 = 2</p>
+            </div>
+
+            <div class="exam-tip">
+                <h4>IPv6 Link-Local</h4>
+                <p>Siempre empieza con fe80::. Se configura automaticamente.</p>
+            </div>
+        </section>
+
+        <!-- Video Section -->
+        <section class="video-section">
+            <h3>Video Tutorial</h3>
+            <div class="video-placeholder">
+                <p>Espacio reservado para video educativo sobre IP Addressing y Subnetting</p>
+                <p style="margin-top: 1rem; font-size: 0.9rem;">Agrega un video sobre subnetting</p>
+            </div>
+        </section>
+
+        <!-- Navigation -->
+        <nav class="page-nav">
+            <a href="tcp-ip.html" class="prev">← TCP/IP y Protocolos</a>
+            <a href="network-implementation.html" class="next">Network Implementation →</a>
+        </nav>
+    </main>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <p>Guia de Estudio CompTIA Network+ N10-009</p>
+        <div class="footer-links">
+            <a href="../index.html">Volver al Inicio</a>
+            <a href="network-implementation.html">Siguiente Dominio</a>
+        </div>
+    </footer>
+</body>
+</html>

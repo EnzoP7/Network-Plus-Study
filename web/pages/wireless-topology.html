@@ -1,0 +1,367 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Wireless Network Topology - CompTIA Network+</title>
+    <link rel="stylesheet" href="../css/styles.css">
+</head>
+<body>
+    <!-- Navigation -->
+    <nav class="navbar">
+        <a href="../index.html" class="logo">
+            <div class="logo-icon">N+</div>
+            <div class="logo-text">CompTIA <span>Network+</span></div>
+        </a>
+        <ul class="nav-links">
+            <li><a href="../index.html">Inicio</a></li>
+            <li><a href="network-fundamentals.html" class="active">Fundamentos</a></li>
+            <li><a href="network-implementation.html">Implementacion</a></li>
+            <li><a href="network-operations.html">Operaciones</a></li>
+            <li><a href="network-security.html">Seguridad</a></li>
+            <li><a href="network-troubleshooting.html">Troubleshooting</a></li>
+        </ul>
+    </nav>
+
+    <!-- Page Header -->
+    <header class="page-header">
+        <div class="container">
+            <div class="breadcrumb">
+                <a href="../index.html">Inicio</a> / <a href="network-fundamentals.html">Fundamentos</a> / Wireless Network Topology
+            </div>
+            <h1>Wireless Network Topology</h1>
+            <p class="subtitle">Modos de conexion inalambrica: Infraestructura, Ad Hoc y Malla</p>
+        </div>
+    </header>
+
+    <!-- Main Content -->
+    <main class="container">
+        <!-- Concept Overview -->
+        <section class="content-section">
+            <h2>Concepto Clave</h2>
+            <p>Las topologias inalambricas describen como se conectan los dispositivos sin cables a nivel fisico. Aunque las topologias logicas son las mismas que en redes cableadas, en redes inalambricas existen tres modos fisicos especificos: <strong>Infraestructura</strong>, <strong>Ad Hoc</strong> y <strong>Malla inalambrica</strong>. Para Network+, es obligatorio reconocer como funciona cada una y en que escenarios se usan.</p>
+
+            <div class="analogy-box">
+                <h4>Analogia del Mundo Real</h4>
+                <p>Piensa en formas de organizar personas:</p>
+                <ul>
+                    <li><strong>Infraestructura:</strong> Todos entran a un edificio central (el AP) para comunicarse</li>
+                    <li><strong>Ad Hoc:</strong> Personas hablando directamente entre ellas sin un organizador</li>
+                    <li><strong>Malla:</strong> Un grupo que se comunica usando multiples medios para asegurarse de que el mensaje llegue pase lo que pase</li>
+                </ul>
+            </div>
+        </section>
+
+        <!-- Infrastructure Mode -->
+        <section class="content-section">
+            <h2>Modo Infraestructura</h2>
+
+            <p>Es la topologia inalambrica <strong>MAS COMUN</strong>. Todos los dispositivos se conectan a traves de un Access Point (AP) central que actua como intermediario.</p>
+
+            <div class="component-grid">
+                <div class="component-item">
+                    <h4>Caracteristicas</h4>
+                    <ul>
+                        <li>Usa un Access Point (AP) central</li>
+                        <li>Funciona como una estrella inalambrica</li>
+                        <li>El AP conecta la WLAN a la red cableada</li>
+                        <li>Todo el trafico pasa por el AP</li>
+                    </ul>
+                </div>
+                <div class="component-item">
+                    <h4>Capacidades</h4>
+                    <ul>
+                        <li>Autenticacion de usuarios</li>
+                        <li>Cifrado (WPA2, WPA3)</li>
+                        <li>Gestion centralizada</li>
+                        <li>Control de acceso</li>
+                    </ul>
+                </div>
+            </div>
+
+            <h3>Componentes Clave</h3>
+            <div class="component-grid">
+                <div class="component-item">
+                    <h4>Access Point (AP)</h4>
+                    <p>Dispositivo central que gestiona las conexiones inalambricas y conecta a la red cableada.</p>
+                </div>
+                <div class="component-item">
+                    <h4>SSID</h4>
+                    <p>Service Set Identifier - nombre de la red inalambrica visible para los clientes.</p>
+                </div>
+                <div class="component-item">
+                    <h4>BSS (Basic Service Set)</h4>
+                    <p>Red formada por un solo AP y sus clientes conectados.</p>
+                </div>
+                <div class="component-item">
+                    <h4>ESS (Extended Service Set)</h4>
+                    <p>Multiples APs con el mismo SSID formando una red extendida (roaming).</p>
+                </div>
+            </div>
+
+            <div class="exam-tip">
+                <h4>Clave de Examen</h4>
+                <p>Infraestructura = AP central + seguridad inalambrica. Es el modo usado en Wi-Fi domestico y empresarial.</p>
+            </div>
+        </section>
+
+        <!-- Ad Hoc Mode -->
+        <section class="content-section">
+            <h2>Modo Ad Hoc (IBSS)</h2>
+
+            <p>Red descentralizada donde los dispositivos se conectan directamente entre si sin necesidad de un Access Point. Tambien conocido como IBSS (Independent Basic Service Set).</p>
+
+            <div class="component-grid">
+                <div class="component-item">
+                    <h4>Caracteristicas</h4>
+                    <ul>
+                        <li>No hay Access Point ni router</li>
+                        <li>Dispositivos se conectan directamente (P2P)</li>
+                        <li>Red peer-to-peer descentralizada</li>
+                        <li>Ideal para conexiones temporales</li>
+                    </ul>
+                </div>
+                <div class="component-item">
+                    <h4>Limitaciones</h4>
+                    <ul>
+                        <li>No escala bien</li>
+                        <li>Seguridad limitada</li>
+                        <li>Sin acceso a red cableada directamente</li>
+                        <li>Alcance limitado al rango de los dispositivos</li>
+                    </ul>
+                </div>
+            </div>
+
+            <h3>Casos de Uso</h3>
+            <ul>
+                <li>Transferir archivos entre laptops rapidamente</li>
+                <li>Juegos multijugador locales</li>
+                <li>Reuniones temporales sin infraestructura</li>
+                <li>Situaciones de emergencia</li>
+            </ul>
+
+            <div class="exam-tip">
+                <h4>Clave de Examen</h4>
+                <p>Ad Hoc = Comunicacion directa sin infraestructura. Rapida de configurar pero limitada.</p>
+            </div>
+        </section>
+
+        <!-- Wireless Mesh -->
+        <section class="content-section">
+            <h2>Malla Inalambrica (Wireless Mesh)</h2>
+
+            <p>Red formada por multiples nodos interconectados que pueden usar diferentes tecnologias inalambricas para comunicarse. Ofrece alta redundancia y cobertura extensa.</p>
+
+            <div class="component-grid">
+                <div class="component-item">
+                    <h4>Tecnologias Utilizadas</h4>
+                    <ul>
+                        <li>Wi-Fi (802.11)</li>
+                        <li>Bluetooth</li>
+                        <li>Microondas</li>
+                        <li>Celular (4G/5G)</li>
+                        <li>Satelite</li>
+                    </ul>
+                </div>
+                <div class="component-item">
+                    <h4>Ventajas</h4>
+                    <ul>
+                        <li>Alta redundancia</li>
+                        <li>Tolerancia a fallos</li>
+                        <li>Gran cobertura</li>
+                        <li>Auto-reparacion de rutas</li>
+                    </ul>
+                </div>
+            </div>
+
+            <h3>Casos de Uso</h3>
+            <div class="component-grid">
+                <div class="component-item">
+                    <h4>Situaciones de Emergencia</h4>
+                    <p>Catastrofes naturales, ayuda humanitaria donde la infraestructura normal no existe</p>
+                </div>
+                <div class="component-item">
+                    <h4>Zonas Remotas</h4>
+                    <p>Areas rurales o de dificil acceso sin infraestructura de red tradicional</p>
+                </div>
+                <div class="component-item">
+                    <h4>Smart Home/IoT</h4>
+                    <p>Dispositivos que se comunican entre si para extender cobertura</p>
+                </div>
+                <div class="component-item">
+                    <h4>Ciudades Inteligentes</h4>
+                    <p>Cobertura Wi-Fi municipal con nodos distribuidos</p>
+                </div>
+            </div>
+
+            <div class="exam-tip">
+                <h4>Clave de Examen</h4>
+                <p>Malla = Red hibrida, escalable y resiliente. Combina varias tecnologias para ampliar distancias.</p>
+            </div>
+        </section>
+
+        <!-- Comparison Table -->
+        <section class="content-section">
+            <h2>Comparacion de Modos Inalambricos</h2>
+
+            <table class="comparison-table">
+                <thead>
+                    <tr>
+                        <th>Aspecto</th>
+                        <th>Infraestructura</th>
+                        <th>Ad Hoc</th>
+                        <th>Malla</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td><strong>Punto Central</strong></td>
+                        <td>Si (AP)</td>
+                        <td>No</td>
+                        <td>No (distribuido)</td>
+                    </tr>
+                    <tr>
+                        <td><strong>Escalabilidad</strong></td>
+                        <td>Alta</td>
+                        <td>Baja</td>
+                        <td>Muy Alta</td>
+                    </tr>
+                    <tr>
+                        <td><strong>Seguridad</strong></td>
+                        <td>Alta (WPA2/WPA3)</td>
+                        <td>Baja</td>
+                        <td>Variable</td>
+                    </tr>
+                    <tr>
+                        <td><strong>Redundancia</strong></td>
+                        <td>Baja (depende del AP)</td>
+                        <td>Ninguna</td>
+                        <td>Muy Alta</td>
+                    </tr>
+                    <tr>
+                        <td><strong>Complejidad</strong></td>
+                        <td>Media</td>
+                        <td>Baja</td>
+                        <td>Alta</td>
+                    </tr>
+                    <tr>
+                        <td><strong>Uso Tipico</strong></td>
+                        <td>Empresas, hogares</td>
+                        <td>Conexiones temporales</td>
+                        <td>Emergencias, IoT, ciudades</td>
+                    </tr>
+                </tbody>
+            </table>
+        </section>
+
+        <!-- Wireless Standards Reference -->
+        <section class="content-section">
+            <h2>Estandares Wi-Fi Importantes</h2>
+
+            <table class="comparison-table">
+                <thead>
+                    <tr>
+                        <th>Estandar</th>
+                        <th>Nombre Comercial</th>
+                        <th>Banda</th>
+                        <th>Velocidad Max</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td>802.11b</td>
+                        <td>-</td>
+                        <td>2.4 GHz</td>
+                        <td>11 Mbps</td>
+                    </tr>
+                    <tr>
+                        <td>802.11a</td>
+                        <td>-</td>
+                        <td>5 GHz</td>
+                        <td>54 Mbps</td>
+                    </tr>
+                    <tr>
+                        <td>802.11g</td>
+                        <td>-</td>
+                        <td>2.4 GHz</td>
+                        <td>54 Mbps</td>
+                    </tr>
+                    <tr>
+                        <td>802.11n</td>
+                        <td>Wi-Fi 4</td>
+                        <td>2.4/5 GHz</td>
+                        <td>600 Mbps</td>
+                    </tr>
+                    <tr>
+                        <td>802.11ac</td>
+                        <td>Wi-Fi 5</td>
+                        <td>5 GHz</td>
+                        <td>6.9 Gbps</td>
+                    </tr>
+                    <tr>
+                        <td>802.11ax</td>
+                        <td>Wi-Fi 6/6E</td>
+                        <td>2.4/5/6 GHz</td>
+                        <td>9.6 Gbps</td>
+                    </tr>
+                </tbody>
+            </table>
+        </section>
+
+        <!-- Exam Points -->
+        <section class="content-section">
+            <h2>Puntos Clave para el Examen</h2>
+
+            <div class="exam-tip">
+                <h4>Memoriza los Tres Modos</h4>
+                <p><strong>Infraestructura → Ad Hoc → Malla</strong></p>
+            </div>
+
+            <div class="exam-tip">
+                <h4>Infraestructura</h4>
+                <p>Centralizada y segura. Usa AP. Es el modo por defecto en la mayoria de escenarios.</p>
+            </div>
+
+            <div class="exam-tip">
+                <h4>Ad Hoc</h4>
+                <p>Rapida pero limitada. Sin AP. Para conexiones temporales entre pocos dispositivos.</p>
+            </div>
+
+            <div class="exam-tip">
+                <h4>Malla</h4>
+                <p>Compleja, redundante y de gran alcance. Combina tecnologias. Ideal para emergencias y IoT.</p>
+            </div>
+        </section>
+
+        <!-- Video Section -->
+        <section class="video-section">
+            <h3>Video Tutorial</h3>
+            <div class="video-container">
+                <iframe
+                    src="https://drive.google.com/file/d/1tDFokPvi1hgmCyJaqqngcFLv3LRFcRK3/preview"
+                    width="100%"
+                    height="480"
+                    allow="autoplay"
+                    allowfullscreen
+                    title="Topologia de Redes Inalambricas">
+                </iframe>
+            </div>
+        </section>
+
+        <!-- Navigation -->
+        <nav class="page-nav">
+            <a href="wired-topology.html" class="prev">← Wired Network Topology</a>
+            <a href="datacenter-topology.html" class="next">Datacenter Topology →</a>
+        </nav>
+    </main>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <p>Guia de Estudio CompTIA Network+ N10-009</p>
+        <div class="footer-links">
+            <a href="../index.html">Volver al Inicio</a>
+            <a href="datacenter-topology.html">Siguiente Tema</a>
+        </div>
+    </footer>
+</body>
+</html>

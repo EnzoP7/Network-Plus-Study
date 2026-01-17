@@ -1,0 +1,308 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Capa 3 - Red | Modelo OSI - CompTIA Network+</title>
+    <link rel="stylesheet" href="../css/styles.css">
+</head>
+<body>
+    <nav class="navbar">
+        <a href="../index.html" class="logo">
+            <div class="logo-icon">N+</div>
+            <div class="logo-text">CompTIA <span>Network+</span></div>
+        </a>
+        <ul class="nav-links">
+            <li><a href="../index.html">Inicio</a></li>
+            <li><a href="network-fundamentals.html" class="active">Fundamentos</a></li>
+            <li><a href="network-implementation.html">Implementacion</a></li>
+            <li><a href="network-operations.html">Operaciones</a></li>
+            <li><a href="network-security.html">Seguridad</a></li>
+            <li><a href="network-troubleshooting.html">Troubleshooting</a></li>
+        </ul>
+    </nav>
+
+    <header class="page-header">
+        <div class="container">
+            <div class="breadcrumb">
+                <a href="../index.html">Inicio</a> / <a href="network-fundamentals.html">Fundamentos</a> / <a href="osi-model.html">Modelo OSI</a> / Capa 3
+            </div>
+            <h1>Capa 3 - Red (Network Layer)</h1>
+            <p class="subtitle">Enrutamiento y direccionamiento logico con IP</p>
+            <div style="margin-top: 1rem;">
+                <span class="tag tag-layer3">Capa 3</span>
+                <span class="tag">PDU: Paquetes (Packets)</span>
+            </div>
+        </div>
+    </header>
+
+    <main class="container">
+        <section class="content-section">
+            <h2>Concepto Clave</h2>
+            <p>La <strong>Capa 3 - Red</strong> se encarga del <strong>enrutamiento</strong>: decidir <strong>por donde viajan los datos</strong> a traves de una o varias redes usando <strong>direcciones logicas</strong>, principalmente <strong>direcciones IP</strong>. Aqui los datos se llaman <strong>paquetes</strong>.</p>
+
+            <div class="analogy-box">
+                <h4>Analogia del Correo</h4>
+                <p>Enviar paquetes es como mandar <strong>cartas por correo</strong>: cada carta puede recorrer un camino distinto, pero todas llegan a la misma direccion. Pones la direccion (IP) en el sobre y el sistema postal (routers) decide la mejor ruta.</p>
+            </div>
+        </section>
+
+        <section class="content-section">
+            <h2>Direccionamiento Logico (IP)</h2>
+
+            <div class="info-box">
+                <h4>Ejemplo de Direccion IPv4</h4>
+                <p style="font-family: monospace; font-size: 1.2rem;">172.16.254.1</p>
+                <p>Notacion de <strong>octetos con puntos</strong> - Cuatro grupos de numeros (0-255)</p>
+            </div>
+
+            <div class="component-grid">
+                <div class="component-item">
+                    <h4>IPv4</h4>
+                    <ul>
+                        <li>32 bits (4 octetos)</li>
+                        <li>~4.3 mil millones de direcciones</li>
+                        <li>Formato: 192.168.1.1</li>
+                    </ul>
+                    <span class="exam-note">El mas comun actualmente</span>
+                </div>
+                <div class="component-item">
+                    <h4>IPv6</h4>
+                    <ul>
+                        <li>128 bits</li>
+                        <li>Direcciones practicamente ilimitadas</li>
+                        <li>Formato: 2001:0db8:85a3::8a2e:0370:7334</li>
+                    </ul>
+                    <span class="exam-note">El futuro del direccionamiento</span>
+                </div>
+            </div>
+
+            <div class="warning-box">
+                <h4>IP vs MAC</h4>
+                <p><strong>MAC (Capa 2):</strong> Identifica al hardware fisico, no cambia.<br>
+                <strong>IP (Capa 3):</strong> Identifica la ubicacion logica en la red, puede cambiar.</p>
+            </div>
+        </section>
+
+        <section class="content-section">
+            <h2>Tipos de Conmutacion (Switching)</h2>
+
+            <table class="comparison-table">
+                <thead>
+                    <tr>
+                        <th>Tipo</th>
+                        <th>Idea Clave</th>
+                        <th>Ejemplo</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td><strong>Conmutacion de Paquetes</strong></td>
+                        <td>Paquetes independientes, cada uno puede tomar ruta diferente</td>
+                        <td>Internet</td>
+                    </tr>
+                    <tr>
+                        <td><strong>Conmutacion de Circuitos</strong></td>
+                        <td>Ruta dedicada durante toda la sesion</td>
+                        <td>Llamada telefonica tradicional</td>
+                    </tr>
+                    <tr>
+                        <td><strong>Conmutacion de Mensajes</strong></td>
+                        <td>Almacenar y reenviar</td>
+                        <td>Email antiguo</td>
+                    </tr>
+                </tbody>
+            </table>
+
+            <div class="exam-tip">
+                <h4>Para el Examen</h4>
+                <p><strong>Internet = Conmutacion de paquetes.</strong> No importa que ruta tomen los paquetes, importa que lleguen al destino.</p>
+            </div>
+        </section>
+
+        <section class="content-section">
+            <h2>Descubrimiento y Seleccion de Rutas</h2>
+
+            <p>Los <strong>routers</strong> mantienen una <strong>tabla de enrutamiento</strong> para decidir la mejor ruta segun:</p>
+            <ul>
+                <li>Distancia</li>
+                <li>Velocidad del enlace</li>
+                <li>Congestion de la red</li>
+                <li>Metricas del protocolo de enrutamiento</li>
+            </ul>
+
+            <div class="component-grid">
+                <div class="component-item">
+                    <h4>Rutas Estaticas</h4>
+                    <p>Configuradas <strong>manualmente</strong> por el administrador.</p>
+                    <ul>
+                        <li>No cambian automaticamente</li>
+                        <li>Buenas para redes pequenas</li>
+                    </ul>
+                </div>
+                <div class="component-item">
+                    <h4>Rutas Dinamicas</h4>
+                    <p>Aprendidas <strong>automaticamente</strong> usando protocolos de enrutamiento.</p>
+                    <ul>
+                        <li><strong>RIP</strong> - Routing Information Protocol</li>
+                        <li><strong>OSPF</strong> - Open Shortest Path First</li>
+                        <li><strong>EIGRP</strong> - Enhanced Interior Gateway Routing Protocol</li>
+                        <li><strong>BGP</strong> - Border Gateway Protocol</li>
+                    </ul>
+                </div>
+            </div>
+
+            <div class="analogy-box">
+                <h4>Analogia GPS</h4>
+                <p>Igual que Google Maps elige la mejor ruta segun trafico, los routers hablan entre si y eligen el mejor camino. Si hay congestion, buscan alternativas.</p>
+            </div>
+        </section>
+
+        <section class="content-section">
+            <h2>Servicios de Conexion en Capa 3</h2>
+
+            <div class="component-grid">
+                <div class="component-item">
+                    <h4>Control de Flujo</h4>
+                    <p>No saturar al receptor con demasiados datos.</p>
+                </div>
+                <div class="component-item">
+                    <h4>Numeracion de Paquetes</h4>
+                    <p>Cada paquete esta numerado y secuenciado.</p>
+                </div>
+                <div class="component-item">
+                    <h4>Reordenacion de Paquetes</h4>
+                    <p>Si llegan desordenados, el receptor los reconstruye correctamente.</p>
+                </div>
+            </div>
+        </section>
+
+        <section class="content-section">
+            <h2>ICMP - Internet Control Message Protocol</h2>
+            <p>Protocolo de <strong>diagnostico</strong>, no de usuario final. Se usa para enviar mensajes de control y errores.</p>
+
+            <div class="component-grid">
+                <div class="component-item">
+                    <h4>ping</h4>
+                    <p>Verifica <strong>conectividad</strong> con un host remoto.</p>
+                    <code>ping google.com</code>
+                    <span class="exam-note">Muy usado en troubleshooting</span>
+                </div>
+                <div class="component-item">
+                    <h4>traceroute / tracert</h4>
+                    <p>Muestra el <strong>camino</strong> que siguen los paquetes hasta el destino.</p>
+                    <code>tracert google.com</code>
+                </div>
+            </div>
+
+            <div class="exam-tip">
+                <h4>Para el Examen</h4>
+                <p><strong>ICMP = Capa 3</strong> | <strong>ping y traceroute usan ICMP</strong></p>
+            </div>
+        </section>
+
+        <section class="content-section">
+            <h2>Dispositivos de Capa 3</h2>
+
+            <div class="component-grid">
+                <div class="component-item">
+                    <h4>Router</h4>
+                    <p>El dispositivo <strong>principal de Capa 3</strong>. Conecta diferentes redes y decide la mejor ruta para los paquetes.</p>
+                    <ul>
+                        <li>Usa direcciones IP</li>
+                        <li>Mantiene tablas de enrutamiento</li>
+                        <li>Conecta LANs a WANs</li>
+                    </ul>
+                </div>
+                <div class="component-item">
+                    <h4>Switch Multicapa (L3 Switch)</h4>
+                    <p>Combina funciones de <strong>switch (L2) y router (L3)</strong>.</p>
+                    <ul>
+                        <li>Switching por MAC</li>
+                        <li>Routing por IP</li>
+                        <li>Alto rendimiento</li>
+                    </ul>
+                    <span class="exam-note">Importante: Switch L3 ≠ Switch comun</span>
+                </div>
+            </div>
+
+            <div class="warning-box">
+                <h4>Ojo con el Examen</h4>
+                <p><strong>Switch comun → Capa 2</strong> (usa MAC)<br>
+                <strong>Switch multicapa (L3) → Capa 3</strong> (tambien usa IP)</p>
+            </div>
+        </section>
+
+        <section class="content-section">
+            <h2>Protocolos de Capa 3</h2>
+
+            <div class="component-grid">
+                <div class="component-item">
+                    <h4>IPv4</h4>
+                    <p>Protocolo principal de direccionamiento de 32 bits.</p>
+                </div>
+                <div class="component-item">
+                    <h4>IPv6</h4>
+                    <p>Protocolo de direccionamiento de 128 bits.</p>
+                </div>
+                <div class="component-item">
+                    <h4>ICMP</h4>
+                    <p>Mensajes de control (ping, traceroute).</p>
+                </div>
+                <div class="component-item">
+                    <h4>Protocolos de Enrutamiento</h4>
+                    <p>RIP, OSPF, EIGRP, BGP</p>
+                </div>
+            </div>
+        </section>
+
+        <section class="content-section">
+            <h2>Puntos Clave para el Examen</h2>
+
+            <div class="exam-tip">
+                <h4>Resumen Ultra Corto</h4>
+                <ul>
+                    <li><strong>Capa 3 = Enrutamiento</strong></li>
+                    <li><strong>Direcciones IP</strong></li>
+                    <li><strong>PDU = Paquetes</strong></li>
+                    <li><strong>Dispositivo clave = Router</strong></li>
+                    <li><strong>ICMP (ping, traceroute)</strong></li>
+                    <li><strong>Decide el mejor camino, no siempre el mas corto</strong></li>
+                </ul>
+            </div>
+
+            <div class="exam-tip">
+                <h4>Direccion IP vs MAC</h4>
+                <p>IP = logica, cambia segun red | MAC = fisica, permanente</p>
+            </div>
+        </section>
+
+        <section class="video-section">
+            <h3>Video Tutorial</h3>
+            <div class="video-container">
+                <iframe
+                    src="https://drive.google.com/file/d/14vFzmBX4D87Cuuw3ihOQ8p6UfZYPNfse/preview"
+                    width="100%"
+                    height="480"
+                    allow="autoplay"
+                    allowfullscreen
+                    title="OSI Capa 3 - Red">
+                </iframe>
+            </div>
+        </section>
+
+        <nav class="page-nav">
+            <a href="osi-layer2.html" class="prev">← Capa 2 - Enlace de Datos</a>
+            <a href="osi-layer4.html" class="next">Capa 4 - Transporte →</a>
+        </nav>
+    </main>
+
+    <footer class="footer">
+        <p>Guia de Estudio CompTIA Network+ N10-009</p>
+        <div class="footer-links">
+            <a href="../index.html">Volver al Inicio</a>
+            <a href="osi-layer4.html">Siguiente: Capa 4</a>
+        </div>
+    </footer>
+</body>
+</html>

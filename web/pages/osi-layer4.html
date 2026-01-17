@@ -1,0 +1,347 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Capa 4 - Transporte | Modelo OSI - CompTIA Network+</title>
+    <link rel="stylesheet" href="../css/styles.css">
+</head>
+<body>
+    <nav class="navbar">
+        <a href="../index.html" class="logo">
+            <div class="logo-icon">N+</div>
+            <div class="logo-text">CompTIA <span>Network+</span></div>
+        </a>
+        <ul class="nav-links">
+            <li><a href="../index.html">Inicio</a></li>
+            <li><a href="network-fundamentals.html" class="active">Fundamentos</a></li>
+            <li><a href="network-implementation.html">Implementacion</a></li>
+            <li><a href="network-operations.html">Operaciones</a></li>
+            <li><a href="network-security.html">Seguridad</a></li>
+            <li><a href="network-troubleshooting.html">Troubleshooting</a></li>
+        </ul>
+    </nav>
+
+    <header class="page-header">
+        <div class="container">
+            <div class="breadcrumb">
+                <a href="../index.html">Inicio</a> / <a href="network-fundamentals.html">Fundamentos</a> / <a href="osi-model.html">Modelo OSI</a> / Capa 4
+            </div>
+            <h1>Capa 4 - Transporte (Transport Layer)</h1>
+            <p class="subtitle">Entrega extremo a extremo con TCP y UDP</p>
+            <div style="margin-top: 1rem;">
+                <span class="tag tag-layer4">Capa 4</span>
+                <span class="tag">PDU: Segmentos (TCP) / Datagramas (UDP)</span>
+            </div>
+        </div>
+    </header>
+
+    <main class="container">
+        <section class="content-section">
+            <h2>Concepto Clave</h2>
+            <p>La <strong>Capa 4 - Transporte</strong> se encarga de la <strong>entrega extremo a extremo</strong> de los datos y define <strong>como se transportan</strong>, <strong>con que nivel de fiabilidad</strong> y <strong>en que orden</strong>. Los datos se llaman <strong>segmentos (TCP)</strong> o <strong>datagramas (UDP)</strong>, y los protocolos clave son <strong>TCP</strong> y <strong>UDP</strong>.</p>
+
+            <div class="analogy-box">
+                <h4>Analogia del Mundo Real</h4>
+                <p><strong>TCP</strong> es como <strong>correo certificado</strong>: envias, te confirman, y si algo falta, se reenvia.<br>
+                <strong>UDP</strong> es como <strong>hablar por walkie-talkie</strong>: hablas rapido, si algo se pierde, sigues igual.</p>
+            </div>
+        </section>
+
+        <section class="content-section">
+            <h2>TCP - Transmission Control Protocol</h2>
+
+            <div class="info-box">
+                <h4>Caracteristicas Principales</h4>
+                <ul>
+                    <li><strong>Orientado a la conexion</strong> - Establece conexion antes de enviar</li>
+                    <li><strong>Fiable</strong> - Garantiza entrega de datos</li>
+                    <li><strong>Ordenado</strong> - Los datos llegan en orden</li>
+                    <li><strong>Control de flujo</strong> - No satura al receptor</li>
+                    <li><strong>Retransmision</strong> - Reenvia paquetes perdidos</li>
+                </ul>
+            </div>
+
+            <h3>Three-Way Handshake (Apretón de Manos)</h3>
+            <div class="component-grid">
+                <div class="component-item" style="text-align: center;">
+                    <h4>1. SYN</h4>
+                    <p>Cliente → Servidor</p>
+                    <p>"¿Estas listo para recibir?"</p>
+                </div>
+                <div class="component-item" style="text-align: center;">
+                    <h4>2. SYN-ACK</h4>
+                    <p>Servidor → Cliente</p>
+                    <p>"Si, estoy listo. ¿Y tu?"</p>
+                </div>
+                <div class="component-item" style="text-align: center;">
+                    <h4>3. ACK</h4>
+                    <p>Cliente → Servidor</p>
+                    <p>"Perfecto, aqui viene"</p>
+                </div>
+            </div>
+
+            <div class="exam-tip">
+                <h4>Puntos Clave TCP para el Examen</h4>
+                <p>TCP = <strong>Segmentos</strong>, <strong>ACK</strong>, <strong>Secuenciacion</strong>, <strong>Retransmision</strong><br>
+                Mas <strong>sobrecarga</strong>, pero <strong>maxima fiabilidad</strong>.</p>
+            </div>
+
+            <h3>Uso Tipico de TCP</h3>
+            <ul>
+                <li>Navegacion web (HTTP/HTTPS)</li>
+                <li>Banca en linea</li>
+                <li>E-commerce</li>
+                <li>Correo electronico</li>
+                <li>Transferencia de archivos (FTP)</li>
+            </ul>
+        </section>
+
+        <section class="content-section">
+            <h2>UDP - User Datagram Protocol</h2>
+
+            <div class="info-box">
+                <h4>Caracteristicas Principales</h4>
+                <ul>
+                    <li><strong>No orientado a la conexion</strong> - Sin handshake</li>
+                    <li><strong>No fiable</strong> - No garantiza entrega</li>
+                    <li><strong>Sin orden</strong> - Pueden llegar desordenados</li>
+                    <li><strong>Sin retransmision</strong> - Lo que se pierde, se pierde</li>
+                    <li><strong>Rapido</strong> - Menos sobrecarga, mas rendimiento</li>
+                </ul>
+            </div>
+
+            <div class="warning-box">
+                <h4>Modelo "Dispara y Olvida"</h4>
+                <p>UDP envia los datagramas sin verificar si llegaron. Si pierdes un frame de video, simplemente sigue. <strong>Se prioriza velocidad sobre precision</strong>.</p>
+            </div>
+
+            <h3>Uso Tipico de UDP</h3>
+            <ul>
+                <li>Streaming de video/audio</li>
+                <li>VoIP (llamadas por internet)</li>
+                <li>Gaming online</li>
+                <li>DNS (consultas rapidas)</li>
+                <li>DHCP</li>
+            </ul>
+        </section>
+
+        <section class="content-section">
+            <h2>TCP vs UDP - Comparacion Critica</h2>
+
+            <table class="comparison-table">
+                <thead>
+                    <tr>
+                        <th>Caracteristica</th>
+                        <th>TCP</th>
+                        <th>UDP</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td><strong>Fiabilidad</strong></td>
+                        <td>✅ Garantiza entrega</td>
+                        <td>❌ Best effort</td>
+                    </tr>
+                    <tr>
+                        <td><strong>Handshake</strong></td>
+                        <td>✅ 3-way handshake</td>
+                        <td>❌ Ninguno</td>
+                    </tr>
+                    <tr>
+                        <td><strong>Retransmision</strong></td>
+                        <td>✅ Si</td>
+                        <td>❌ No</td>
+                    </tr>
+                    <tr>
+                        <td><strong>Secuenciacion</strong></td>
+                        <td>✅ Ordenado</td>
+                        <td>❌ Sin orden</td>
+                    </tr>
+                    <tr>
+                        <td><strong>Acuse de Recibo (ACK)</strong></td>
+                        <td>✅ Si</td>
+                        <td>❌ No</td>
+                    </tr>
+                    <tr>
+                        <td><strong>Sobrecarga</strong></td>
+                        <td>Alta (20 bytes cabecera)</td>
+                        <td>Baja (8 bytes cabecera)</td>
+                    </tr>
+                    <tr>
+                        <td><strong>Velocidad</strong></td>
+                        <td>Mas lento</td>
+                        <td>Mas rapido</td>
+                    </tr>
+                    <tr>
+                        <td><strong>PDU</strong></td>
+                        <td>Segmento</td>
+                        <td>Datagrama</td>
+                    </tr>
+                    <tr>
+                        <td><strong>Uso Tipico</strong></td>
+                        <td>Datos criticos (web, banca)</td>
+                        <td>Streaming, VoIP, gaming</td>
+                    </tr>
+                </tbody>
+            </table>
+        </section>
+
+        <section class="content-section">
+            <h2>Windowing (Ventanas)</h2>
+            <p>TCP usa <strong>windowing</strong> para ajustar dinamicamente cuantos datos se envian por segmento:</p>
+
+            <div class="component-grid">
+                <div class="component-item">
+                    <h4>Muchas Retransmisiones</h4>
+                    <p>Se <strong>cierra la ventana</strong> → Se envian menos datos por segmento</p>
+                </div>
+                <div class="component-item">
+                    <h4>Pocas Retransmisiones</h4>
+                    <p>Se <strong>abre la ventana</strong> → Se envian mas datos por segmento</p>
+                </div>
+            </div>
+
+            <div class="info-box">
+                <h4>Objetivo del Windowing</h4>
+                <p><strong>Maximo rendimiento con el menor numero de errores</strong>. Es como ajustar la velocidad al hablar: si el oyente pide que repitas mucho, hablas mas lento; si entiende todo, hablas mas rapido.</p>
+            </div>
+        </section>
+
+        <section class="content-section">
+            <h2>Buffering (Almacenamiento en Buffer)</h2>
+
+            <ul>
+                <li>Los routers y sistemas almacenan temporalmente <strong>segmentos</strong> cuando el ancho de banda no alcanza</li>
+                <li>Evita perdida inmediata de datos ante <strong>congestion</strong></li>
+                <li>Si el buffer se llena → <strong>los segmentos se descartan</strong></li>
+            </ul>
+
+            <div class="exam-tip">
+                <h4>Clave en Cuellos de Botella</h4>
+                <p>El buffering es critico en enlaces WAN mas lentos. Si tienes 3 conexiones de 100 Mbps entrando a un router con salida de 50 Mbps, necesitas buffer para manejar los picos.</p>
+            </div>
+        </section>
+
+        <section class="content-section">
+            <h2>Dispositivos de Capa 4</h2>
+
+            <div class="component-grid">
+                <div class="component-item">
+                    <h4>Firewall (L4)</h4>
+                    <p>Bloquea/permite trafico por <strong>puerto y protocolo</strong>.</p>
+                    <span class="exam-note">Ej: Bloquear TCP puerto 80</span>
+                </div>
+                <div class="component-item">
+                    <h4>Load Balancer (L4)</h4>
+                    <p>Distribuye trafico entre servidores basado en puertos.</p>
+                </div>
+                <div class="component-item">
+                    <h4>WAN Optimizer / Accelerator</h4>
+                    <p>Comprime y optimiza el trafico WAN.</p>
+                </div>
+            </div>
+
+            <div class="warning-box">
+                <h4>Ejemplo Clasico de Examen</h4>
+                <p>Bloquear <strong>TCP puerto 80</strong> = Control en <strong>Capa 4</strong><br>
+                (Puerto 80 = HTTP, TCP = protocolo de capa 4)</p>
+            </div>
+        </section>
+
+        <section class="content-section">
+            <h2>Banderas TCP (Control Flags)</h2>
+
+            <table class="comparison-table">
+                <thead>
+                    <tr>
+                        <th>Bandera</th>
+                        <th>Funcion</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td><strong>SYN</strong></td>
+                        <td>Iniciar conexion (sincronizacion)</td>
+                    </tr>
+                    <tr>
+                        <td><strong>ACK</strong></td>
+                        <td>Confirmar recepcion</td>
+                    </tr>
+                    <tr>
+                        <td><strong>FIN</strong></td>
+                        <td>Cerrar conexion</td>
+                    </tr>
+                    <tr>
+                        <td><strong>RST</strong></td>
+                        <td>Resetear conexion (rechazo)</td>
+                    </tr>
+                    <tr>
+                        <td><strong>PSH</strong></td>
+                        <td>Prioridad de datos (push)</td>
+                    </tr>
+                    <tr>
+                        <td><strong>URG</strong></td>
+                        <td>Procesar inmediatamente (urgente)</td>
+                    </tr>
+                </tbody>
+            </table>
+
+            <div class="exam-tip">
+                <h4>Handshake Completo</h4>
+                <p><strong>Conexion:</strong> SYN → SYN-ACK → ACK<br>
+                <strong>Desconexion:</strong> FIN → ACK → FIN → ACK</p>
+            </div>
+        </section>
+
+        <section class="content-section">
+            <h2>Puntos Clave para el Examen</h2>
+
+            <div class="exam-tip">
+                <h4>Resumen Rapido</h4>
+                <ul>
+                    <li><strong>Capa 4 = Transporte</strong></li>
+                    <li><strong>Protocolos: TCP y UDP</strong></li>
+                    <li><strong>PDU: Segmentos (TCP) / Datagramas (UDP)</strong></li>
+                    <li><strong>TCP = fiable, lento, handshake</strong></li>
+                    <li><strong>UDP = rapido, sin garantia</strong></li>
+                    <li><strong>Puertos identifican aplicaciones</strong></li>
+                </ul>
+            </div>
+
+            <div class="exam-tip">
+                <h4>Cuando Usar Cada Uno</h4>
+                <p><strong>TCP:</strong> Cuando NO puedes perder datos (web, email, archivos)<br>
+                <strong>UDP:</strong> Cuando la velocidad importa mas que la precision (streaming, VoIP, gaming)</p>
+            </div>
+        </section>
+
+        <section class="video-section">
+            <h3>Video Tutorial</h3>
+            <div class="video-container">
+                <iframe
+                    src="https://drive.google.com/file/d/1TQ6rKrkzEpYeyvueA0WSe4HrPrOhowfx/preview"
+                    width="100%"
+                    height="480"
+                    allow="autoplay"
+                    allowfullscreen
+                    title="OSI Capa 4 - Transporte">
+                </iframe>
+            </div>
+        </section>
+
+        <nav class="page-nav">
+            <a href="osi-layer3.html" class="prev">← Capa 3 - Red</a>
+            <a href="osi-layer5.html" class="next">Capa 5 - Sesion →</a>
+        </nav>
+    </main>
+
+    <footer class="footer">
+        <p>Guia de Estudio CompTIA Network+ N10-009</p>
+        <div class="footer-links">
+            <a href="../index.html">Volver al Inicio</a>
+            <a href="osi-layer5.html">Siguiente: Capa 5</a>
+        </div>
+    </footer>
+</body>
+</html>

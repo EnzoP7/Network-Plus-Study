@@ -1,0 +1,281 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Network Components - CompTIA Network+</title>
+    <link rel="stylesheet" href="../css/styles.css">
+</head>
+<body>
+    <!-- Navigation -->
+    <nav class="navbar">
+        <a href="../index.html" class="logo">
+            <div class="logo-icon">N+</div>
+            <div class="logo-text">CompTIA <span>Network+</span></div>
+        </a>
+        <ul class="nav-links">
+            <li><a href="../index.html">Inicio</a></li>
+            <li><a href="network-fundamentals.html" class="active">Fundamentos</a></li>
+            <li><a href="network-implementation.html">Implementacion</a></li>
+            <li><a href="network-operations.html">Operaciones</a></li>
+            <li><a href="network-security.html">Seguridad</a></li>
+            <li><a href="network-troubleshooting.html">Troubleshooting</a></li>
+        </ul>
+    </nav>
+
+    <!-- Page Header -->
+    <header class="page-header">
+        <div class="container">
+            <div class="breadcrumb">
+                <a href="../index.html">Inicio</a> / <a href="network-fundamentals.html">Fundamentos</a> / Network Components
+            </div>
+            <h1>Network Components</h1>
+            <p class="subtitle">Dispositivos y medios que permiten transmitir, gestionar, proteger y almacenar datos dentro de una red</p>
+            <div style="margin-top: 1rem;">
+                <span class="tag tag-layer1">Capa 1</span>
+                <span class="tag tag-layer2">Capa 2</span>
+                <span class="tag tag-layer3">Capa 3</span>
+                <span class="tag tag-security">Seguridad</span>
+            </div>
+        </div>
+    </header>
+
+    <!-- Main Content -->
+    <main class="container">
+        <!-- Concept Overview -->
+        <section class="content-section">
+            <h2>Concepto Clave</h2>
+            <p>Los componentes de red son dispositivos y medios que permiten transmitir, gestionar, proteger y almacenar datos dentro de una red. Incluyen clientes, servidores, dispositivos de interconexion, seguridad, almacenamiento y enlaces WAN, cada uno con una funcion especifica.</p>
+
+            <div class="analogy-box">
+                <h4>Analogia del Mundo Real</h4>
+                <p>Imagina una ciudad:</p>
+                <ul>
+                    <li><strong>Los clientes</strong> son las personas</li>
+                    <li><strong>Los servidores</strong> son edificios que brindan servicios (hospitales, bancos)</li>
+                    <li><strong>Los switches y routers</strong> son calles, semaforos y autopistas que dirigen el transito</li>
+                    <li><strong>Los firewalls, IDS/IPS y proxies</strong> son policias y controles de seguridad</li>
+                    <li><strong>El NAS y la SAN</strong> son depositos centrales</li>
+                    <li><strong>Los enlaces WAN</strong> son rutas que conectan ciudades y paises</li>
+                </ul>
+            </div>
+        </section>
+
+        <!-- Components Grid -->
+        <section class="content-section">
+            <h2>Dispositivos de Red</h2>
+
+            <div class="component-grid">
+                <!-- Clientes -->
+                <div class="component-item">
+                    <h4>Clientes</h4>
+                    <p>Dispositivos finales que consumen servicios de red. Incluyen PCs, laptops, moviles, IoT y cualquier equipo que inicia comunicacion.</p>
+                    <span class="exam-note">Punto examen: Son endpoints, no proporcionan recursos</span>
+                </div>
+
+                <!-- Servidores -->
+                <div class="component-item">
+                    <h4>Servidores</h4>
+                    <p>Equipos o software que ofrecen servicios a los clientes, como web, correo, archivos o bases de datos.</p>
+                    <span class="exam-note">Punto examen: Pueden ser fisicos o virtuales</span>
+                </div>
+
+                <!-- Hubs -->
+                <div class="component-item">
+                    <h4>Concentradores (Hubs)</h4>
+                    <p>Dispositivos antiguos que repiten el trafico a todos los puertos sin filtrar.</p>
+                    <span class="exam-note">Punto examen: Generan colisiones. Capa 1 (Fisica)</span>
+                </div>
+
+                <!-- Switches -->
+                <div class="component-item">
+                    <h4>Switches</h4>
+                    <p>Dispositivos que reenvian trafico solo al puerto destino usando direcciones MAC.</p>
+                    <span class="exam-note">Punto examen: Capa 2 (algunos multilayer en Capa 3)</span>
+                </div>
+
+                <!-- Access Points -->
+                <div class="component-item">
+                    <h4>Access Points (AP/WAP)</h4>
+                    <p>Permiten que dispositivos Wi-Fi se conecten a la red cableada. Transmiten por radiofrecuencia.</p>
+                    <span class="exam-note">Punto examen: No enrutan por si solos</span>
+                </div>
+
+                <!-- Routers -->
+                <div class="component-item">
+                    <h4>Routers</h4>
+                    <p>Dispositivos que conectan redes distintas y toman decisiones basadas en direcciones IP.</p>
+                    <span class="exam-note">Punto examen: Operan en Capa 3, separan dominios de broadcast</span>
+                </div>
+            </div>
+        </section>
+
+        <!-- Security Devices -->
+        <section class="content-section">
+            <h2>Dispositivos de Seguridad</h2>
+
+            <div class="component-grid">
+                <!-- Firewall -->
+                <div class="component-item">
+                    <h4>Firewalls (Cortafuegos)</h4>
+                    <p>Sistemas de seguridad que permiten o bloquean trafico segun reglas. Pueden ser hardware, software o ambos.</p>
+                    <span class="exam-note">Punto examen: Usan ACLs (Access Control Lists)</span>
+                </div>
+
+                <!-- Load Balancers -->
+                <div class="component-item">
+                    <h4>Balanceadores de Carga</h4>
+                    <p>Distribuyen trafico entre multiples servidores para mejorar rendimiento y disponibilidad.</p>
+                    <span class="exam-note">Punto examen: Evitan cuellos de botella y caidas de servicio</span>
+                </div>
+
+                <!-- Proxies -->
+                <div class="component-item">
+                    <h4>Proxies</h4>
+                    <p>Servidores intermediarios entre el cliente e Internet.</p>
+                    <span class="exam-note">Punto examen: Usados para filtrado web, cache, privacidad y control</span>
+                </div>
+
+                <!-- IDS/IPS -->
+                <div class="component-item">
+                    <h4>IDS / IPS</h4>
+                    <p><strong>IDS:</strong> Intrusion Detection System - Detecta y alerta<br>
+                    <strong>IPS:</strong> Intrusion Prevention System - Detecta y bloquea</p>
+                    <span class="exam-note">Punto examen: El IPS actua activamente sobre el trafico</span>
+                </div>
+
+                <!-- SDN Controllers -->
+                <div class="component-item">
+                    <h4>Controladores SDN</h4>
+                    <p>Sistemas centrales que gestionan dispositivos de red por software.</p>
+                    <span class="exam-note">Punto examen: Separan plano de control del plano de datos</span>
+                </div>
+            </div>
+        </section>
+
+        <!-- Storage -->
+        <section class="content-section">
+            <h2>Almacenamiento en Red</h2>
+
+            <table class="comparison-table">
+                <thead>
+                    <tr>
+                        <th>Caracteristica</th>
+                        <th>NAS (Network Attached Storage)</th>
+                        <th>SAN (Storage Area Network)</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td><strong>Concepto</strong></td>
+                        <td>Almacenamiento de archivos accesible por red</td>
+                        <td>Red dedicada de alta velocidad para almacenamiento</td>
+                    </tr>
+                    <tr>
+                        <td><strong>Nivel de Acceso</strong></td>
+                        <td>A nivel archivo</td>
+                        <td>A nivel bloque</td>
+                    </tr>
+                    <tr>
+                        <td><strong>Protocolos</strong></td>
+                        <td>SMB, NFS</td>
+                        <td>Fibre Channel, iSCSI</td>
+                    </tr>
+                    <tr>
+                        <td><strong>Velocidad</strong></td>
+                        <td>Moderada</td>
+                        <td>Alta velocidad</td>
+                    </tr>
+                    <tr>
+                        <td><strong>Costo</strong></td>
+                        <td>Menor</td>
+                        <td>Mayor</td>
+                    </tr>
+                </tbody>
+            </table>
+
+            <div class="exam-tip">
+                <h4>Punto Clave para el Examen</h4>
+                <p><strong>NAS</strong> = Acceso a nivel archivo (SMB, NFS) | <strong>SAN</strong> = Acceso a nivel bloque, mas rapida</p>
+            </div>
+        </section>
+
+        <!-- Media and WAN -->
+        <section class="content-section">
+            <h2>Medios y Enlaces WAN</h2>
+
+            <h3>Medios de Red</h3>
+            <p>Soportes fisicos o inalambricos que transportan los datos. Cobre, fibra y wireless tienen distintas velocidades y alcances.</p>
+
+            <table class="comparison-table">
+                <thead>
+                    <tr>
+                        <th>Tipo</th>
+                        <th>Velocidad</th>
+                        <th>Distancia</th>
+                        <th>Inmunidad EMI</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td>Cobre (UTP/STP)</td>
+                        <td>Hasta 10 Gbps</td>
+                        <td>100m</td>
+                        <td>Baja-Media</td>
+                    </tr>
+                    <tr>
+                        <td>Fibra Optica</td>
+                        <td>Hasta 100+ Gbps</td>
+                        <td>Kilometros</td>
+                        <td>Total</td>
+                    </tr>
+                    <tr>
+                        <td>Wireless</td>
+                        <td>Variable</td>
+                        <td>Variable</td>
+                        <td>N/A</td>
+                    </tr>
+                </tbody>
+            </table>
+
+            <h3>Enlaces WAN</h3>
+            <p>Conectan redes a larga distancia geografica. Incluyen lineas arrendadas, satelite, celular y mas.</p>
+
+            <div class="exam-tip">
+                <h4>Recuerda</h4>
+                <p>Los enlaces WAN son esenciales para conectar oficinas remotas, sucursales y proveer acceso a Internet.</p>
+            </div>
+        </section>
+
+        <!-- Video Section -->
+        <section class="video-section">
+            <h3>Video Tutorial</h3>
+            <div class="video-container">
+                <iframe
+                    src="https://drive.google.com/file/d/1XbVojMuaKcmsWn-w3OEtU-JPSVsNHq4V/preview"
+                    width="100%"
+                    height="480"
+                    allow="autoplay"
+                    allowfullscreen
+                    title="Componentes de Red">
+                </iframe>
+            </div>
+        </section>
+
+        <!-- Navigation -->
+        <nav class="page-nav">
+            <a href="network-fundamentals.html" class="prev">← Fundamentos de Red</a>
+            <a href="network-geography.html" class="next">Network Geography →</a>
+        </nav>
+    </main>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <p>Guia de Estudio CompTIA Network+ N10-009</p>
+        <div class="footer-links">
+            <a href="../index.html">Volver al Inicio</a>
+            <a href="network-geography.html">Siguiente Tema</a>
+        </div>
+    </footer>
+</body>
+</html>

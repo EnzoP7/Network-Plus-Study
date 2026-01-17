@@ -1,0 +1,352 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Wired Network Topology - CompTIA Network+</title>
+    <link rel="stylesheet" href="../css/styles.css">
+</head>
+<body>
+    <!-- Navigation -->
+    <nav class="navbar">
+        <a href="../index.html" class="logo">
+            <div class="logo-icon">N+</div>
+            <div class="logo-text">CompTIA <span>Network+</span></div>
+        </a>
+        <ul class="nav-links">
+            <li><a href="../index.html">Inicio</a></li>
+            <li><a href="network-fundamentals.html" class="active">Fundamentos</a></li>
+            <li><a href="network-implementation.html">Implementacion</a></li>
+            <li><a href="network-operations.html">Operaciones</a></li>
+            <li><a href="network-security.html">Seguridad</a></li>
+            <li><a href="network-troubleshooting.html">Troubleshooting</a></li>
+        </ul>
+    </nav>
+
+    <!-- Page Header -->
+    <header class="page-header">
+        <div class="container">
+            <div class="breadcrumb">
+                <a href="../index.html">Inicio</a> / <a href="network-fundamentals.html">Fundamentos</a> / Wired Network Topology
+            </div>
+            <h1>Wired Network Topology</h1>
+            <p class="subtitle">Topologias de red cableada: como se interconectan fisicamente los dispositivos</p>
+        </div>
+    </header>
+
+    <!-- Main Content -->
+    <main class="container">
+        <!-- Concept Overview -->
+        <section class="content-section">
+            <h2>Concepto Clave</h2>
+            <p>Una topologia de red cableada describe como estan interconectados fisicamente o logicamente los dispositivos de una red. Puede representarse como <strong>topologia fisica</strong> (como estan cableados realmente) o <strong>topologia logica</strong> (como fluye el trafico). Conocer las topologias es clave para disenar redes eficientes, escalables y tolerantes a fallos.</p>
+
+            <div class="analogy-box">
+                <h4>Analogia del Mundo Real</h4>
+                <p>Piensa en mapas:</p>
+                <ul>
+                    <li><strong>Topologia fisica:</strong> El plano real de calles y edificios - donde estan los cables</li>
+                    <li><strong>Topologia logica:</strong> El mapa del transito - como se mueven los datos</li>
+                </ul>
+                <p>Ambos describen lo mismo, pero desde perspectivas distintas.</p>
+            </div>
+        </section>
+
+        <!-- Physical vs Logical -->
+        <section class="content-section">
+            <h2>Topologia Fisica vs Logica</h2>
+
+            <table class="comparison-table">
+                <thead>
+                    <tr>
+                        <th>Aspecto</th>
+                        <th>Topologia Fisica</th>
+                        <th>Topologia Logica</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td><strong>Definicion</strong></td>
+                        <td>Ubicacion real de cables, switches, routers</td>
+                        <td>Flujo de datos y conexiones funcionales</td>
+                    </tr>
+                    <tr>
+                        <td><strong>Lo que muestra</strong></td>
+                        <td>Donde estan los equipos fisicamente</td>
+                        <td>Como viajan los datos</td>
+                    </tr>
+                    <tr>
+                        <td><strong>Ejemplo</strong></td>
+                        <td>Cables en el rack del datacenter</td>
+                        <td>VLANs y rutas de trafico</td>
+                    </tr>
+                </tbody>
+            </table>
+
+            <div class="exam-tip">
+                <h4>Clave de Examen</h4>
+                <p>La posicion en un diagrama logico NO representa la ubicacion fisica real de los equipos.</p>
+            </div>
+        </section>
+
+        <!-- Topology Types -->
+        <section class="content-section">
+            <h2>Tipos de Topologias</h2>
+
+            <!-- Point to Point -->
+            <h3>Punto a Punto (Point-to-Point)</h3>
+            <div class="component-grid">
+                <div class="component-item" style="grid-column: span 2;">
+                    <h4>Caracteristicas</h4>
+                    <ul>
+                        <li>Conexion directa entre dos dispositivos</li>
+                        <li>Simple y confiable</li>
+                        <li>No escalable</li>
+                        <li>Uso comun: conexiones WAN dedicadas</li>
+                    </ul>
+                    <span class="exam-note">Punto examen: Simple, directo, limitado</span>
+                </div>
+            </div>
+
+            <!-- Ring -->
+            <h3>Anillo (Ring)</h3>
+            <div class="component-grid">
+                <div class="component-item">
+                    <h4>Caracteristicas</h4>
+                    <ul>
+                        <li>Cada nodo conectado a dos nodos vecinos</li>
+                        <li>Trafico en una sola direccion</li>
+                        <li>Evita colisiones naturalmente</li>
+                        <li>Falla un nodo = cae la red (sin redundancia)</li>
+                    </ul>
+                </div>
+                <div class="component-item">
+                    <h4>Tecnologia Asociada</h4>
+                    <p><strong>FDDI (Fiber Distributed Data Interface):</strong> Doble anillo con fibra optica para redundancia</p>
+                    <span class="exam-note">Punto examen: Anillo doble = redundancia</span>
+                </div>
+            </div>
+
+            <!-- Bus -->
+            <h3>Bus</h3>
+            <div class="component-grid">
+                <div class="component-item" style="grid-column: span 2;">
+                    <h4>Caracteristicas</h4>
+                    <ul>
+                        <li>Todos los dispositivos conectados a un unico cable troncal</li>
+                        <li>Facil y barato de implementar</li>
+                        <li>Un solo punto de falla (el cable)</li>
+                        <li>Muchas colisiones</li>
+                        <li>Tecnologia obsoleta</li>
+                    </ul>
+                    <span class="exam-note">Punto examen: Si falla el bus, cae TODA la red</span>
+                </div>
+            </div>
+
+            <!-- Star -->
+            <h3>Estrella (Star)</h3>
+            <div class="component-grid">
+                <div class="component-item">
+                    <h4>Caracteristicas</h4>
+                    <ul>
+                        <li>Todos los nodos conectados a un switch central</li>
+                        <li>La topologia MAS COMUN hoy en dia</li>
+                        <li>Falla de un enlace no afecta a otros</li>
+                        <li>Falla del switch = red caida</li>
+                    </ul>
+                </div>
+                <div class="component-item">
+                    <h4>Ventajas</h4>
+                    <ul>
+                        <li>Facil de agregar/remover dispositivos</li>
+                        <li>Facil troubleshooting</li>
+                        <li>Aislamiento de problemas</li>
+                    </ul>
+                    <span class="exam-note">Punto examen: Robusta pero dependiente del centro</span>
+                </div>
+            </div>
+
+            <!-- Hub and Spoke -->
+            <h3>Hub-and-Spoke</h3>
+            <div class="component-grid">
+                <div class="component-item" style="grid-column: span 2;">
+                    <h4>Caracteristicas</h4>
+                    <ul>
+                        <li>Variacion de estrella con centros (hubs) y radios (spokes)</li>
+                        <li>Los spokes NO se conectan entre si directamente</li>
+                        <li>Reduce costos de enlaces WAN</li>
+                        <li>Muy usada en redes corporativas grandes</li>
+                        <li>El hub central es critico</li>
+                    </ul>
+                    <span class="exam-note">Punto examen: Centralizacion y ahorro de costos en WAN</span>
+                </div>
+            </div>
+
+            <!-- Mesh -->
+            <h3>Malla (Mesh)</h3>
+            <div class="component-grid">
+                <div class="component-item">
+                    <h4>Malla Completa (Full Mesh)</h4>
+                    <ul>
+                        <li>Todos los nodos conectados con todos</li>
+                        <li>Maxima redundancia</li>
+                        <li>Muy costosa (muchos enlaces)</li>
+                        <li>Formula: n(n-1)/2 enlaces</li>
+                    </ul>
+                </div>
+                <div class="component-item">
+                    <h4>Malla Parcial (Partial Mesh)</h4>
+                    <ul>
+                        <li>Solo nodos criticos totalmente conectados</li>
+                        <li>Balance entre costo y redundancia</li>
+                        <li>Mas practica y economica</li>
+                    </ul>
+                </div>
+            </div>
+
+            <div class="exam-tip">
+                <h4>Clave de Examen - Mesh</h4>
+                <p>Mesh = Alta redundancia y tolerancia a fallos. Full mesh = costosa pero maxima disponibilidad.</p>
+            </div>
+
+            <!-- Hybrid -->
+            <h3>Hibrida (Hybrid)</h3>
+            <div class="component-grid">
+                <div class="component-item" style="grid-column: span 2;">
+                    <h4>Caracteristicas</h4>
+                    <ul>
+                        <li>Combinacion de dos o mas topologias</li>
+                        <li>La mas comun en redes reales</li>
+                        <li>Ejemplo: estrella en el core + hub-and-spoke a sucursales</li>
+                        <li>Ofrece flexibilidad segun necesidades</li>
+                    </ul>
+                    <span class="exam-note">Punto examen: Las redes empresariales reales casi siempre son hibridas</span>
+                </div>
+            </div>
+        </section>
+
+        <!-- Comparison Table -->
+        <section class="content-section">
+            <h2>Comparacion de Topologias</h2>
+
+            <table class="comparison-table">
+                <thead>
+                    <tr>
+                        <th>Topologia</th>
+                        <th>Tolerancia a Fallos</th>
+                        <th>Escalabilidad</th>
+                        <th>Costo</th>
+                        <th>Uso Actual</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td><strong>Punto a Punto</strong></td>
+                        <td>Alta (solo 2 nodos)</td>
+                        <td>Ninguna</td>
+                        <td>Bajo</td>
+                        <td>WAN dedicado</td>
+                    </tr>
+                    <tr>
+                        <td><strong>Bus</strong></td>
+                        <td>Baja</td>
+                        <td>Baja</td>
+                        <td>Bajo</td>
+                        <td>Obsoleto</td>
+                    </tr>
+                    <tr>
+                        <td><strong>Anillo</strong></td>
+                        <td>Baja (alta con doble anillo)</td>
+                        <td>Media</td>
+                        <td>Medio</td>
+                        <td>FDDI, algunas WAN</td>
+                    </tr>
+                    <tr>
+                        <td><strong>Estrella</strong></td>
+                        <td>Media</td>
+                        <td>Alta</td>
+                        <td>Medio</td>
+                        <td>LAN moderna</td>
+                    </tr>
+                    <tr>
+                        <td><strong>Hub-and-Spoke</strong></td>
+                        <td>Media</td>
+                        <td>Alta</td>
+                        <td>Medio</td>
+                        <td>WAN corporativo</td>
+                    </tr>
+                    <tr>
+                        <td><strong>Full Mesh</strong></td>
+                        <td>Muy Alta</td>
+                        <td>Baja</td>
+                        <td>Muy Alto</td>
+                        <td>Core networks</td>
+                    </tr>
+                    <tr>
+                        <td><strong>Partial Mesh</strong></td>
+                        <td>Alta</td>
+                        <td>Media</td>
+                        <td>Alto</td>
+                        <td>WAN, datacenter</td>
+                    </tr>
+                </tbody>
+            </table>
+        </section>
+
+        <!-- Exam Points -->
+        <section class="content-section">
+            <h2>Puntos Clave para el Examen</h2>
+
+            <div class="exam-tip">
+                <h4>Estrella es la Mas Comun</h4>
+                <p>En LANs modernas, la topologia estrella con switches es el estandar.</p>
+            </div>
+
+            <div class="exam-tip">
+                <h4>Mesh = Redundancia</h4>
+                <p>Cuando la pregunta menciona "maxima disponibilidad" o "tolerancia a fallos", piensa en mesh.</p>
+            </div>
+
+            <div class="exam-tip">
+                <h4>Bus = Obsoleto</h4>
+                <p>Bus ya no se usa pero debes conocerlo. Un fallo en el cable = toda la red cae.</p>
+            </div>
+
+            <div class="exam-tip">
+                <h4>Hub-and-Spoke = WAN Economico</h4>
+                <p>Reduce costos al centralizar conexiones en un hub principal.</p>
+            </div>
+        </section>
+
+        <!-- Video Section -->
+        <section class="video-section">
+            <h3>Video Tutorial</h3>
+            <div class="video-container">
+                <iframe
+                    src="https://drive.google.com/file/d/1_So0OVUzKOwAV-RRmSHJdjiMW-B4f4x7/preview"
+                    width="100%"
+                    height="480"
+                    allow="autoplay"
+                    allowfullscreen
+                    title="Topologia de Redes Cableadas">
+                </iframe>
+            </div>
+        </section>
+
+        <!-- Navigation -->
+        <nav class="page-nav">
+            <a href="network-resources.html" class="prev">← Network Resources</a>
+            <a href="wireless-topology.html" class="next">Wireless Network Topology →</a>
+        </nav>
+    </main>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <p>Guia de Estudio CompTIA Network+ N10-009</p>
+        <div class="footer-links">
+            <a href="../index.html">Volver al Inicio</a>
+            <a href="wireless-topology.html">Siguiente Tema</a>
+        </div>
+    </footer>
+</body>
+</html>

@@ -1,0 +1,274 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Capa 2 - Enlace de Datos | Modelo OSI - CompTIA Network+</title>
+    <link rel="stylesheet" href="../css/styles.css">
+</head>
+<body>
+    <nav class="navbar">
+        <a href="../index.html" class="logo">
+            <div class="logo-icon">N+</div>
+            <div class="logo-text">CompTIA <span>Network+</span></div>
+        </a>
+        <ul class="nav-links">
+            <li><a href="../index.html">Inicio</a></li>
+            <li><a href="network-fundamentals.html" class="active">Fundamentos</a></li>
+            <li><a href="network-implementation.html">Implementacion</a></li>
+            <li><a href="network-operations.html">Operaciones</a></li>
+            <li><a href="network-security.html">Seguridad</a></li>
+            <li><a href="network-troubleshooting.html">Troubleshooting</a></li>
+        </ul>
+    </nav>
+
+    <header class="page-header">
+        <div class="container">
+            <div class="breadcrumb">
+                <a href="../index.html">Inicio</a> / <a href="network-fundamentals.html">Fundamentos</a> / <a href="osi-model.html">Modelo OSI</a> / Capa 2
+            </div>
+            <h1>Capa 2 - Enlace de Datos (Data Link Layer)</h1>
+            <p class="subtitle">Comunicacion logica mediante direcciones MAC y tramas</p>
+            <div style="margin-top: 1rem;">
+                <span class="tag tag-layer2">Capa 2</span>
+                <span class="tag">PDU: Tramas (Frames)</span>
+            </div>
+        </div>
+    </header>
+
+    <main class="container">
+        <section class="content-section">
+            <h2>Concepto Clave</h2>
+            <p>La <strong>Capa 2 - Enlace de Datos</strong> toma los bits de la capa fisica y los encapsula en <strong>tramas</strong>, permitiendo la <strong>comunicacion logica</strong> entre dispositivos dentro de una misma red. Se encarga de la <strong>identificacion mediante direcciones MAC</strong>, <strong>deteccion basica de errores</strong>, <strong>control de flujo</strong> y de decidir <strong>quien puede transmitir y cuando</strong>.</p>
+
+            <div class="analogy-box">
+                <h4>Analogia del Mundo Real</h4>
+                <p>La capa 2 es como un <strong>moderador en una reunion</strong>. No importa donde esten sentadas las personas (fisico), sino <strong>quien habla, cuando puede hablar y a quien va dirigido el mensaje</strong>. Usa nombres (MAC) para identificar a cada persona y evita que todos hablen al mismo tiempo.</p>
+            </div>
+        </section>
+
+        <section class="content-section">
+            <h2>Direcciones MAC</h2>
+            <p>La direccion MAC (Media Access Control) es un <strong>identificador fisico unico de 48 bits</strong> asignado a cada tarjeta de red por el fabricante.</p>
+
+            <div class="info-box">
+                <h4>Formato de Direccion MAC</h4>
+                <p style="font-family: monospace; font-size: 1.2rem;">D2:51:F1:3A:B7:89</p>
+                <p>12 digitos hexadecimales (48 bits total)</p>
+            </div>
+
+            <table class="comparison-table">
+                <thead>
+                    <tr>
+                        <th>Parte</th>
+                        <th>Bits</th>
+                        <th>Descripcion</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td><strong>OUI (Primeros 24 bits)</strong></td>
+                        <td>D2:51:F1</td>
+                        <td>Identifica al <strong>fabricante</strong> (Apple, Dell, Cisco, etc.)</td>
+                    </tr>
+                    <tr>
+                        <td><strong>Identificador Unico (Ultimos 24 bits)</strong></td>
+                        <td>3A:B7:89</td>
+                        <td>Identifica de forma <strong>unica al dispositivo</strong></td>
+                    </tr>
+                </tbody>
+            </table>
+
+            <div class="exam-tip">
+                <h4>Punto Clave para el Examen</h4>
+                <p>La direccion MAC es <strong>48 bits en hexadecimal</strong>. Los primeros 24 bits (OUI) identifican al fabricante, los ultimos 24 bits son unicos por dispositivo.</p>
+            </div>
+        </section>
+
+        <section class="content-section">
+            <h2>Funciones de la Capa 2</h2>
+
+            <div class="component-grid">
+                <div class="component-item">
+                    <h4>Control de Acceso al Medio</h4>
+                    <p>Determina <strong>quien puede transmitir y cuando</strong> para evitar colisiones.</p>
+                    <span class="exam-note">Evita que todos hablen a la vez</span>
+                </div>
+                <div class="component-item">
+                    <h4>Direccionamiento Fisico</h4>
+                    <p>Usa <strong>direcciones MAC</strong> para identificar dispositivos en la red local.</p>
+                </div>
+                <div class="component-item">
+                    <h4>Deteccion de Errores</h4>
+                    <p>Usa <strong>checksums</strong> para detectar si una trama llego danada.</p>
+                    <span class="exam-note">FCS (Frame Check Sequence)</span>
+                </div>
+                <div class="component-item">
+                    <h4>Control de Flujo Basico</h4>
+                    <p>Limita la cantidad de datos para no saturar al receptor.</p>
+                </div>
+            </div>
+        </section>
+
+        <section class="content-section">
+            <h2>Subcapas de la Capa 2</h2>
+
+            <div class="component-grid">
+                <div class="component-item">
+                    <h4>LLC (Logical Link Control)</h4>
+                    <ul>
+                        <li>Control de flujo</li>
+                        <li>Control de errores</li>
+                        <li>Interfaz con capa 3</li>
+                        <li>Permite acuse de recibo</li>
+                    </ul>
+                    <span class="exam-note">Subcapa superior</span>
+                </div>
+                <div class="component-item">
+                    <h4>MAC (Media Access Control)</h4>
+                    <ul>
+                        <li>Direccionamiento fisico</li>
+                        <li>Acceso al medio</li>
+                        <li>Creacion de tramas</li>
+                        <li>Interfaz con capa 1</li>
+                    </ul>
+                    <span class="exam-note">Subcapa inferior</span>
+                </div>
+            </div>
+        </section>
+
+        <section class="content-section">
+            <h2>Modos de Comunicacion en Capa 2</h2>
+
+            <table class="comparison-table">
+                <thead>
+                    <tr>
+                        <th>Modo</th>
+                        <th>Descripcion</th>
+                        <th>Caracteristica</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td><strong>Isocrono</strong></td>
+                        <td>Reloj comun + franjas horarias fijas</td>
+                        <td>Baja sobrecarga, ambos saben cuando comunicarse</td>
+                    </tr>
+                    <tr>
+                        <td><strong>Sincrono</strong></td>
+                        <td>Reloj comun + tramas de inicio y fin</td>
+                        <td>Caracteres de control marcan inicio/fin</td>
+                    </tr>
+                    <tr>
+                        <td><strong>Asincrono</strong></td>
+                        <td>Relojes independientes + bits de inicio/parada</td>
+                        <td>Sin control real sobre cuando se comunican</td>
+                    </tr>
+                </tbody>
+            </table>
+        </section>
+
+        <section class="content-section">
+            <h2>Dispositivos de Capa 2</h2>
+
+            <div class="component-grid">
+                <div class="component-item">
+                    <h4>Switch (Conmutador)</h4>
+                    <p>Dispositivo <strong>inteligente</strong> que envia tramas <strong>solo al puerto correcto</strong> usando direcciones MAC.</p>
+                    <ul>
+                        <li>Usa tabla CAM (Content Addressable Memory)</li>
+                        <li>Aprende que MAC esta en que puerto</li>
+                        <li>Reduce colisiones vs Hub</li>
+                    </ul>
+                    <span class="exam-note">El dispositivo mas comun de Capa 2</span>
+                </div>
+                <div class="component-item">
+                    <h4>Bridge (Puente)</h4>
+                    <p>Conecta dos segmentos de red LAN. Menos puertos que un switch.</p>
+                </div>
+                <div class="component-item">
+                    <h4>NIC (Tarjeta de Red)</h4>
+                    <p>Tiene la direccion MAC grabada por el fabricante.</p>
+                </div>
+                <div class="component-item">
+                    <h4>Access Point (como medio)</h4>
+                    <p>En su funcion basica, conecta dispositivos WiFi a la red cableada.</p>
+                </div>
+            </div>
+
+            <div class="warning-box">
+                <h4>Switch vs Hub</h4>
+                <p><strong>Hub (Capa 1):</strong> Repite a TODOS los puertos. Tonto, genera colisiones.<br>
+                <strong>Switch (Capa 2):</strong> Envia SOLO al puerto destino usando MAC. Inteligente, usa tabla CAM.</p>
+            </div>
+        </section>
+
+        <section class="content-section">
+            <h2>Estructura de una Trama Ethernet</h2>
+
+            <div class="info-box">
+                <h4>Campos de una Trama Ethernet</h4>
+                <ul>
+                    <li><strong>Preambulo:</strong> Sincronizacion</li>
+                    <li><strong>MAC Destino:</strong> A quien va la trama (48 bits)</li>
+                    <li><strong>MAC Origen:</strong> De donde viene (48 bits)</li>
+                    <li><strong>EtherType:</strong> Indica protocolo (IPv4, IPv6, etc.)</li>
+                    <li><strong>Payload:</strong> Los datos (46-1500 bytes)</li>
+                    <li><strong>FCS:</strong> Frame Check Sequence (verificacion de errores)</li>
+                </ul>
+            </div>
+        </section>
+
+        <section class="content-section">
+            <h2>Puntos Clave para el Examen</h2>
+
+            <div class="exam-tip">
+                <h4>PDU de Capa 2</h4>
+                <p>Los datos en capa 2 se llaman <strong>TRAMAS (Frames)</strong></p>
+            </div>
+
+            <div class="exam-tip">
+                <h4>Direccion MAC</h4>
+                <p>48 bits en hexadecimal. OUI (fabricante) + ID unico del dispositivo</p>
+            </div>
+
+            <div class="exam-tip">
+                <h4>Dispositivos Capa 2</h4>
+                <p>Switch, Bridge, NIC. Usan direcciones MAC para tomar decisiones.</p>
+            </div>
+
+            <div class="exam-tip">
+                <h4>Switch vs Hub</h4>
+                <p>Switch = Capa 2, inteligente, usa MAC | Hub = Capa 1, tonto, repite todo</p>
+            </div>
+        </section>
+
+        <section class="video-section">
+            <h3>Video Tutorial</h3>
+            <div class="video-container">
+                <iframe
+                    src="https://drive.google.com/file/d/17FtawORKE-hTU3PV9NMjD5F7tv3tMGRC/preview"
+                    width="100%"
+                    height="480"
+                    allow="autoplay"
+                    allowfullscreen
+                    title="OSI Capa 2 - Enlace de Datos">
+                </iframe>
+            </div>
+        </section>
+
+        <nav class="page-nav">
+            <a href="osi-layer1.html" class="prev">← Capa 1 - Fisica</a>
+            <a href="osi-layer3.html" class="next">Capa 3 - Red →</a>
+        </nav>
+    </main>
+
+    <footer class="footer">
+        <p>Guia de Estudio CompTIA Network+ N10-009</p>
+        <div class="footer-links">
+            <a href="../index.html">Volver al Inicio</a>
+            <a href="osi-layer3.html">Siguiente: Capa 3</a>
+        </div>
+    </footer>
+</body>
+</html>

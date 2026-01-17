@@ -1,0 +1,366 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Network Troubleshooting - CompTIA Network+</title>
+    <link rel="stylesheet" href="../css/styles.css">
+</head>
+<body>
+    <nav class="navbar">
+        <a href="../index.html" class="logo">
+            <div class="logo-icon">N+</div>
+            <div class="logo-text">CompTIA <span>Network+</span></div>
+        </a>
+        <ul class="nav-links">
+            <li><a href="../index.html">Inicio</a></li>
+            <li><a href="network-fundamentals.html">Fundamentos</a></li>
+            <li><a href="network-implementation.html">Implementacion</a></li>
+            <li><a href="network-operations.html">Operaciones</a></li>
+            <li><a href="network-security.html">Seguridad</a></li>
+            <li><a href="network-troubleshooting.html" class="active">Troubleshooting</a></li>
+        </ul>
+    </nav>
+
+    <header class="page-header">
+        <div class="container">
+            <h1>Domain 5: Network Troubleshooting</h1>
+            <p class="subtitle">22% del examen - Metodologia, herramientas y resolucion de problemas</p>
+            <div class="progress-bar">
+                <div class="progress-fill" style="width: 22%;"></div>
+            </div>
+        </div>
+    </header>
+
+    <main class="container">
+        <section class="content-section">
+            <h2>Metodologia de Troubleshooting</h2>
+
+            <p>CompTIA define un proceso de 7 pasos para resolver problemas de red. Es FUNDAMENTAL para el examen.</p>
+
+            <div class="component-item" style="margin-bottom: 1rem; border-left: 4px solid #667eea;">
+                <h4>1. Identificar el Problema</h4>
+                <ul>
+                    <li>Recopilar informacion</li>
+                    <li>Preguntar al usuario que cambio</li>
+                    <li>Duplicar el problema si es posible</li>
+                    <li>Identificar sintomas</li>
+                </ul>
+            </div>
+
+            <div class="component-item" style="margin-bottom: 1rem; border-left: 4px solid #764ba2;">
+                <h4>2. Establecer una Teoria de Causa Probable</h4>
+                <ul>
+                    <li>Considerar causas obvias primero</li>
+                    <li>Usar el modelo OSI (bottom-up o top-down)</li>
+                    <li>Dividir y conquistar</li>
+                </ul>
+            </div>
+
+            <div class="component-item" style="margin-bottom: 1rem; border-left: 4px solid #11998e;">
+                <h4>3. Probar la Teoria</h4>
+                <ul>
+                    <li>Si se confirma, determinar pasos para resolver</li>
+                    <li>Si no se confirma, establecer nueva teoria</li>
+                </ul>
+            </div>
+
+            <div class="component-item" style="margin-bottom: 1rem; border-left: 4px solid #38ef7d;">
+                <h4>4. Establecer Plan de Accion</h4>
+                <ul>
+                    <li>Crear plan para implementar la solucion</li>
+                    <li>Considerar impacto en usuarios</li>
+                </ul>
+            </div>
+
+            <div class="component-item" style="margin-bottom: 1rem; border-left: 4px solid #fc4a1a;">
+                <h4>5. Implementar la Solucion</h4>
+                <ul>
+                    <li>Ejecutar el plan</li>
+                    <li>Escalar si es necesario</li>
+                </ul>
+            </div>
+
+            <div class="component-item" style="margin-bottom: 1rem; border-left: 4px solid #f7b733;">
+                <h4>6. Verificar Funcionalidad Completa</h4>
+                <ul>
+                    <li>Probar que el problema esta resuelto</li>
+                    <li>Implementar medidas preventivas</li>
+                </ul>
+            </div>
+
+            <div class="component-item" style="margin-bottom: 1rem; border-left: 4px solid #ea4335;">
+                <h4>7. Documentar</h4>
+                <ul>
+                    <li>Registrar hallazgos y solucion</li>
+                    <li>Actualizar knowledge base</li>
+                </ul>
+            </div>
+
+            <div class="exam-tip">
+                <h4>MEMORIZA los 7 Pasos</h4>
+                <p>Este proceso aparece frecuentemente en el examen. Conoce el orden exacto.</p>
+            </div>
+        </section>
+
+        <section class="content-section">
+            <h2>Herramientas de Linea de Comandos</h2>
+
+            <table class="comparison-table">
+                <thead>
+                    <tr>
+                        <th>Comando</th>
+                        <th>Funcion</th>
+                        <th>Uso Tipico</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td><strong>ping</strong></td>
+                        <td>Prueba conectividad ICMP</td>
+                        <td>ping 8.8.8.8</td>
+                    </tr>
+                    <tr>
+                        <td><strong>tracert/traceroute</strong></td>
+                        <td>Muestra ruta hasta destino</td>
+                        <td>tracert google.com</td>
+                    </tr>
+                    <tr>
+                        <td><strong>ipconfig/ifconfig</strong></td>
+                        <td>Ver/configurar IP</td>
+                        <td>ipconfig /all</td>
+                    </tr>
+                    <tr>
+                        <td><strong>nslookup/dig</strong></td>
+                        <td>Consultas DNS</td>
+                        <td>nslookup google.com</td>
+                    </tr>
+                    <tr>
+                        <td><strong>netstat</strong></td>
+                        <td>Conexiones activas y puertos</td>
+                        <td>netstat -an</td>
+                    </tr>
+                    <tr>
+                        <td><strong>arp</strong></td>
+                        <td>Ver/modificar tabla ARP</td>
+                        <td>arp -a</td>
+                    </tr>
+                    <tr>
+                        <td><strong>route</strong></td>
+                        <td>Ver/modificar tabla de rutas</td>
+                        <td>route print</td>
+                    </tr>
+                    <tr>
+                        <td><strong>nmap</strong></td>
+                        <td>Escaneo de puertos y servicios</td>
+                        <td>nmap -sS 192.168.1.1</td>
+                    </tr>
+                    <tr>
+                        <td><strong>tcpdump</strong></td>
+                        <td>Captura de paquetes (Linux)</td>
+                        <td>tcpdump -i eth0</td>
+                    </tr>
+                    <tr>
+                        <td><strong>pathping</strong></td>
+                        <td>Combina ping + tracert (Windows)</td>
+                        <td>pathping google.com</td>
+                    </tr>
+                </tbody>
+            </table>
+        </section>
+
+        <section class="content-section">
+            <h2>Herramientas de Hardware</h2>
+
+            <div class="component-grid">
+                <div class="component-item">
+                    <h4>Cable Tester</h4>
+                    <p>Verifica continuidad y pinout de cables.</p>
+                </div>
+                <div class="component-item">
+                    <h4>Tone Generator & Probe</h4>
+                    <p>Identifica cables en un manojo (toner/tracer).</p>
+                </div>
+                <div class="component-item">
+                    <h4>Crimper</h4>
+                    <p>Herramienta para poner conectores RJ-45.</p>
+                </div>
+                <div class="component-item">
+                    <h4>Punchdown Tool</h4>
+                    <p>Inserta cables en patch panels y jacks.</p>
+                </div>
+                <div class="component-item">
+                    <h4>OTDR</h4>
+                    <p>Optical Time Domain Reflectometer. Prueba fibra optica.</p>
+                </div>
+                <div class="component-item">
+                    <h4>Spectrum Analyzer</h4>
+                    <p>Analiza frecuencias wireless, detecta interferencia.</p>
+                </div>
+                <div class="component-item">
+                    <h4>Loopback Adapter</h4>
+                    <p>Prueba puertos de red conectando TX a RX.</p>
+                </div>
+                <div class="component-item">
+                    <h4>Multimeter</h4>
+                    <p>Mide voltaje, resistencia, continuidad.</p>
+                </div>
+            </div>
+        </section>
+
+        <section class="content-section">
+            <h2>Problemas Comunes de Cableado</h2>
+
+            <table class="comparison-table">
+                <thead>
+                    <tr>
+                        <th>Problema</th>
+                        <th>Sintoma</th>
+                        <th>Causa</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td><strong>Open</strong></td>
+                        <td>Sin conexion</td>
+                        <td>Cable roto o desconectado</td>
+                    </tr>
+                    <tr>
+                        <td><strong>Short</strong></td>
+                        <td>Sin conexion o intermitente</td>
+                        <td>Conductores en contacto</td>
+                    </tr>
+                    <tr>
+                        <td><strong>Crosstalk</strong></td>
+                        <td>Errores, bajo rendimiento</td>
+                        <td>Interferencia entre pares</td>
+                    </tr>
+                    <tr>
+                        <td><strong>Attenuation</strong></td>
+                        <td>Senal debil</td>
+                        <td>Cable muy largo</td>
+                    </tr>
+                    <tr>
+                        <td><strong>EMI/RFI</strong></td>
+                        <td>Errores intermitentes</td>
+                        <td>Interferencia externa</td>
+                    </tr>
+                    <tr>
+                        <td><strong>Bad Connector</strong></td>
+                        <td>Conexion intermitente</td>
+                        <td>Conector mal puesto o danado</td>
+                    </tr>
+                    <tr>
+                        <td><strong>Wrong Cable Type</strong></td>
+                        <td>Sin conexion</td>
+                        <td>Crossover vs straight-through</td>
+                    </tr>
+                </tbody>
+            </table>
+        </section>
+
+        <section class="content-section">
+            <h2>Problemas Comunes de Red</h2>
+
+            <div class="component-grid">
+                <div class="component-item">
+                    <h4>IP 169.254.x.x (APIPA)</h4>
+                    <p><strong>Causa:</strong> DHCP no responde<br>
+                    <strong>Solucion:</strong> Verificar servidor DHCP, conexion de red</p>
+                </div>
+                <div class="component-item">
+                    <h4>Duplicate IP</h4>
+                    <p><strong>Causa:</strong> Dos dispositivos con misma IP<br>
+                    <strong>Solucion:</strong> Identificar conflicto, usar DHCP</p>
+                </div>
+                <div class="component-item">
+                    <h4>DNS Failure</h4>
+                    <p><strong>Sintoma:</strong> Nombres no resuelven, IPs si funcionan<br>
+                    <strong>Solucion:</strong> Verificar configuracion DNS</p>
+                </div>
+                <div class="component-item">
+                    <h4>Default Gateway Wrong</h4>
+                    <p><strong>Sintoma:</strong> Local funciona, Internet no<br>
+                    <strong>Solucion:</strong> Verificar gateway configurado</p>
+                </div>
+                <div class="component-item">
+                    <h4>Broadcast Storm</h4>
+                    <p><strong>Causa:</strong> Loop de capa 2, STP deshabilitado<br>
+                    <strong>Solucion:</strong> Habilitar STP, encontrar loop</p>
+                </div>
+                <div class="component-item">
+                    <h4>High Latency</h4>
+                    <p><strong>Causas:</strong> Congestion, distancia, problemas de ruta<br>
+                    <strong>Diagnositico:</strong> ping, traceroute</p>
+                </div>
+            </div>
+        </section>
+
+        <section class="content-section">
+            <h2>Problemas Wireless</h2>
+
+            <div class="component-grid">
+                <div class="component-item">
+                    <h4>Interferencia</h4>
+                    <p>Microondas, bluetooth, otras redes en mismo canal.</p>
+                    <span class="exam-note">Solucion: Cambiar canal, usar 5 GHz</span>
+                </div>
+                <div class="component-item">
+                    <h4>Senal Debil</h4>
+                    <p>Distancia, obstaculos, orientacion de antena.</p>
+                </div>
+                <div class="component-item">
+                    <h4>Wrong SSID/Password</h4>
+                    <p>Credenciales incorrectas o SSID oculto.</p>
+                </div>
+                <div class="component-item">
+                    <h4>Channel Overlap</h4>
+                    <p>Multiples APs en canales adyacentes (2.4 GHz).</p>
+                    <span class="exam-note">Usar canales 1, 6, 11</span>
+                </div>
+            </div>
+        </section>
+
+        <section class="content-section">
+            <h2>Puntos Clave para el Examen</h2>
+
+            <div class="exam-tip">
+                <h4>Los 7 Pasos - EN ORDEN</h4>
+                <p>1. Identificar → 2. Teoria → 3. Probar → 4. Plan → 5. Implementar → 6. Verificar → 7. Documentar</p>
+            </div>
+
+            <div class="exam-tip">
+                <h4>Bottom-Up vs Top-Down</h4>
+                <p>Bottom-Up: Empezar por capa fisica (cables, LEDs)<br>
+                Top-Down: Empezar por aplicacion (puede el usuario acceder?)</p>
+            </div>
+
+            <div class="exam-tip">
+                <h4>APIPA = DHCP Problem</h4>
+                <p>Si ves 169.254.x.x, el cliente no recibio IP de DHCP</p>
+            </div>
+
+            <div class="exam-tip">
+                <h4>Ping 127.0.0.1 OK pero red no funciona</h4>
+                <p>Stack TCP/IP local funciona. Problema es cable, switch, o configuracion de red.</p>
+            </div>
+        </section>
+
+        <section class="video-section">
+            <h3>Video Tutorial</h3>
+            <div class="video-placeholder">
+                <p>Espacio reservado para video sobre Network Troubleshooting</p>
+            </div>
+        </section>
+
+        <nav class="page-nav">
+            <a href="network-security.html" class="prev">← Network Security</a>
+            <a href="../index.html" class="next">Volver al Inicio →</a>
+        </nav>
+    </main>
+
+    <footer class="footer">
+        <p>Guia de Estudio CompTIA Network+ N10-009</p>
+    </footer>
+</body>
+</html>

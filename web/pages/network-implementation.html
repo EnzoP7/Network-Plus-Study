@@ -1,0 +1,251 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Network Implementation - CompTIA Network+</title>
+    <link rel="stylesheet" href="../css/styles.css">
+</head>
+<body>
+    <nav class="navbar">
+        <a href="../index.html" class="logo">
+            <div class="logo-icon">N+</div>
+            <div class="logo-text">CompTIA <span>Network+</span></div>
+        </a>
+        <ul class="nav-links">
+            <li><a href="../index.html">Inicio</a></li>
+            <li><a href="network-fundamentals.html">Fundamentos</a></li>
+            <li><a href="network-implementation.html" class="active">Implementacion</a></li>
+            <li><a href="network-operations.html">Operaciones</a></li>
+            <li><a href="network-security.html">Seguridad</a></li>
+            <li><a href="network-troubleshooting.html">Troubleshooting</a></li>
+        </ul>
+    </nav>
+
+    <header class="page-header">
+        <div class="container">
+            <h1>Domain 2: Network Implementation</h1>
+            <p class="subtitle">19% del examen - Routing, Switching, Wireless, WAN y Cloud</p>
+            <div class="progress-bar">
+                <div class="progress-fill" style="width: 19%;"></div>
+            </div>
+        </div>
+    </header>
+
+    <main class="container">
+        <section class="content-section">
+            <h2>Objetivos de este Dominio</h2>
+            <p>Este dominio cubre la implementacion practica de redes: configuracion de routers, switches, redes inalambricas, tecnologias WAN y conceptos de nube.</p>
+        </section>
+
+        <section class="content-section">
+            <h2>Temas Principales</h2>
+
+            <h3>Routing Concepts</h3>
+            <div class="component-grid">
+                <div class="component-item">
+                    <h4>Enrutamiento Estatico</h4>
+                    <p>Rutas configuradas manualmente. Util para redes pequenas o rutas especificas.</p>
+                    <span class="exam-note">Ventaja: Control total. Desventaja: No escala</span>
+                </div>
+                <div class="component-item">
+                    <h4>Enrutamiento Dinamico</h4>
+                    <p>Routers aprenden rutas automaticamente mediante protocolos.</p>
+                    <span class="exam-note">Ventaja: Escala bien. Desventaja: Overhead</span>
+                </div>
+            </div>
+
+            <h3>Protocolos de Enrutamiento</h3>
+            <table class="comparison-table">
+                <thead>
+                    <tr>
+                        <th>Protocolo</th>
+                        <th>Tipo</th>
+                        <th>Metrica</th>
+                        <th>AD</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td><strong>RIP</strong></td>
+                        <td>Distance Vector</td>
+                        <td>Hop count (max 15)</td>
+                        <td>120</td>
+                    </tr>
+                    <tr>
+                        <td><strong>OSPF</strong></td>
+                        <td>Link State</td>
+                        <td>Cost (bandwidth)</td>
+                        <td>110</td>
+                    </tr>
+                    <tr>
+                        <td><strong>EIGRP</strong></td>
+                        <td>Hybrid</td>
+                        <td>Bandwidth + Delay</td>
+                        <td>90</td>
+                    </tr>
+                    <tr>
+                        <td><strong>BGP</strong></td>
+                        <td>Path Vector</td>
+                        <td>AS Path, policies</td>
+                        <td>20 (eBGP)</td>
+                    </tr>
+                </tbody>
+            </table>
+
+            <div class="exam-tip">
+                <h4>Administrative Distance (AD)</h4>
+                <p>Menor AD = mas confiable. Conectada=0, Estatica=1, EIGRP=90, OSPF=110, RIP=120</p>
+            </div>
+        </section>
+
+        <section class="content-section">
+            <h2>VLANs y Switching</h2>
+
+            <div class="component-grid">
+                <div class="component-item">
+                    <h4>VLAN (Virtual LAN)</h4>
+                    <p>Segmenta una red fisica en redes logicas separadas. Cada VLAN es un dominio de broadcast.</p>
+                    <span class="exam-note">VLAN 1 = default, VLAN nativa en trunks</span>
+                </div>
+                <div class="component-item">
+                    <h4>Trunk Port</h4>
+                    <p>Puerto que transporta trafico de multiples VLANs usando etiquetas 802.1Q.</p>
+                    <span class="exam-note">Conecta switches entre si</span>
+                </div>
+                <div class="component-item">
+                    <h4>Access Port</h4>
+                    <p>Puerto asignado a una sola VLAN. Conecta dispositivos finales.</p>
+                </div>
+                <div class="component-item">
+                    <h4>Inter-VLAN Routing</h4>
+                    <p>Requiere router o switch L3 para comunicar VLANs diferentes.</p>
+                </div>
+            </div>
+        </section>
+
+        <section class="content-section">
+            <h2>Tecnologias Wireless</h2>
+
+            <table class="comparison-table">
+                <thead>
+                    <tr>
+                        <th>Estandar</th>
+                        <th>Wi-Fi</th>
+                        <th>Banda</th>
+                        <th>Velocidad</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td>802.11a</td>
+                        <td>-</td>
+                        <td>5 GHz</td>
+                        <td>54 Mbps</td>
+                    </tr>
+                    <tr>
+                        <td>802.11b</td>
+                        <td>-</td>
+                        <td>2.4 GHz</td>
+                        <td>11 Mbps</td>
+                    </tr>
+                    <tr>
+                        <td>802.11g</td>
+                        <td>-</td>
+                        <td>2.4 GHz</td>
+                        <td>54 Mbps</td>
+                    </tr>
+                    <tr>
+                        <td>802.11n</td>
+                        <td>Wi-Fi 4</td>
+                        <td>2.4/5 GHz</td>
+                        <td>600 Mbps</td>
+                    </tr>
+                    <tr>
+                        <td>802.11ac</td>
+                        <td>Wi-Fi 5</td>
+                        <td>5 GHz</td>
+                        <td>6.9 Gbps</td>
+                    </tr>
+                    <tr>
+                        <td>802.11ax</td>
+                        <td>Wi-Fi 6</td>
+                        <td>2.4/5/6 GHz</td>
+                        <td>9.6 Gbps</td>
+                    </tr>
+                </tbody>
+            </table>
+
+            <div class="exam-tip">
+                <h4>Canales sin solapamiento (2.4 GHz)</h4>
+                <p>Canales 1, 6 y 11 son los unicos que no se superponen en 2.4 GHz</p>
+            </div>
+        </section>
+
+        <section class="content-section">
+            <h2>Tecnologias WAN</h2>
+
+            <div class="component-grid">
+                <div class="component-item">
+                    <h4>MPLS</h4>
+                    <p>Multiprotocol Label Switching. Usa etiquetas para enrutar trafico de forma eficiente.</p>
+                </div>
+                <div class="component-item">
+                    <h4>Metro Ethernet</h4>
+                    <p>Ethernet extendido sobre areas metropolitanas.</p>
+                </div>
+                <div class="component-item">
+                    <h4>VPN</h4>
+                    <p>Red privada sobre infraestructura publica (Internet).</p>
+                </div>
+                <div class="component-item">
+                    <h4>SD-WAN</h4>
+                    <p>WAN definida por software. Optimiza multiples conexiones WAN.</p>
+                </div>
+            </div>
+        </section>
+
+        <section class="content-section">
+            <h2>Cloud Concepts</h2>
+
+            <div class="component-grid">
+                <div class="component-item">
+                    <h4>IaaS</h4>
+                    <p>Infrastructure as a Service. VMs, storage, networking.</p>
+                    <span class="exam-note">AWS EC2, Azure VMs</span>
+                </div>
+                <div class="component-item">
+                    <h4>PaaS</h4>
+                    <p>Platform as a Service. Plataforma de desarrollo.</p>
+                    <span class="exam-note">Heroku, Google App Engine</span>
+                </div>
+                <div class="component-item">
+                    <h4>SaaS</h4>
+                    <p>Software as a Service. Aplicaciones listas para usar.</p>
+                    <span class="exam-note">Office 365, Salesforce</span>
+                </div>
+                <div class="component-item">
+                    <h4>Modelos de Despliegue</h4>
+                    <p>Public, Private, Hybrid, Community Cloud</p>
+                </div>
+            </div>
+        </section>
+
+        <section class="video-section">
+            <h3>Video Tutorial</h3>
+            <div class="video-placeholder">
+                <p>Espacio reservado para video sobre Network Implementation</p>
+            </div>
+        </section>
+
+        <nav class="page-nav">
+            <a href="ip-addressing.html" class="prev">← Direccionamiento IP</a>
+            <a href="network-operations.html" class="next">Network Operations →</a>
+        </nav>
+    </main>
+
+    <footer class="footer">
+        <p>Guia de Estudio CompTIA Network+ N10-009</p>
+    </footer>
+</body>
+</html>

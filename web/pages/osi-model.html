@@ -1,0 +1,581 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Modelo OSI - CompTIA Network+</title>
+    <link rel="stylesheet" href="../css/styles.css">
+</head>
+<body>
+    <nav class="navbar">
+        <a href="../index.html" class="logo">
+            <div class="logo-icon">N+</div>
+            <div class="logo-text">CompTIA <span>Network+</span></div>
+        </a>
+        <ul class="nav-links">
+            <li><a href="../index.html">Inicio</a></li>
+            <li><a href="network-fundamentals.html" class="active">Fundamentos</a></li>
+            <li><a href="network-implementation.html">Implementacion</a></li>
+            <li><a href="network-operations.html">Operaciones</a></li>
+            <li><a href="network-security.html">Seguridad</a></li>
+            <li><a href="network-troubleshooting.html">Troubleshooting</a></li>
+        </ul>
+    </nav>
+
+    <header class="page-header">
+        <div class="container">
+            <div class="breadcrumb">
+                <a href="../index.html">Inicio</a> / <a href="network-fundamentals.html">Fundamentos</a> / Modelo OSI
+            </div>
+            <h1>Modelo OSI</h1>
+            <p class="subtitle">Open Systems Interconnection - Las 7 capas de la comunicacion de red</p>
+        </div>
+    </header>
+
+    <main class="container">
+        <!-- Concept Overview -->
+        <section class="content-section">
+            <h2>Que es el Modelo OSI?</h2>
+            <p>El modelo OSI (Open Systems Interconnection) es un marco conceptual creado por la ISO (International Organization for Standardization) en 1984. Divide las funciones de comunicacion de red en <strong>siete capas</strong>, cada una con responsabilidades especificas. Aunque el modelo TCP/IP es el usado en la practica, el OSI sigue siendo fundamental para entender, disenar y troubleshootear redes.</p>
+
+            <div class="analogy-box">
+                <h4>Analogia: Enviar un Paquete por Correo</h4>
+                <ul>
+                    <li><strong>Capa 7 (Aplicacion):</strong> Escribes una carta con tu mensaje</li>
+                    <li><strong>Capa 6 (Presentacion):</strong> Traduces a un idioma que el destinatario entienda</li>
+                    <li><strong>Capa 5 (Sesion):</strong> Estableces si esperas respuesta o es solo envio</li>
+                    <li><strong>Capa 4 (Transporte):</strong> Decides si enviar certificado (TCP) o normal (UDP)</li>
+                    <li><strong>Capa 3 (Red):</strong> Pones la direccion de destino en el sobre</li>
+                    <li><strong>Capa 2 (Enlace):</strong> El cartero local identifica tu casa</li>
+                    <li><strong>Capa 1 (Fisica):</strong> El camion transporta fisicamente la carta</li>
+                </ul>
+            </div>
+        </section>
+
+        <!-- Visual OSI Model -->
+        <section class="content-section">
+            <h2>Las 7 Capas - Diagrama Interactivo</h2>
+            <p>Pasa el mouse sobre cada capa para ver mas detalles:</p>
+
+            <div class="osi-visual">
+                <div class="osi-layer layer-7">
+                    <div class="layer-num">7</div>
+                    <div class="layer-info">
+                        <div class="layer-name">Application (Aplicacion)</div>
+                        <div class="layer-desc">HTTP, HTTPS, FTP, SMTP, DNS, SSH, Telnet, DHCP</div>
+                    </div>
+                    <div class="layer-pdu">Data</div>
+                </div>
+                <div class="osi-layer layer-6">
+                    <div class="layer-num">6</div>
+                    <div class="layer-info">
+                        <div class="layer-name">Presentation (Presentacion)</div>
+                        <div class="layer-desc">SSL/TLS, JPEG, GIF, PNG, ASCII, Cifrado, Compresion</div>
+                    </div>
+                    <div class="layer-pdu">Data</div>
+                </div>
+                <div class="osi-layer layer-5">
+                    <div class="layer-num">5</div>
+                    <div class="layer-info">
+                        <div class="layer-name">Session (Sesion)</div>
+                        <div class="layer-desc">NetBIOS, RPC, PPTP - Gestiona sesiones y dialogos</div>
+                    </div>
+                    <div class="layer-pdu">Data</div>
+                </div>
+                <div class="osi-layer layer-4">
+                    <div class="layer-num">4</div>
+                    <div class="layer-info">
+                        <div class="layer-name">Transport (Transporte)</div>
+                        <div class="layer-desc">TCP (confiable), UDP (rapido) - Puertos, Segmentacion</div>
+                    </div>
+                    <div class="layer-pdu">Segment</div>
+                </div>
+                <div class="osi-layer layer-3">
+                    <div class="layer-num">3</div>
+                    <div class="layer-info">
+                        <div class="layer-name">Network (Red)</div>
+                        <div class="layer-desc">IP, ICMP, OSPF, BGP, RIP - Router opera aqui</div>
+                    </div>
+                    <div class="layer-pdu">Packet</div>
+                </div>
+                <div class="osi-layer layer-2">
+                    <div class="layer-num">2</div>
+                    <div class="layer-info">
+                        <div class="layer-name">Data Link (Enlace de Datos)</div>
+                        <div class="layer-desc">Ethernet, Wi-Fi, MAC Address - Switch opera aqui</div>
+                    </div>
+                    <div class="layer-pdu">Frame</div>
+                </div>
+                <div class="osi-layer layer-1">
+                    <div class="layer-num">1</div>
+                    <div class="layer-info">
+                        <div class="layer-name">Physical (Fisica)</div>
+                        <div class="layer-desc">Cables, Conectores, Voltaje, Hubs, Bits</div>
+                    </div>
+                    <div class="layer-pdu">Bits</div>
+                </div>
+            </div>
+
+            <div class="exam-tip">
+                <h4>Mnemotecnico para Memorizar (7→1)</h4>
+                <p><strong>A</strong>ll <strong>P</strong>eople <strong>S</strong>eem <strong>T</strong>o <strong>N</strong>eed <strong>D</strong>ata <strong>P</strong>rocessing</p>
+                <p style="margin-top: 0.5rem;"><strong>De abajo hacia arriba (1→7):</strong> <strong>P</strong>lease <strong>D</strong>o <strong>N</strong>ot <strong>T</strong>hrow <strong>S</strong>ausage <strong>P</strong>izza <strong>A</strong>way</p>
+            </div>
+        </section>
+
+        <!-- Detailed Layers -->
+        <section class="content-section">
+            <h2>Descripcion Detallada de Cada Capa</h2>
+
+            <h3>Capa 7: Aplicacion</h3>
+            <p>Es la capa mas cercana al usuario. Proporciona servicios de red directamente a las aplicaciones. <strong>NO es la aplicacion en si</strong> (como Chrome o Outlook), sino la interfaz que permite a las aplicaciones usar la red.</p>
+            <div class="component-grid">
+                <div class="component-item">
+                    <h4>Protocolos Comunes</h4>
+                    <ul>
+                        <li>HTTP/HTTPS - Web</li>
+                        <li>FTP/SFTP - Archivos</li>
+                        <li>SMTP/POP3/IMAP - Email</li>
+                        <li>DNS - Resolucion nombres</li>
+                        <li>DHCP - Asignacion IP</li>
+                        <li>SSH - Acceso remoto seguro</li>
+                        <li>Telnet - Acceso remoto (inseguro)</li>
+                    </ul>
+                </div>
+                <div class="component-item">
+                    <h4>Funciones</h4>
+                    <ul>
+                        <li>Identificacion de recursos</li>
+                        <li>Autenticacion de usuarios</li>
+                        <li>Sincronizacion de comunicacion</li>
+                        <li>Determinacion de disponibilidad de recursos</li>
+                    </ul>
+                    <span class="exam-note">No confundir con aplicaciones de usuario</span>
+                </div>
+            </div>
+
+            <h3>Capa 6: Presentacion</h3>
+            <p>El "traductor" de la red. Se encarga de que los datos sean legibles para ambas partes, sin importar las diferencias de formato entre sistemas.</p>
+            <div class="component-grid">
+                <div class="component-item">
+                    <h4>Funciones Principales</h4>
+                    <ul>
+                        <li><strong>Traduccion:</strong> Conversion de formatos (ASCII↔EBCDIC)</li>
+                        <li><strong>Cifrado/Descifrado:</strong> SSL/TLS opera aqui</li>
+                        <li><strong>Compresion:</strong> Reduce tamano de datos</li>
+                    </ul>
+                </div>
+                <div class="component-item">
+                    <h4>Formatos Comunes</h4>
+                    <ul>
+                        <li>JPEG, GIF, PNG - Imagenes</li>
+                        <li>MPEG, AVI - Video</li>
+                        <li>ASCII, Unicode - Texto</li>
+                    </ul>
+                    <span class="exam-note">Piensa en "formato y cifrado"</span>
+                </div>
+            </div>
+
+            <h3>Capa 5: Sesion</h3>
+            <p>Gestiona el establecimiento, mantenimiento y terminacion de sesiones entre aplicaciones. Controla el dialogo entre sistemas.</p>
+            <div class="component-grid">
+                <div class="component-item">
+                    <h4>Modos de Comunicacion</h4>
+                    <ul>
+                        <li><strong>Simplex:</strong> Un solo sentido (TV, radio)</li>
+                        <li><strong>Half-duplex:</strong> Ambos sentidos, no simultaneo (walkie-talkie)</li>
+                        <li><strong>Full-duplex:</strong> Ambos sentidos, simultaneo (telefono)</li>
+                    </ul>
+                </div>
+                <div class="component-item">
+                    <h4>Funciones</h4>
+                    <ul>
+                        <li>Checkpoints para recovery</li>
+                        <li>Sincronizacion de datos</li>
+                        <li>Control de dialogo</li>
+                    </ul>
+                    <span class="exam-note">NetBIOS, RPC operan aqui</span>
+                </div>
+            </div>
+
+            <h3>Capa 4: Transporte</h3>
+            <p>Garantiza la transferencia confiable de datos entre hosts. Aqui operan TCP y UDP, los dos protocolos de transporte mas importantes.</p>
+
+            <table class="comparison-table">
+                <thead>
+                    <tr>
+                        <th>Caracteristica</th>
+                        <th>TCP</th>
+                        <th>UDP</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td>Conexion</td>
+                        <td>Orientado a conexion</td>
+                        <td>Sin conexion</td>
+                    </tr>
+                    <tr>
+                        <td>Confiabilidad</td>
+                        <td>Garantiza entrega</td>
+                        <td>Best effort</td>
+                    </tr>
+                    <tr>
+                        <td>Orden</td>
+                        <td>Entrega ordenada</td>
+                        <td>Sin orden garantizado</td>
+                    </tr>
+                    <tr>
+                        <td>Velocidad</td>
+                        <td>Mas lento (overhead)</td>
+                        <td>Mas rapido</td>
+                    </tr>
+                    <tr>
+                        <td>Handshake</td>
+                        <td>3-way handshake</td>
+                        <td>Ninguno</td>
+                    </tr>
+                    <tr>
+                        <td>Uso tipico</td>
+                        <td>Web, Email, Archivos</td>
+                        <td>Streaming, VoIP, DNS</td>
+                    </tr>
+                </tbody>
+            </table>
+
+            <div class="info-box">
+                <h4>TCP Three-Way Handshake</h4>
+                <p><strong>1. SYN</strong> → Cliente envia solicitud de conexion<br>
+                <strong>2. SYN-ACK</strong> → Servidor responde y acepta<br>
+                <strong>3. ACK</strong> → Cliente confirma, conexion establecida</p>
+            </div>
+
+            <h3>Capa 3: Red</h3>
+            <p>Responsable del <strong>direccionamiento logico (IP)</strong> y el <strong>enrutamiento</strong> entre redes diferentes. Los routers operan en esta capa.</p>
+            <div class="component-grid">
+                <div class="component-item">
+                    <h4>Protocolos</h4>
+                    <ul>
+                        <li><strong>IP:</strong> Direccionamiento logico</li>
+                        <li><strong>ICMP:</strong> Mensajes de control (ping)</li>
+                        <li><strong>OSPF, BGP, RIP:</strong> Enrutamiento</li>
+                        <li><strong>ARP:</strong> Resolucion IP→MAC</li>
+                    </ul>
+                </div>
+                <div class="component-item">
+                    <h4>Dispositivos</h4>
+                    <ul>
+                        <li><strong>Router:</strong> Conecta redes diferentes</li>
+                        <li><strong>Switch L3:</strong> Switch con capacidad de ruteo</li>
+                        <li><strong>Firewall L3:</strong> Filtra por IP</li>
+                    </ul>
+                    <span class="exam-note">PDU = Packet (Paquete)</span>
+                </div>
+            </div>
+
+            <h3>Capa 2: Enlace de Datos</h3>
+            <p>Maneja la transferencia de datos entre nodos <strong>adyacentes</strong>. Usa direcciones MAC (fisicas) para identificar dispositivos en la misma red local.</p>
+            <div class="component-grid">
+                <div class="component-item">
+                    <h4>Subcapas</h4>
+                    <ul>
+                        <li><strong>LLC (Logical Link Control):</strong> Control de flujo y errores</li>
+                        <li><strong>MAC (Media Access Control):</strong> Direccionamiento fisico</li>
+                    </ul>
+                </div>
+                <div class="component-item">
+                    <h4>Dispositivos y Protocolos</h4>
+                    <ul>
+                        <li><strong>Switch:</strong> Reenvio por MAC</li>
+                        <li><strong>Bridge:</strong> Conecta segmentos LAN</li>
+                        <li><strong>Ethernet (802.3), Wi-Fi (802.11)</strong></li>
+                    </ul>
+                    <span class="exam-note">PDU = Frame (Trama)</span>
+                </div>
+            </div>
+
+            <div class="warning-box">
+                <h4>Direccion MAC</h4>
+                <p>48 bits en formato hexadecimal: <strong>AA:BB:CC:DD:EE:FF</strong><br>
+                Los primeros 24 bits = OUI (fabricante), los ultimos 24 = identificador unico del dispositivo.</p>
+            </div>
+
+            <h3>Capa 1: Fisica</h3>
+            <p>La capa mas baja. Define las especificaciones electricas, mecanicas y de procedimiento para transmitir bits a traves del medio fisico.</p>
+            <div class="component-grid">
+                <div class="component-item">
+                    <h4>Medios de Transmision</h4>
+                    <ul>
+                        <li>Cable UTP/STP (cobre)</li>
+                        <li>Fibra optica</li>
+                        <li>Coaxial</li>
+                        <li>Wireless (ondas de radio)</li>
+                    </ul>
+                </div>
+                <div class="component-item">
+                    <h4>Dispositivos</h4>
+                    <ul>
+                        <li><strong>Hub:</strong> Repite senales a todos los puertos</li>
+                        <li><strong>Repeater:</strong> Amplifica senal</li>
+                        <li><strong>Media Converter:</strong> Cobre↔Fibra</li>
+                    </ul>
+                    <span class="exam-note">PDU = Bits</span>
+                </div>
+            </div>
+        </section>
+
+        <!-- Encapsulation Diagram -->
+        <section class="content-section">
+            <h2>Encapsulacion de Datos</h2>
+            <p>A medida que los datos bajan por las capas (emisor), cada capa agrega su propio header. Al subir (receptor), cada capa remueve su header.</p>
+
+            <div class="svg-diagram">
+                <svg viewBox="0 0 800 400" xmlns="http://www.w3.org/2000/svg">
+                    <!-- Background -->
+                    <defs>
+                        <linearGradient id="dataGrad" x1="0%" y1="0%" x2="100%" y2="0%">
+                            <stop offset="0%" style="stop-color:#667eea"/>
+                            <stop offset="100%" style="stop-color:#764ba2"/>
+                        </linearGradient>
+                        <linearGradient id="segmentGrad" x1="0%" y1="0%" x2="100%" y2="0%">
+                            <stop offset="0%" style="stop-color:#38ef7d"/>
+                            <stop offset="100%" style="stop-color:#11998e"/>
+                        </linearGradient>
+                        <linearGradient id="packetGrad" x1="0%" y1="0%" x2="100%" y2="0%">
+                            <stop offset="0%" style="stop-color:#fc4a1a"/>
+                            <stop offset="100%" style="stop-color:#f7b733"/>
+                        </linearGradient>
+                        <linearGradient id="frameGrad" x1="0%" y1="0%" x2="100%" y2="0%">
+                            <stop offset="0%" style="stop-color:#f7b733"/>
+                            <stop offset="100%" style="stop-color:#fbbc04"/>
+                        </linearGradient>
+                    </defs>
+
+                    <!-- Layer Labels -->
+                    <text x="50" y="50" fill="#667eea" font-size="14" font-weight="bold">L7-L5</text>
+                    <text x="50" y="120" fill="#38ef7d" font-size="14" font-weight="bold">L4</text>
+                    <text x="50" y="190" fill="#fc4a1a" font-size="14" font-weight="bold">L3</text>
+                    <text x="50" y="260" fill="#f7b733" font-size="14" font-weight="bold">L2</text>
+                    <text x="50" y="330" fill="#ea4335" font-size="14" font-weight="bold">L1</text>
+
+                    <!-- Data (L7-L5) -->
+                    <rect x="150" y="30" width="200" height="40" rx="8" fill="url(#dataGrad)"/>
+                    <text x="250" y="55" fill="white" font-size="14" text-anchor="middle" font-weight="bold">DATA</text>
+
+                    <!-- Segment (L4) -->
+                    <rect x="120" y="100" width="60" height="40" rx="8" fill="#38ef7d"/>
+                    <text x="150" y="125" fill="#000" font-size="11" text-anchor="middle">TCP/UDP</text>
+                    <rect x="180" y="100" width="200" height="40" rx="8" fill="url(#dataGrad)"/>
+                    <text x="280" y="125" fill="white" font-size="14" text-anchor="middle">DATA</text>
+                    <text x="450" y="125" fill="#b4b4c4" font-size="12">= Segment</text>
+
+                    <!-- Packet (L3) -->
+                    <rect x="90" y="170" width="50" height="40" rx="8" fill="#fc4a1a"/>
+                    <text x="115" y="195" fill="white" font-size="11" text-anchor="middle">IP</text>
+                    <rect x="140" y="170" width="60" height="40" rx="8" fill="#38ef7d"/>
+                    <text x="170" y="195" fill="#000" font-size="10" text-anchor="middle">TCP</text>
+                    <rect x="200" y="170" width="200" height="40" rx="8" fill="url(#dataGrad)"/>
+                    <text x="300" y="195" fill="white" font-size="14" text-anchor="middle">DATA</text>
+                    <text x="450" y="195" fill="#b4b4c4" font-size="12">= Packet</text>
+
+                    <!-- Frame (L2) -->
+                    <rect x="60" y="240" width="50" height="40" rx="8" fill="#f7b733"/>
+                    <text x="85" y="265" fill="#000" font-size="10" text-anchor="middle">MAC</text>
+                    <rect x="110" y="240" width="50" height="40" rx="8" fill="#fc4a1a"/>
+                    <text x="135" y="265" fill="white" font-size="10" text-anchor="middle">IP</text>
+                    <rect x="160" y="240" width="50" height="40" rx="8" fill="#38ef7d"/>
+                    <text x="185" y="265" fill="#000" font-size="10" text-anchor="middle">TCP</text>
+                    <rect x="210" y="240" width="180" height="40" rx="8" fill="url(#dataGrad)"/>
+                    <text x="300" y="265" fill="white" font-size="12" text-anchor="middle">DATA</text>
+                    <rect x="390" y="240" width="40" height="40" rx="8" fill="#f7b733"/>
+                    <text x="410" y="265" fill="#000" font-size="9" text-anchor="middle">FCS</text>
+                    <text x="480" y="265" fill="#b4b4c4" font-size="12">= Frame</text>
+
+                    <!-- Bits (L1) -->
+                    <text x="250" y="330" fill="#ea4335" font-size="14" text-anchor="middle" font-family="monospace">01101001 10110100 11010010 10101011...</text>
+                    <text x="480" y="330" fill="#b4b4c4" font-size="12">= Bits</text>
+
+                    <!-- Arrows -->
+                    <path d="M250 75 L250 95" stroke="#b4b4c4" stroke-width="2" marker-end="url(#arrowhead)"/>
+                    <path d="M280 145 L280 165" stroke="#b4b4c4" stroke-width="2"/>
+                    <path d="M300 215 L300 235" stroke="#b4b4c4" stroke-width="2"/>
+                    <path d="M250 285 L250 305" stroke="#b4b4c4" stroke-width="2"/>
+
+                    <!-- Legend -->
+                    <text x="600" y="50" fill="#b4b4c4" font-size="12" font-weight="bold">Encapsulacion:</text>
+                    <text x="600" y="75" fill="#b4b4c4" font-size="11">Cada capa agrega</text>
+                    <text x="600" y="95" fill="#b4b4c4" font-size="11">su header al bajar</text>
+
+                    <text x="600" y="140" fill="#b4b4c4" font-size="12" font-weight="bold">FCS:</text>
+                    <text x="600" y="165" fill="#b4b4c4" font-size="11">Frame Check Sequence</text>
+                    <text x="600" y="185" fill="#b4b4c4" font-size="11">(verificacion de errores)</text>
+                </svg>
+                <p class="diagram-caption">Proceso de encapsulacion: los datos se "envuelven" con headers adicionales en cada capa</p>
+            </div>
+        </section>
+
+        <!-- Devices by Layer -->
+        <section class="content-section">
+            <h2>Dispositivos por Capa</h2>
+
+            <table class="comparison-table">
+                <thead>
+                    <tr>
+                        <th>Capa</th>
+                        <th>Dispositivos</th>
+                        <th>Que usa para decidir</th>
+                        <th>PDU</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td><strong>7 - Aplicacion</strong></td>
+                        <td>Firewall L7, WAF, Proxy, Load Balancer L7</td>
+                        <td>Contenido de aplicacion (URL, headers HTTP)</td>
+                        <td>Data</td>
+                    </tr>
+                    <tr>
+                        <td><strong>4 - Transporte</strong></td>
+                        <td>Firewall L4, Load Balancer L4</td>
+                        <td>Puertos TCP/UDP</td>
+                        <td>Segment</td>
+                    </tr>
+                    <tr>
+                        <td><strong>3 - Red</strong></td>
+                        <td>Router, Switch L3, Firewall L3</td>
+                        <td>Direcciones IP</td>
+                        <td>Packet</td>
+                    </tr>
+                    <tr>
+                        <td><strong>2 - Enlace</strong></td>
+                        <td>Switch, Bridge, WAP, NIC</td>
+                        <td>Direcciones MAC</td>
+                        <td>Frame</td>
+                    </tr>
+                    <tr>
+                        <td><strong>1 - Fisica</strong></td>
+                        <td>Hub, Repeater, Cables, Conectores</td>
+                        <td>Nada (repite todo)</td>
+                        <td>Bits</td>
+                    </tr>
+                </tbody>
+            </table>
+        </section>
+
+        <!-- Practice Questions -->
+        <section class="content-section">
+            <h2>Practica para el Examen</h2>
+
+            <div class="quiz-box">
+                <h4>Pregunta de Practica 1</h4>
+                <p class="quiz-question">Un administrador necesita filtrar trafico basado en URLs especificas. En que capa del modelo OSI debe operar el dispositivo?</p>
+                <p><strong>Respuesta:</strong> Capa 7 (Aplicacion) - Para inspeccionar URLs se necesita un firewall L7 o proxy que pueda leer el contenido HTTP.</p>
+            </div>
+
+            <div class="quiz-box">
+                <h4>Pregunta de Practica 2</h4>
+                <p class="quiz-question">Que PDU se usa en la capa de Transporte?</p>
+                <p><strong>Respuesta:</strong> Segment (Segmento). Recuerda: Data → Segment → Packet → Frame → Bits</p>
+            </div>
+
+            <div class="quiz-box">
+                <h4>Pregunta de Practica 3</h4>
+                <p class="quiz-question">Un switch basico opera en que capa OSI?</p>
+                <p><strong>Respuesta:</strong> Capa 2 (Enlace de Datos). Usa direcciones MAC para reenviar frames. Un switch L3 tambien opera en capa 3.</p>
+            </div>
+        </section>
+
+        <!-- Exam Points -->
+        <section class="content-section">
+            <h2>Puntos Clave para el Examen</h2>
+
+            <div class="exam-tip">
+                <h4>PDUs por Capa</h4>
+                <p><strong>Data</strong> (L7-L5) → <strong>Segment</strong> (L4) → <strong>Packet</strong> (L3) → <strong>Frame</strong> (L2) → <strong>Bits</strong> (L1)</p>
+            </div>
+
+            <div class="exam-tip">
+                <h4>Switch vs Router</h4>
+                <p><strong>Switch</strong> = Capa 2, usa MAC | <strong>Router</strong> = Capa 3, usa IP | <strong>Switch L3</strong> = Ambas capas</p>
+            </div>
+
+            <div class="exam-tip">
+                <h4>TCP vs UDP</h4>
+                <p>Ambos Capa 4. <strong>TCP</strong> = confiable, 3-way handshake | <strong>UDP</strong> = rapido, sin conexion</p>
+            </div>
+
+            <div class="exam-tip">
+                <h4>Hub vs Switch</h4>
+                <p><strong>Hub</strong> = Capa 1, repite a todos | <strong>Switch</strong> = Capa 2, envia solo al destino</p>
+            </div>
+        </section>
+
+        <!-- Video Section -->
+        <section class="video-section">
+            <h3>Video Tutorial</h3>
+            <div class="video-container">
+                <iframe
+                    src="https://drive.google.com/file/d/1enSxyET0EPVUpayaOaYXTM9wFGFhNbtr/preview"
+                    width="100%"
+                    height="480"
+                    allow="autoplay"
+                    allowfullscreen
+                    title="Modelo OSI">
+                </iframe>
+            </div>
+        </section>
+
+        <!-- Related Topics -->
+        <section class="content-section">
+            <h2>Explora cada Capa en Detalle</h2>
+            <div class="component-grid">
+                <div class="component-item">
+                    <h4><a href="osi-layer1.html">Capa 1 - Fisica</a></h4>
+                    <p>Bits, cables, conectores, hubs y senales</p>
+                </div>
+                <div class="component-item">
+                    <h4><a href="osi-layer2.html">Capa 2 - Enlace de Datos</a></h4>
+                    <p>Tramas, MAC, switches y control de acceso</p>
+                </div>
+                <div class="component-item">
+                    <h4><a href="osi-layer3.html">Capa 3 - Red</a></h4>
+                    <p>Paquetes, IP, routers y enrutamiento</p>
+                </div>
+                <div class="component-item">
+                    <h4><a href="osi-layer4.html">Capa 4 - Transporte</a></h4>
+                    <p>Segmentos, TCP, UDP y puertos</p>
+                </div>
+                <div class="component-item">
+                    <h4><a href="osi-layer5.html">Capa 5 - Sesion</a></h4>
+                    <p>Sesiones, H.323, RTP y NetBIOS</p>
+                </div>
+                <div class="component-item">
+                    <h4><a href="osi-layer6.html">Capa 6 - Presentacion</a></h4>
+                    <p>Formato de datos, cifrado y TLS/SSL</p>
+                </div>
+                <div class="component-item">
+                    <h4><a href="osi-layer7.html">Capa 7 - Aplicacion</a></h4>
+                    <p>HTTP, DNS, FTP, SMTP y servicios de red</p>
+                </div>
+                <div class="component-item">
+                    <h4><a href="osi-encapsulation.html">Encapsulacion y Desencapsulacion</a></h4>
+                    <p>Como viajan los datos por las capas OSI</p>
+                </div>
+            </div>
+        </section>
+
+        <nav class="page-nav">
+            <a href="datacenter-topology.html" class="prev">← Datacenter Topology</a>
+            <a href="tcp-ip.html" class="next">TCP/IP y Protocolos →</a>
+        </nav>
+    </main>
+
+    <footer class="footer">
+        <p>Guia de Estudio CompTIA Network+ N10-009</p>
+        <div class="footer-links">
+            <a href="../index.html">Volver al Inicio</a>
+            <a href="tcp-ip.html">Siguiente Tema</a>
+        </div>
+    </footer>
+</body>
+</html>

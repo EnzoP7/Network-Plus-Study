@@ -1,0 +1,289 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Network Security - CompTIA Network+</title>
+    <link rel="stylesheet" href="../css/styles.css">
+</head>
+<body>
+    <nav class="navbar">
+        <a href="../index.html" class="logo">
+            <div class="logo-icon">N+</div>
+            <div class="logo-text">CompTIA <span>Network+</span></div>
+        </a>
+        <ul class="nav-links">
+            <li><a href="../index.html">Inicio</a></li>
+            <li><a href="network-fundamentals.html">Fundamentos</a></li>
+            <li><a href="network-implementation.html">Implementacion</a></li>
+            <li><a href="network-operations.html">Operaciones</a></li>
+            <li><a href="network-security.html" class="active">Seguridad</a></li>
+            <li><a href="network-troubleshooting.html">Troubleshooting</a></li>
+        </ul>
+    </nav>
+
+    <header class="page-header">
+        <div class="container">
+            <h1>Domain 4: Network Security</h1>
+            <p class="subtitle">19% del examen - Conceptos de seguridad, ataques, hardening y acceso remoto</p>
+            <div class="progress-bar">
+                <div class="progress-fill" style="width: 19%;"></div>
+            </div>
+        </div>
+    </header>
+
+    <main class="container">
+        <section class="content-section">
+            <h2>Conceptos de Seguridad</h2>
+
+            <div class="component-grid">
+                <div class="component-item">
+                    <h4>CIA Triad</h4>
+                    <ul>
+                        <li><strong>Confidentiality:</strong> Solo acceso autorizado</li>
+                        <li><strong>Integrity:</strong> Datos no modificados</li>
+                        <li><strong>Availability:</strong> Acceso cuando se necesita</li>
+                    </ul>
+                    <span class="exam-note">Base de toda la seguridad</span>
+                </div>
+                <div class="component-item">
+                    <h4>AAA</h4>
+                    <ul>
+                        <li><strong>Authentication:</strong> Verificar identidad</li>
+                        <li><strong>Authorization:</strong> Que puede hacer</li>
+                        <li><strong>Accounting:</strong> Registro de actividades</li>
+                    </ul>
+                </div>
+                <div class="component-item">
+                    <h4>Defense in Depth</h4>
+                    <p>Multiples capas de seguridad. Si una falla, otras protegen.</p>
+                </div>
+                <div class="component-item">
+                    <h4>Zero Trust</h4>
+                    <p>"Never trust, always verify". Verificar todo, incluso trafico interno.</p>
+                </div>
+            </div>
+        </section>
+
+        <section class="content-section">
+            <h2>Ataques Comunes</h2>
+
+            <table class="comparison-table">
+                <thead>
+                    <tr>
+                        <th>Ataque</th>
+                        <th>Descripcion</th>
+                        <th>Mitigacion</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td><strong>DoS/DDoS</strong></td>
+                        <td>Inundar servicio para hacerlo no disponible</td>
+                        <td>Rate limiting, WAF, CDN</td>
+                    </tr>
+                    <tr>
+                        <td><strong>Man-in-the-Middle</strong></td>
+                        <td>Interceptar comunicacion entre dos partes</td>
+                        <td>Cifrado (TLS), certificados</td>
+                    </tr>
+                    <tr>
+                        <td><strong>ARP Spoofing</strong></td>
+                        <td>Envenenar tabla ARP para interceptar trafico</td>
+                        <td>DAI (Dynamic ARP Inspection)</td>
+                    </tr>
+                    <tr>
+                        <td><strong>DNS Poisoning</strong></td>
+                        <td>Corromper cache DNS para redirigir trafico</td>
+                        <td>DNSSEC</td>
+                    </tr>
+                    <tr>
+                        <td><strong>VLAN Hopping</strong></td>
+                        <td>Saltar entre VLANs sin autorizacion</td>
+                        <td>Deshabilitar DTP, VLAN nativa segura</td>
+                    </tr>
+                    <tr>
+                        <td><strong>Rogue DHCP</strong></td>
+                        <td>Servidor DHCP malicioso en la red</td>
+                        <td>DHCP Snooping</td>
+                    </tr>
+                    <tr>
+                        <td><strong>Phishing</strong></td>
+                        <td>Engano para obtener credenciales</td>
+                        <td>Entrenamiento, filtros email</td>
+                    </tr>
+                    <tr>
+                        <td><strong>Brute Force</strong></td>
+                        <td>Probar todas las combinaciones</td>
+                        <td>Lockout policies, MFA</td>
+                    </tr>
+                </tbody>
+            </table>
+
+            <div class="exam-tip">
+                <h4>Social Engineering</h4>
+                <p>Ataques que explotan al humano: Phishing, Pretexting, Tailgating, Shoulder Surfing</p>
+            </div>
+        </section>
+
+        <section class="content-section">
+            <h2>Dispositivos y Tecnologias de Seguridad</h2>
+
+            <div class="component-grid">
+                <div class="component-item">
+                    <h4>Firewall</h4>
+                    <p>Filtra trafico basado en reglas. Tipos: Stateless, Stateful, NGFW.</p>
+                </div>
+                <div class="component-item">
+                    <h4>IDS (Intrusion Detection)</h4>
+                    <p>Detecta y alerta sobre actividad sospechosa. Pasivo.</p>
+                </div>
+                <div class="component-item">
+                    <h4>IPS (Intrusion Prevention)</h4>
+                    <p>Detecta y bloquea ataques. Activo, inline.</p>
+                </div>
+                <div class="component-item">
+                    <h4>WAF</h4>
+                    <p>Web Application Firewall. Protege apps web (SQL injection, XSS).</p>
+                </div>
+                <div class="component-item">
+                    <h4>NAC</h4>
+                    <p>Network Access Control. Verifica cumplimiento antes de dar acceso.</p>
+                </div>
+                <div class="component-item">
+                    <h4>SIEM</h4>
+                    <p>Security Information and Event Management. Correlacion de logs y alertas.</p>
+                </div>
+            </div>
+        </section>
+
+        <section class="content-section">
+            <h2>Seguridad Wireless</h2>
+
+            <table class="comparison-table">
+                <thead>
+                    <tr>
+                        <th>Protocolo</th>
+                        <th>Cifrado</th>
+                        <th>Seguridad</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td><strong>WEP</strong></td>
+                        <td>RC4</td>
+                        <td>Roto - NO USAR</td>
+                    </tr>
+                    <tr>
+                        <td><strong>WPA</strong></td>
+                        <td>TKIP</td>
+                        <td>Debil - evitar</td>
+                    </tr>
+                    <tr>
+                        <td><strong>WPA2</strong></td>
+                        <td>AES-CCMP</td>
+                        <td>Buena</td>
+                    </tr>
+                    <tr>
+                        <td><strong>WPA3</strong></td>
+                        <td>AES-GCMP / SAE</td>
+                        <td>Mejor - recomendado</td>
+                    </tr>
+                </tbody>
+            </table>
+
+            <div class="exam-tip">
+                <h4>Enterprise vs Personal</h4>
+                <p><strong>Personal:</strong> PSK (Pre-Shared Key) - misma contrasena para todos<br>
+                <strong>Enterprise:</strong> 802.1X con RADIUS - autenticacion individual</p>
+            </div>
+        </section>
+
+        <section class="content-section">
+            <h2>VPN y Acceso Remoto</h2>
+
+            <div class="component-grid">
+                <div class="component-item">
+                    <h4>IPSec</h4>
+                    <p>Suite de protocolos para cifrar trafico IP. Puertos UDP 500, 4500.</p>
+                    <ul>
+                        <li>AH: Autenticacion</li>
+                        <li>ESP: Cifrado + Autenticacion</li>
+                        <li>IKE: Intercambio de claves</li>
+                    </ul>
+                </div>
+                <div class="component-item">
+                    <h4>SSL/TLS VPN</h4>
+                    <p>VPN sobre HTTPS (443). Facil de usar, atraviesa firewalls.</p>
+                </div>
+                <div class="component-item">
+                    <h4>Site-to-Site VPN</h4>
+                    <p>Conecta redes completas entre oficinas.</p>
+                </div>
+                <div class="component-item">
+                    <h4>Client-to-Site VPN</h4>
+                    <p>Usuarios remotos conectan a la red corporativa.</p>
+                </div>
+            </div>
+        </section>
+
+        <section class="content-section">
+            <h2>Port Security y Hardening</h2>
+
+            <div class="component-grid">
+                <div class="component-item">
+                    <h4>Port Security</h4>
+                    <p>Limita MACs permitidas por puerto. Previene MAC flooding.</p>
+                </div>
+                <div class="component-item">
+                    <h4>DHCP Snooping</h4>
+                    <p>Previene servidores DHCP rogue. Solo puertos trusted responden.</p>
+                </div>
+                <div class="component-item">
+                    <h4>DAI</h4>
+                    <p>Dynamic ARP Inspection. Valida paquetes ARP.</p>
+                </div>
+                <div class="component-item">
+                    <h4>802.1X</h4>
+                    <p>Autenticacion de puerto. Requiere credenciales antes de acceso.</p>
+                </div>
+            </div>
+        </section>
+
+        <section class="content-section">
+            <h2>Puntos Clave para el Examen</h2>
+
+            <div class="exam-tip">
+                <h4>IDS vs IPS</h4>
+                <p>IDS = pasivo, solo detecta y alerta | IPS = activo, detecta y bloquea</p>
+            </div>
+
+            <div class="exam-tip">
+                <h4>Wireless Security</h4>
+                <p>WPA3 > WPA2 > WPA > WEP (nunca usar WEP)</p>
+            </div>
+
+            <div class="exam-tip">
+                <h4>802.1X Components</h4>
+                <p>Supplicant (cliente) + Authenticator (switch) + Authentication Server (RADIUS)</p>
+            </div>
+        </section>
+
+        <section class="video-section">
+            <h3>Video Tutorial</h3>
+            <div class="video-placeholder">
+                <p>Espacio reservado para video sobre Network Security</p>
+            </div>
+        </section>
+
+        <nav class="page-nav">
+            <a href="network-operations.html" class="prev">← Network Operations</a>
+            <a href="network-troubleshooting.html" class="next">Network Troubleshooting →</a>
+        </nav>
+    </main>
+
+    <footer class="footer">
+        <p>Guia de Estudio CompTIA Network+ N10-009</p>
+    </footer>
+</body>
+</html>
